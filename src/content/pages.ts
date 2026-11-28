@@ -170,7 +170,7 @@ export const PAGES: Record<string, PageContent> = {
     blocks: [
       { h: "Quotations", p: ["Catalog information is indicative. A binding price exists only in a written quotation, which is valid for the period stated on it and subject to the part still being available."] },
       { h: "Orders and payment", p: ["An inquiry is not an order. An order is accepted only when the applicable quotation and payment arrangements are confirmed in writing."] },
-      { h: "Catalog information", p: ["Product images may be representative, and descriptions are provided to support inquiries. Many listings use technical illustrations of the part type rather than photographs. The final quotation records the confirmed part, condition, specification, contents and supplier information available for that order."] },
+      { h: "Catalog information", p: ["Product images may be representative, and descriptions are provided to support inquiries. Many listings use technical illustrations of the part type rather than photographs. The final quotation records the confirmed part, condition, specification and contents for that order."] },
       { h: "Fitment", p: ["You are responsible for providing accurate vehicle and part information. Compatibility, brand, condition and exact specification are confirmed before an order is finalized."] },
       { h: "Delivery and risk", p: ["Shipping options, costs and responsibilities depend on the specific part and destination and are stated in the quotation. Delivery dates are estimates."] },
       { h: "Warranty and returns", p: ["Any warranty, cancellation or return terms that apply are stated in the quotation. Do not install a visibly damaged or incorrect part; contact us first."] },
