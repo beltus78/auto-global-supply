@@ -574,6 +574,8 @@ export const GEARBOXES = [
   ["audi", "aisin-tr80sd-0c8", "Aisin TR-80SD 8-Speed (0C8)", "auto", "Audi Q7 4L, Volkswagen Touareg 7P and Porsche Cayenne 92A"],
   ["porsche", "porsche-pdk-7-speed", "Porsche PDK 7-Speed", "dct", "Porsche 911, 718 Boxster and Cayman, Macan and Panamera 970"],
   ["porsche", "porsche-pdk-8-speed", "Porsche PDK 8-Speed", "dct", "Porsche Panamera 971 and Bentley Continental GT and Flying Spur from 2018"],
+  ["peugeot", "peugeot-eat6-aisin-tf-70sc", "Peugeot EAT6 6-Speed (Aisin TF-70SC)", "auto", "Peugeot 308 T9 and 3008 P84 with 1.2 PureTech and 1.6 BlueHDi engines"],
+  ["peugeot", "peugeot-eat8-aisin-awf8f35", "Peugeot EAT8 8-Speed (Aisin AWF8F35)", "auto", "Peugeot 308 T9 and 3008 P84 from 2017, 508 and other PSA models"],
   ["honda", "honda-i-dcd-7-speed", "Honda i-DCD 7-Speed", "dct", "Honda Vezel Hybrid, Fit Hybrid, Grace and Jade Hybrid"],
   ["volvo", "aisin-tg81sc", "Aisin TG-81SC 8-Speed", "auto", "Volvo XC90, XC60, S90 and S60, MINI and BMW front-wheel-drive models"],
   ["toyota", "toyota-ab60f", "Toyota AB60F 6-Speed", "auto", "Toyota Land Cruiser 200, Tundra and Sequoia, Lexus LX570"],

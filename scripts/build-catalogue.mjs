@@ -17,15 +17,15 @@ const ENGINE_BRAND = { audi: "Audi / VW", "land-rover": "Jaguar Land Rover", toy
 const PORT_INJECTED = new Set(["N52", "M272", "M273", "M156", "2ZR-FE", "2TR-FE", "1GR-FE", "1UR-FE", "3UR-FE", "QR25DE", "3.6 Pentastar", "5.7 HEMI", "6.4 HEMI", "M48"]);
 const SYN = {
   bonnet: "hood", "front-fender": "wing fender", tailgate: "trunk boot lid liftgate", "wing-mirror": "door mirror side mirror", "front-grille": "kidney grille radiator grille",
-  "engine-ecu": "dme ecm pcm engine computer", gearbox: "transmission", "mechatronic-unit": "tcu tcm valve body mechatronics", "front-air-strut": "air shock airmatic air spring",
-  "rear-air-spring": "air bag air bellow airmatic", "air-suspension-compressor": "air pump airmatic", "alloy-wheel-set": "rims wheels", headlight: "headlamp head lamp led xenon matrix laser",
+  "engine-ecu": "dme ecm pcm engine computer", gearbox: "transmission", "mechatronic-unit": "tcu tcm valve body mechatronics", "front-air-strut": "air shock airmatic air spring air suspension strut air ride left right",
+  "rear-air-spring": "air bag air bellow airmatic air suspension air ride left right", "air-suspension-compressor": "air pump airmatic", "alloy-wheel-set": "rims wheels", headlight: "headlamp head lamp led xenon matrix laser",
   "tail-light": "taillight rear lamp tail lamp", "steering-rack": "steering gear power steering eps", dashboard: "dash board instrument panel", "complete-engine": "motor long block engine assembly",
   "abs-pump-module": "dsc esp abs pump", "instrument-cluster": "speedometer digital cockpit", "infotainment-head-unit": "navigation idrive mmi comand mbux pcm nbt", "transfer-case": "transfer box vtg atc",
   "radiator-fan": "cooling fan", "ac-compressor": "air con compressor aircon", "catalytic-converter": "cat", turbocharger: "turbo", "fuel-injector-set": "injectors nozzle",
   "body-kit": "m sport amg line s line bodykit", "front-brake-disc-set": "rotors brake rotor", "rear-brake-disc-set": "rotors brake rotor", "wheel-hub-bearing": "wheel bearing",
   "drive-unit": "motor electric motor", "front-cut": "nose cut half cut front clip front end assembly", "facelift-conversion-kit": "upgrade kit new look lci conversion body kit",
   "dashboard-upgrade-kit": "dash upgrade screen upgrade interior conversion", "vip-interior-conversion": "maybach style luxury van interior captain seats", "infotainment-upgrade": "android screen carplay head unit upgrade",
-  "complete-seat-set": "seats full set", "interior-upgrade-package": "interior kit retrofit", "front-bumper": "bumper cover", "rear-bumper": "bumper cover", "side-step-set": "running boards",
+  "complete-seat-set": "seats full set", "clutch-pack": "dual clutch assembly duel clutch dct clutch kit", "interior-upgrade-package": "interior kit retrofit", "front-bumper": "bumper cover", "rear-bumper": "bumper cover", "side-step-set": "running boards",
 };
 
 const FOCUS = new Set(["dashboard", "dashboard-upgrade-kit", "vip-interior-conversion", "complete-seat-set", "steering-wheel"]);

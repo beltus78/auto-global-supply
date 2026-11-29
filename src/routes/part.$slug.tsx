@@ -10,18 +10,39 @@ import { BUSINESS, whatsappUrl } from "@/lib/business";
 import { aspName, categoryBy, conditions, engineBy, fuelName, gearboxBy, makeBy, partTypeBy, productDescription, vehicleBy, years, type ProductRow } from "@/lib/taxonomy";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 
+/** <title> for long listing names (search results show ~65 characters). The H1 and the listing name stay unchanged. */
+function shortTitle(p: { name: string; make: string; veh: string | null }): string {
+  let t = p.name;
+  const steps: ((s: string) => string)[] = [
+    (s) => {
+      const v = p.veh ? vehicleBy.get(p.veh) : undefined;
+      return v && v.model.includes(" / ") ? s.replace(v.model, v.model.split(" / ")[0] ?? v.model) : s;
+    },
+    (s) => s.replace(/\s*\([^)]*\)$/, ""),
+    (s) => {
+      const make = makeBy.get(p.make)?.name;
+      return make && s.startsWith(make + " ") ? s.slice(make.length + 1) : s;
+    },
+  ];
+  for (const step of steps) {
+    if (t.length <= 65) break;
+    t = step(t);
+  }
+  return t;
+}
+
 export const Route = createFileRoute("/part/$slug")({
   staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
-    return { name: data.product.name, description: productDescription(data.product), sku: data.product.sku, cat: data.product.cat, make: data.product.make };
+    return { name: data.product.name, description: productDescription(data.product), sku: data.product.sku, cat: data.product.cat, make: data.product.make, veh: data.product.veh };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Part not found" }, { name: "robots", content: "noindex" }] };
     const cat = categoryBy.get(loaderData.cat);
     return pageHead({
-      title: loaderData.name,
+      title: shortTitle(loaderData),
       description: loaderData.description,
       path: `/part/${params.slug}`,
       ld: [

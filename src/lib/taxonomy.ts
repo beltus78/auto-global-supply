@@ -71,5 +71,11 @@ export function productDescription(p: ProductRow): string {
   const pt = partTypeBy.get(p.ptype);
   const c = conditions(pt).map((x) => x.toLowerCase());
   const cond = c.length > 1 ? `${c.slice(0, -1).join(", ")} or ${c[c.length - 1]}` : c[0];
-  return `${p.name}, ${cond}, from our own stock, with free US shipping in 1 to 3 business days. Single units or bulk quantities. Fitment confirmed against your VIN before quoting.`;
+  // keep the shipping sentence whole for long listing names (descriptions are trimmed to 160 characters)
+  const first = [
+    `${p.name}, ${cond}, from our own stock, with free US shipping in 1 to 3 business days.`,
+    `${p.name}, ${cond}, with free US shipping in 1 to 3 business days.`,
+    `${p.name}. Free US shipping in 1 to 3 business days.`,
+  ].find((s) => s.length <= 160) ?? p.name;
+  return `${first} Single units or bulk quantities. Fitment confirmed against your VIN before quoting.`;
 }

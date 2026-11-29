@@ -20,7 +20,16 @@ export const searchSchema = z.object({
 export type CatalogueSearch = z.infer<typeof searchSchema>;
 
 function tokens(q?: string) {
-  return (q ?? "").toLowerCase().replace(/[^a-z0-9.\- ]+/g, " ").split(/\s+/).filter(Boolean).slice(0, 8);
+  return (q ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9.\- ]+/g, " ")
+    // Mercedes model names typed the French/Italian or German way: "classe v", "v klasse" -> "v-class"
+    .replace(/\bclasse\s+([a-z]{1,3})\b/g, "$1-class")
+    .replace(/\b([a-z]{1,3})[\s-]?klasse\b/g, "$1-class")
+    .split(/\s+/)
+    .map((w) => w.replace(/^[.\-]+|[.\-]+$/g, ""))
+    .filter(Boolean)
+    .slice(0, 8);
 }
 
 export const searchCatalogue = createServerFn({ method: "GET" })

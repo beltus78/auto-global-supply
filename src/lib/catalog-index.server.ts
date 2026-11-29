@@ -53,12 +53,14 @@ export function matcher(f: Filters, skipCategory = false): (i: Item) => boolean 
   if (f.make && (f.model || f.gen)) {
     const vs = findVehicles(f.make, f.model, f.gen);
     vehIds = new Set(vs.map((v) => v.id));
-    vehEngines = f.engine ? new Set() : new Set(vs.flatMap((v) => v.engines));
+    // with an engine chosen too: the vehicle's own parts plus that engine's parts (when fitted to it)
+    const fitted = new Set(vs.flatMap((v) => v.engines));
+    vehEngines = f.engine ? new Set(fitted.has(f.engine) ? [f.engine] : []) : fitted;
   }
   return (i) => {
     if (f.category && !skipCategory && i.cat !== f.category) return false;
     if (f.part && i.ptype !== f.part) return false;
-    if (f.engine && i.eng !== f.engine) return false;
+    if (f.engine && !vehIds && i.eng !== f.engine) return false;
     if (vehIds) {
       if (!((i.veh && vehIds.has(i.veh)) || (i.eng && vehEngines!.has(i.eng)))) return false;
     } else if (f.make && !i.makes.includes(f.make)) return false;
