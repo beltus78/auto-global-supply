@@ -53,7 +53,7 @@ function RequestPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ name: "Request a part" }]} eyebrow="Send VIN / part number" title="Request a quote" intro="Tell us the parts, quantities and vehicles. A parts list with part numbers or VINs gets the fastest quotation. This form is for buyers only: supplier and partnership offers are not answered." />
+      <PageHeader crumbs={[{ name: "Request a part" }]} eyebrow="Send VIN / part number" title="Request a quote" intro="Tell us the parts, quantities and vehicles. A parts list with part numbers or VINs gets the fastest quotation. This form is for buyers only: vendor and business proposals are not answered." />
       <div className="wrap grid gap-8 py-8 lg:grid-cols-[1.25fr_0.75fr] lg:py-12">
         {done !== null ? (
           <Success title="Request received" reference={done || undefined}>

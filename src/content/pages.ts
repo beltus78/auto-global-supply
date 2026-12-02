@@ -62,7 +62,7 @@ export const PAGES: Record<string, PageContent> = {
     blocks: [
       { h: "How to send a list", p: ["A spreadsheet, a typed list or photographs of labels all work. For each line, include the part number or VIN, the quantity and the condition you want."], list: ["Email the list to sales@autoglobalsupply.com", "Or paste it into the request form", "Or send it on WhatsApp"] },
       { h: "Trade accounts", p: ["Businesses that buy regularly can apply for a trade account. Approved buyers keep their quotation history in one place. An account is not required to request a wholesale quotation."] },
-      { h: "Buyers only", p: ["This service is for businesses buying parts. We hold our own stock, so we do not take on new suppliers, sourcing agents or partnership offers."] },
+      { h: "Buyers only", p: ["This service is for businesses buying parts. We hold our own stock and sell to trade buyers only, so vendor and business proposals are not answered."] },
       { h: "Terms", p: ["Prices, minimum quantities, lead times, payment terms and shipping are stated in each quotation. Nothing is ordered until you confirm it in writing."] },
     ],
     cta: { label: "Send a parts list", to: "/request-a-part" },
@@ -105,7 +105,7 @@ export const PAGES: Record<string, PageContent> = {
       { h: "What we do", p: ["Auto Global Supply sells automotive parts from its own stock to buyers across the United States. Our buyers are repair shops, dealers, parts stores, body shops and fleets who buy in volume. You send a parts list, we check each line against our stock and the vehicle it is for, and we quote it in US dollars with shipping to your address.", "Our range is widest for European premium vehicles, including BMW, Mercedes-Benz, Audi, Porsche, Range Rover, Land Rover, Bentley and Rolls-Royce, and it extends to Japanese, Korean and American makes."] },
       { h: "What customers ask us for", p: ["Complete engines and gearboxes, headlights and body panels, air suspension, control units, dashboards and seats make up most inquiries. We also supply conversion work: facelift kits, dashboard and infotainment upgrades, and full van interiors. These are quoted component by component so the scope is clear before you commit."] },
       { h: "Where we are", p: ["The business is operated by AUTO SPARE PARTS IMPORT EXPORT LLC, registered in Florida (document number L24000026269). The registered and principal office is at 13740 NW 19th Avenue, Unit 6, Opa-locka, FL 33054, United States.",] },
-      { h: "Buyers, not suppliers", p: ["We hold our own stock and work with buyers only. We do not take on new suppliers, sourcing agents or partnership offers."] },
+      { h: "Buyers, not suppliers", p: ["We hold our own stock and work with buyers only. Vendor and business proposals are not answered."] },
       { h: "Independence", p: ["We are an independent wholesaler. Vehicle manufacturer names and part numbers are used to identify parts and fitment only. We are not affiliated with or endorsed by any vehicle manufacturer."] },
     ],
     cta: { label: "Contact us", to: "/contact" },
