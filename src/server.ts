@@ -82,6 +82,14 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
         return Response.redirect(url.toString(), 301);
       }
       const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+      // Route templates like "/category/$slug" appear in the framework's inline route manifest and get crawled
+      // as URLs (Search Console SC-004). Send any literal placeholder path to its hub page.
+      const placeholder = decodeURIComponent(path).match(/^\/(category|part|brands|guides|dashboards|interior-parts)\/\$[a-zA-Z]+$/);
+      if (placeholder) {
+        const hubs: Record<string, string> = { category: "/parts", part: "/parts", brands: "/brands", guides: "/guides", dashboards: "/dashboards", "interior-parts": "/interior-parts" };
+        const hub = hubs[placeholder[1] ?? ""] ?? "/parts";
+        return Response.redirect(new URL(hub, url.origin).toString(), 301);
+      }
       const target = REDIRECTS[path];
       if (target) return Response.redirect(new URL(target, url.origin).toString(), 301);
 

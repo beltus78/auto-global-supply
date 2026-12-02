@@ -6,7 +6,7 @@ import { AddToQuote, ProductCard, ProductImage } from "@/components/site/Product
 import { WhatsAppIcon } from "@/components/site/WhatsAppButton";
 import { CtaBand } from "@/components/site/CtaBand";
 import { productQuery } from "@/lib/catalog.functions";
-import { BUSINESS, whatsappUrl } from "@/lib/business";
+import { whatsappUrl } from "@/lib/business";
 import { aspName, categoryBy, conditions, engineBy, fuelName, gearboxBy, makeBy, partTypeBy, productDescription, vehicleBy, years, type ProductRow } from "@/lib/taxonomy";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 
@@ -47,7 +47,6 @@ export const Route = createFileRoute("/part/$slug")({
       path: `/part/${params.slug}`,
       ld: [
         breadcrumbLd([{ name: "Parts catalog", path: "/parts" }, ...(cat ? [{ name: cat.name, path: `/category/${cat.slug}` }] : []), { name: loaderData.name, path: `/part/${params.slug}` }]),
-        { "@context": "https://schema.org", "@type": "Product", name: loaderData.name, sku: loaderData.sku, description: loaderData.description, category: cat?.name, brand: { "@type": "Brand", name: BUSINESS.brand }, url: `${BUSINESS.website}/part/${params.slug}` },
       ],
     });
   },

@@ -14,7 +14,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/request-a-part")({
   staticData: { sitemap: true },
   validateSearch: z.object({ part: z.string().max(300).optional().catch(undefined) }),
-  head: () => pageHead({ title: "Request an Automotive Parts Quote | Auto Global Supply", description: "Send a parts list, part numbers or VINs. We check our stock and reply with a written quotation including shipping.", path: "/request-a-part" }),
+  // Prefilled form URLs (?part=…) keep the canonical to /request-a-part and are noindex,follow so they aren't indexed as thin pages (SC-005).
+  head: ({ match }) => pageHead({ title: "Request an Automotive Parts Quote | Auto Global Supply", description: "Send a parts list, part numbers or VINs. We check our stock and reply with a written quotation including shipping.", path: "/request-a-part", noindex: Boolean((match?.search as { part?: string } | undefined)?.part) }),
   component: RequestPage,
 });
 
