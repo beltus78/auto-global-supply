@@ -632,6 +632,79 @@ Fleets and dealers often need the same dashboard for several trucks at once. Sen
 ## Getting a quotation
 Send the VIN, the model year and trim, photographs of the current dashboard and a note of any airbag deployment. See the [2021-on F-150 dashboard assembly](/part/ford-f-150-p702-dashboard-assembly), browse all [Ford dashboards](/dashboards/ford) or every [dashboard and dashboard kit](/dashboards) we list, and [request a quote](/request-a-part) when you are ready.`,
   },
+  {
+    slug: "chevy-tahoe-dashboard-replacement-guide",
+    title: "Chevy Tahoe Dashboard Replacement: Tahoe & Suburban Guide",
+    excerpt: "Cracked, warped or airbag-damaged Tahoe or Suburban dashboard? What changes between 2015–2020, 2021–2024 and 2025-on trucks, and what to send before you order.",
+    description: "Chevy Tahoe dashboard replacement for 2015–2020, 2021–2024 and 2025-on Tahoe and Suburban: screens, clusters, shifters, used vs new, and quote details.",
+    tags: ["Chevrolet", "Dashboards"],
+    published: "2026-12-04",
+    body: `The Chevrolet Tahoe and Suburban are some of the hardest-working SUVs in the country. Families keep them for years, fleets and police departments run them around the clock, and dealers recondition a steady stream of them for resale. That use shows on the dashboard: sun damage under the big windshield, cracked top pads, broken mounting clips and passenger airbag deployments after front-end collisions.
+
+For repair shops, body shops, dealers and fleet managers, the challenge is not finding "a Tahoe dashboard". It is getting the one that matches the truck in the bay. This guide explains what changes between generations and trims, when a used, new or upgrade dashboard makes sense, and what to send so the quotation is right the first time.
+
+## When the dashboard needs replacing
+- **Airbag deployment.** A deployed passenger airbag usually tears or distorts the dashboard panel around it, and the mounting area behind it can be damaged too.
+- **Sun damage.** Cracks across the top pad, warping near the windshield and faded, chalky surfaces are common on trucks parked outside every day.
+- **Broken mounts and rattles.** Persistent rattles often come from cracked mounting points behind the panel rather than the trim you can see.
+- **Reconditioning.** A dealer preparing a trade-in or a fleet retiring units for resale can lose a lot of value to a damaged dashboard.
+
+If only a bezel, vent or small trim piece is damaged, replace that piece. A full dashboard assembly is worth it when the main panel is cracked, deformed or damaged around the airbag.
+
+## Know your generation
+Tahoe and Suburban dashboards change completely between generations, so start with the model year.
+
+### 2015–2020 (K2UC Tahoe, K2YC Suburban)
+This generation uses a column-mounted shifter and a center stack built around the infotainment screen and climate controls. Screen, audio and trim details vary by trim level, from fleet-spec LS trucks to Premier models, so the trim matters as much as the year.
+
+### 2021–2024 (T1XX)
+The redesigned cabin moved the transmission controls to push-button and pull-toggle shift controls on the dashboard, beside a 10.2-inch center screen. The instrument cluster also changed during this generation: 2021 trucks used analog gauges with a driver display (larger on Premier and High Country), and from 2022 a 12-inch digital driver information center became standard on most trims above the LS. A head-up display was available and changes the top of the dashboard. A 2021 dashboard and a 2023 dashboard can look alike and still differ in the cluster opening and wiring.
+
+### 2025 on (T1XX refresh)
+For 2025, Chevrolet redesigned the dashboard again: a 17.7-inch center screen, an 11-inch digital cluster, a new steering wheel and a column-mounted shifter in place of the push-button controls. Dashboards from 2021–2024 trucks do not fit as a direct swap, so always give the exact model year.
+
+## Tahoe, Suburban, Yukon and Escalade
+Within the same generation, the Tahoe and Suburban share their basic dashboard design, and the trim level and options decide the details. The GMC Yukon sits on the same platform but uses its own dashboard styling and trim, and the Cadillac Escalade has a completely different dashboard built around its large curved display. Treat each one as a separate part and confirm by VIN.
+
+## What changes the part within one generation
+The VIN settles most of these, but it helps to check:
+1. **Center screen size and head unit.** Different screens use different openings and surrounds.
+2. **Instrument cluster type.** Analog gauges with a small display and fully digital clusters sit in different housings.
+3. **Head-up display.** Where fitted, it adds an opening in the top pad.
+4. **Shifter type.** Column shifter or push-button shift controls on the dashboard.
+5. **Color and finish.** Dashboard colors, stitching and accent trim follow the trim level. Photograph the dashboard in daylight.
+6. **Fleet and police equipment.** Fleet and police-package trucks can have extra holes, brackets or wiring for added equipment. Mention any of it in your request.
+
+## Used, new or an upgrade kit?
+**A used dashboard** from a donor truck of the same generation and trim is usually the most economical way to bring a damaged truck back to original condition. Ask for photographs of the actual unit, including the top surface near the windshield, the airbag area and the mounting points.
+
+**A new dashboard** suits a truck you plan to keep for a long time or a job where the finish has to be perfect. Availability depends on the exact version, and the quotation states it.
+
+**A dashboard and infotainment upgrade kit** changes the cabin to a later design or a larger screen. That is a conversion, not a straight swap: wiring, coding and trim all need planning with your installer. Our guide to [dashboard upgrade kits](/guides/dashboard-upgrade-kits-what-to-check-before-ordering) explains what to check first.
+
+## Airbags and safety systems
+The passenger airbag, knee airbags where fitted and the airbag control module are safety parts. After a deployment they must be replaced, and the work belongs with a qualified repair shop. Tell us whether the airbags deployed and which ones; the quotation states whether airbag components are included or quoted separately. After fitting, the repair shop should scan the truck and clear any stored faults.
+
+## Fitting
+Removing a Tahoe or Suburban dashboard means taking out the steering column covers, center stack, cluster, screen and the wiring behind them, and the steering column usually has to be lowered. It is a repair shop job. Agree the labor time before ordering, and keep the original cluster and head unit unless they are being replaced, because they hold vehicle data.
+
+While the dashboard is out, check the [instrument cluster](/part/chevrolet-tahoe-t1xx-instrument-cluster), the screen and the center console. Replacing a failing part at the same time saves a second round of labor.
+
+## Ordering for several trucks
+Fleets, rental operators and dealers often need the same dashboard for several trucks. Send one VIN per truck: trucks that look identical can differ in cluster, screen, head-up display or color, and checking each VIN avoids one wrong part in the order. Quotations are in USD, and our [wholesale page for US buyers](/wholesale-auto-parts-usa) explains how trade and bulk orders work.
+
+## Common questions
+**Will a Suburban dashboard fit a Tahoe?** Within the same generation they share the basic design, so often yes, as long as the trim, cluster, screen and color match. The VIN confirms it.
+
+**Can I put a 2025 dashboard in a 2021–2024 Tahoe?** Not as a direct swap. The screens, cluster, shifter and wiring are different, so it would be a full conversion.
+
+**Does the dashboard come with the screen and cluster?** Usually not. The quotation lists exactly what is included: bare panel, panel with vents and trim, or a complete assembly.
+
+**How is a dashboard shipped?** Crated or in reinforced cartons with the surface protected and loose trim packed separately. Shipping is free to every US state, bulk orders included, and takes 1 to 3 business days.
+
+## Getting a quotation
+Send the VIN, model year and trim, photographs of the current dashboard and a note of any airbag deployment. See the [Tahoe T1XX dashboard assembly](/part/chevrolet-tahoe-t1xx-dashboard-assembly) and the [Suburban T1XX dashboard assembly](/part/chevrolet-suburban-t1xx-dashboard-assembly), browse all [Chevrolet dashboards](/dashboards/chevrolet) or every [dashboard and dashboard kit](/dashboards) we list, and [request a quote](/request-a-part) when you are ready.`,
+  },
 ];
 
 export const guideBy = new Map(GUIDES.map((g) => [g.slug, g]));
