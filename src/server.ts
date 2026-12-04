@@ -47,9 +47,35 @@ function cacheable(request: Request, url: URL) {
 
 type Ctx = { waitUntil?: (p: Promise<unknown>) => void };
 
+// Security headers on every Worker response (HTML, redirects, API, sitemap). Static files get the same set from public/_headers.
+const SECURITY_HEADERS: Record<string, string> = {
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+};
+
+function withSecurityHeaders(response: Response): Response {
+  const res = new Response(response.body, response);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!res.headers.has(k)) res.headers.set(k, v);
+  return res;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url0 = new URL(request.url);
+    // http:// and www. go to the canonical https://autoglobalsupply.com host in one 301.
+    if (url0.hostname.endsWith("autoglobalsupply.com") && (url0.protocol === "http:" || url0.hostname.startsWith("www."))) {
+      url0.protocol = "https:";
+      url0.hostname = url0.hostname.replace(/^www\./, "");
+      return withSecurityHeaders(Response.redirect(url0.toString(), 301));
+    }
+    return withSecurityHeaders(await serve(request, env, ctx, url0));
+  },
+};
+
+async function serve(request: Request, env: unknown, ctx: unknown, url0: URL): Promise<Response> {
+  {
     if (typeof caches !== "undefined" && cacheable(request, url0)) {
       const key = new Request(`${url0.origin}${url0.pathname}${url0.search}${url0.search ? "&" : "?"}__b=${__BUILD_ID__}`, { method: "GET" });
       const cache = (caches as unknown as { default: Cache }).default;
@@ -70,8 +96,8 @@ export default {
       return res;
     }
     return handle(request, env, ctx);
-  },
-};
+  }
+}
 
 async function handle(request: Request, env: unknown, ctx: unknown): Promise<Response> {
   {
