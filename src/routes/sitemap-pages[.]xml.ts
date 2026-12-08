@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sitemap-pages.xml")({
         for (const c of CATEGORIES) entries.push({ path: `/category/${c.slug}`, lastmod: CATALOGUE_DATE });
         for (const m of MAKES) entries.push({ path: `/brands/${m.slug}`, lastmod: CATALOGUE_DATE });
         for (const m of MAKES) entries.push({ path: `/dashboards/${m.slug}`, lastmod: CATALOGUE_DATE }, { path: `/interior-parts/${m.slug}`, lastmod: CATALOGUE_DATE });
-        for (const g of GUIDES) entries.push({ path: `/guides/${g.slug}`, lastmod: g.published });
+        for (const g of GUIDES) entries.push({ path: `/guides/${g.slug}`, lastmod: g.updated ?? g.published });
         return new Response(sitemapXML(BUSINESS.website, entries), { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" } });
       },
     },

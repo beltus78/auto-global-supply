@@ -146,7 +146,7 @@ export const HUBS: Record<Hub["key"], Hub> = {
       ["Can I upgrade an older car's interior to a newer design?", "Often, yes. Interior upgrade packages and dashboard kits are available for many models. We check what is possible for your car and list every component and the installation work involved."],
       ["Do you ship interior parts across the US?", "Yes, free to every US state. Seats and dashboards are crated or packed in reinforced cartons and arrive in 1 to 3 business days."],
     ],
-    guides: ["mercedes-v-class-vip-interior-conversion-guide", "replacement-car-seats-wiring-airbags-fitment", "car-interior-parts-buying-checklist", "mercedes-w447-dashboard-upgrade-guide"],
+    guides: ["mercedes-v-class-vip-interior-conversion-guide", "replacement-car-seats-wiring-airbags-fitment", "car-interior-parts-buying-checklist", "mercedes-w447-dashboard-upgrade-guide", "how-to-find-your-oem-part-number"],
     upgradeCategories: ["Interior & Infotainment", "VIP Interiors", "Seats"],
     makeTitle: (make) => `${make} Interior Parts: Seats, Dashboards & Trim`,
     makeDescription: (make, models, count) => `${make} interior parts for ${models}: seats, dashboards, steering wheels, consoles and door panels. ${count} listings, matched to your VIN.`,

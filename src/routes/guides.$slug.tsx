@@ -22,7 +22,7 @@ export const Route = createFileRoute("/guides/$slug")({
       path: `/guides/${params.slug}`,
       ld: [
         breadcrumbLd([{ name: "Parts guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]),
-        { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.published, author: { "@type": "Organization", name: BUSINESS.brand }, publisher: { "@type": "Organization", name: BUSINESS.brand }, mainEntityOfPage: `${BUSINESS.website}/guides/${g.slug}` },
+        { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.published, ...(g.updated ? { dateModified: g.updated } : {}), author: { "@type": "Organization", name: BUSINESS.brand }, publisher: { "@type": "Organization", name: BUSINESS.brand }, mainEntityOfPage: `${BUSINESS.website}/guides/${g.slug}` },
       ],
     });
   },

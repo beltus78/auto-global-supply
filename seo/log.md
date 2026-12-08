@@ -138,3 +138,9 @@ Linked from the /dashboards and /interior-parts hubs.
 - Facts (model years, screen/cluster sizes, refresh years, seat layouts) checked against GM, Stellantis and Mercedes-Benz USA press releases and US auto media (cars.com, motor1, engadget, The Drive).
 - Listing names, slugs, catalogue index and D1 unchanged. Build OK, tsc clean; all 140 pages 200 locally with one H1 and the new section.
 - Next candidates: Sprinter W907, Cayenne 9YA, Expedition U553, Navigator U554, Sierra/Yukon T1XX, Escalade K2XL, Tahoe/Suburban K2UC/K2YC.
+
+## 2026-12-08 — OEM part number guide rewrite (owner approved, audit fix 8)
+- /guides/how-to-find-your-oem-part-number (best US page: "oem part number" 7.3, "what is an oem number" 11.7, "how to find oem part number" 17.9, "manufacturer part number" 25.6) grew from ~100 to ~1,000 words: OEM vs OE vs aftermarket vs VIN, where the number is printed on dashboards/clusters/seats/steering wheels/consoles/engines/transmissions, VIN lookup steps and supersession, brand formats (Mercedes, BMW/MINI, Ford/Lincoln, GM, Mopar, Land Rover), what to send when the label is gone. Title "How to Find Your OEM Part Number (by VIN or on the Part)", new description. Slug unchanged.
+- Guide type gains optional `updated`; Article JSON-LD gets dateModified and the sitemap lastmod uses it.
+- Internal links: guide now links /dashboards, /interior-parts, /wholesale-auto-parts-usa and /request-a-part; /interior-parts hub guide list adds it (5); every /part/ page's "part number" bullet links to it.
+- Build OK, tsc clean; guide links all 200 locally.

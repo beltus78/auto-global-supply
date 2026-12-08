@@ -1,4 +1,4 @@
-export type Guide = { slug: string; title: string; excerpt: string; description: string; tags: string[]; published: string; body: string };
+export type Guide = { slug: string; title: string; excerpt: string; description: string; tags: string[]; published: string; /** Last substantial update, YYYY-MM-DD. */ updated?: string; body: string };
 
 export const GUIDES: Guide[] = [
   {
@@ -24,23 +24,62 @@ Turbocharger position, wiring plugs and mounting brackets vary between applicati
   },
   {
     slug: "how-to-find-your-oem-part-number",
-    title: "How to Find Your OEM Part Number",
-    excerpt: "OEM numbers are the fastest way to order the right part. Here is where to find them.",
-    description: "Where OEM part numbers are printed on car parts, why they matter more than the part name, and what to send us if you cannot find the number.",
+    title: "How to Find Your OEM Part Number (by VIN or on the Part)",
+    excerpt: "Where the OEM part number is printed, how to look it up by VIN, how to read Mercedes, BMW, Ford, GM and Mopar numbers, and what to send for a quote.",
+    description: "Find the OEM part number for any car part: where it is printed, how to look it up by VIN, brand number formats and what to do when the number is gone.",
     tags: ["Guides", "OEM"],
     published: "2026-09-12",
-    body: `An OEM number identifies a part exactly as the manufacturer cataloged it.
+    updated: "2026-12-08",
+    body: `An OEM part number (also called the manufacturer part number or OE number) is the number the carmaker gives a part in its own parts catalog. It identifies one exact version of that part, for one range of vehicles and options. Two dashboards that look the same can carry different numbers because one has a head-up display opening, a different airbag or another wiring connector.
 
-## Where to look
-- Printed or stamped on the part itself, often on a label or moulded boss
-- On the original packaging
-- In the manufacturer parts catalog, searched by VIN
+When you order with the OEM number, there is no guessing. Repair shops, dealers and fleet buyers who send the number with their request get the right part on the first try, and a faster quotation.
 
-## Why it matters
-Part names vary between markets and translations. The OEM number does not. If you send us a number we can cross-reference alternatives and equivalent aftermarket components.
+## OEM number, OE number, aftermarket number: what is the difference?
+- **OEM or manufacturer part number:** the carmaker's own number, used by its dealers. This is the one to look for.
+- **OE number:** usually means the same thing. Some catalogs use OE for the number of the original-equipment supplier that made the part for the carmaker.
+- **Aftermarket number:** a number given by another brand that makes a replacement. It is cross-referenced to the OEM number, but it is not the same number.
+- **VIN:** not a part number. It is the 17-character vehicle identification number. It is the key that unlocks the correct OEM number for your exact vehicle.
 
-## If you cannot find it
-Send photos of the part from several angles, plus your VIN. We can usually identify it from that.`,
+## Method 1: find the number printed on the part
+Most parts carry the OEM number on a label, a stamp or a molded mark. Clean the area first and take a clear photo in good light. Where to look on common parts:
+- **Dashboard assemblies:** on labels on the back or underside of the dash, near the mounting brackets and the passenger airbag area. The dash usually has to be partly removed to see them.
+- **Instrument clusters and screens:** on a sticker on the back of the unit, often with a barcode and a hardware or software version.
+- **Seats:** on labels under the seat cushion and on the seat frame. The seat airbag carries its own label.
+- **Steering wheels:** on the back of the wheel or behind the airbag. Do not remove the airbag yourself: leave it to a qualified technician.
+- **Center consoles, door panels and trim:** on the back of the panel, often molded into the plastic.
+- **Engines and transmissions:** the engine code is stamped on the block. Transmissions usually carry a tag or plate on the case with the model and serial number.
+
+A part can carry several numbers: the carmaker's number, the supplier's number and a production date. Photograph every label you find and send all of them.
+
+## Method 2: look up the OEM number by VIN
+This is the most reliable method, because the VIN tells the parts catalog exactly how your vehicle was built: model year, engine, trim and options.
+1. Find the VIN. It is on the driver's side of the dashboard, visible through the windshield, on the driver's door jamb sticker, and on the registration and insurance cards.
+2. Give the VIN to a dealer parts counter or enter it in the carmaker's online parts catalog.
+3. Pick the part from the diagram. The catalog shows the OEM number that matches your build, and often notes which options change the number.
+4. Check for a newer number. Carmakers replace numbers when a part is revised (this is called supersession). The old and new numbers usually fit the same vehicles.
+
+If you send us the VIN, we do this check for you before we quote. You can [request a part](/request-a-part) with only the VIN and a description.
+
+## How to read OEM numbers by brand
+Each carmaker uses its own format. Knowing it helps you spot the right number among several on a label:
+- **Mercedes-Benz:** usually starts with A followed by 10 digits. The first three digits often show the model series, for example 222 for the W222 S-Class.
+- **BMW and MINI:** 11 digits, often printed in groups, for example 51 45 followed by more digits. The first two digits show the main group of the car (51 is body and interior equipment).
+- **Ford and Lincoln:** three parts separated by dashes. The prefix shows the model year and vehicle line, the middle is the basic part number and the suffix is the revision.
+- **GM (Chevrolet, GMC, Cadillac, Buick):** most numbers are 8 digits with no letters.
+- **Mopar (Ram, Jeep, Dodge, Chrysler):** usually 8 digits followed by two letters. The letters show the revision, so 68xxxxxxAB is a later version of 68xxxxxxAA.
+- **Land Rover and Range Rover:** newer parts often start with LR followed by 6 digits. Older and some newer parts use other formats.
+
+## What if you cannot find the number?
+Labels fade, wear off or sit where you cannot see them without taking the car apart. That is normal, and the VIN is enough for most parts. Send us:
+- the VIN (17 characters)
+- photos of the part from several angles, including any labels, connectors and mounting points
+- for interior parts, the trim, color and any options on the part (screens, head-up display, seat heating, ventilation or massage)
+- the quantity, if you are ordering for a fleet or for several vehicles
+
+We confirm the matching part from the VIN and the photos, and the written quotation states which version we matched and why.
+
+## Find parts by vehicle
+Looking for a dashboard or interior part? Browse [car dashboards and dashboard upgrade kits](/dashboards) and [interior parts](/interior-parts) by brand, or see how we work with repair shops, dealers and fleets on the [wholesale auto parts page for US buyers](/wholesale-auto-parts-usa). Every order starts with a written quotation, with free US shipping in 1 to 3 business days.`,
   },
   {
     slug: "used-engine-vs-reconditioned-engine",
