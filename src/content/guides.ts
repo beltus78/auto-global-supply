@@ -424,7 +424,7 @@ Keep the component list and the wiring plan with the van. They make later repair
 - the seat layout you want, ideally as a simple sketch
 - photographs of the current interior
 - the equipment list: screens, fridge, tables, lighting, sound
-- the country where the van is registered
+- the US state where the van is registered
 
 See [VIP interior conversions](/parts?part=vip-interior-conversion), the parts we list for the [V-Class W447](/parts?make=mercedes-benz&model=v-class&gen=w447) and examples on our [parts and upgrades page](/parts-upgrades). Browse all [interior parts](/interior-parts), then [request a quote](/request-a-part) with your plan.`,
   },

@@ -143,7 +143,7 @@ function PartPage() {
                 <li><strong>VIN</strong> (17 characters). This settles most fitment questions.</li>
                 <li>The <strong>part number</strong> printed on your existing part, if you can read it.</li>
                 <li>A <strong>photograph</strong> of the part or its label.</li>
-                <li>The <strong>condition</strong> you prefer and the <strong>country</strong> we are shipping to.</li>
+                <li>The <strong>condition</strong> you prefer and the <strong>US state</strong> we are shipping to.</li>
               </ul>
             </div>
           </div>

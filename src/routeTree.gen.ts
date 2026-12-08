@@ -24,6 +24,8 @@ import { Route as RequestAPartRouteImport } from './routes/request-a-part'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ShippingRouteImport } from './routes/shipping'
+import { Route as SitemapInteriorDotxmlRouteImport } from './routes/sitemap-interior[.]xml'
+import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WarrantyRouteImport } from './routes/warranty'
@@ -118,6 +120,16 @@ const SearchRoute = SearchRouteImport.update({
 const ShippingRoute = ShippingRouteImport.update({
   id: '/shipping',
   path: '/shipping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapInteriorDotxmlRoute = SitemapInteriorDotxmlRouteImport.update({
+  id: '/sitemap-interior.xml',
+  path: '/sitemap-interior.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
+  id: '/sitemap-pages.xml',
+  path: '/sitemap-pages.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -237,6 +249,8 @@ export interface FileRoutesByFullPath {
   '/returns': typeof ReturnsRoute
   '/search': typeof SearchRoute
   '/shipping': typeof ShippingRoute
+  '/sitemap-interior.xml': typeof SitemapInteriorDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
@@ -274,6 +288,8 @@ export interface FileRoutesByTo {
   '/returns': typeof ReturnsRoute
   '/search': typeof SearchRoute
   '/shipping': typeof ShippingRoute
+  '/sitemap-interior.xml': typeof SitemapInteriorDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
@@ -312,6 +328,8 @@ export interface FileRoutesById {
   '/returns': typeof ReturnsRoute
   '/search': typeof SearchRoute
   '/shipping': typeof ShippingRoute
+  '/sitemap-interior.xml': typeof SitemapInteriorDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
@@ -351,6 +369,8 @@ export interface FileRouteTypes {
     | '/returns'
     | '/search'
     | '/shipping'
+    | '/sitemap-interior.xml'
+    | '/sitemap-pages.xml'
     | '/sitemap.xml'
     | '/terms'
     | '/warranty'
@@ -388,6 +408,8 @@ export interface FileRouteTypes {
     | '/returns'
     | '/search'
     | '/shipping'
+    | '/sitemap-interior.xml'
+    | '/sitemap-pages.xml'
     | '/sitemap.xml'
     | '/terms'
     | '/warranty'
@@ -425,6 +447,8 @@ export interface FileRouteTypes {
     | '/returns'
     | '/search'
     | '/shipping'
+    | '/sitemap-interior.xml'
+    | '/sitemap-pages.xml'
     | '/sitemap.xml'
     | '/terms'
     | '/warranty'
@@ -463,6 +487,8 @@ export interface RootRouteChildren {
   ReturnsRoute: typeof ReturnsRoute
   SearchRoute: typeof SearchRoute
   ShippingRoute: typeof ShippingRoute
+  SitemapInteriorDotxmlRoute: typeof SitemapInteriorDotxmlRoute
+  SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   WarrantyRoute: typeof WarrantyRoute
@@ -590,6 +616,20 @@ declare module '@tanstack/react-router' {
       path: '/shipping'
       fullPath: '/shipping'
       preLoaderRoute: typeof ShippingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-interior.xml': {
+      id: '/sitemap-interior.xml'
+      path: '/sitemap-interior.xml'
+      fullPath: '/sitemap-interior.xml'
+      preLoaderRoute: typeof SitemapInteriorDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-pages.xml': {
+      id: '/sitemap-pages.xml'
+      path: '/sitemap-pages.xml'
+      fullPath: '/sitemap-pages.xml'
+      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -751,6 +791,8 @@ const rootRouteChildren: RootRouteChildren = {
   ReturnsRoute: ReturnsRoute,
   SearchRoute: SearchRoute,
   ShippingRoute: ShippingRoute,
+  SitemapInteriorDotxmlRoute: SitemapInteriorDotxmlRoute,
+  SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   WarrantyRoute: WarrantyRoute,

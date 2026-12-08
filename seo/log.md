@@ -125,3 +125,10 @@ Linked from the /dashboards and /interior-parts hubs.
 - Live: home, robots.txt, sitemap.xml, /request-a-part, /contact, /quote, /trade 200 in < 0.9 s; 80 random sitemap URLs pass the same checks (853 further links, none broken); HSTS, nosniff, X-Frame-Options present; http:// → https 301 in one hop; TLS valid to Jan 4 2027.
 - Nothing to fix in code. Still open (SC-015): www.autoglobalsupply.com has no DNS record (NXDOMAIN on Google and Cloudflare resolvers), needs a proxied www record in Cloudflare.
 - Left as intended: part type names inside listing names/slugs and filter labels (Centre Console, Bonnet / Hood, Boot Lid), legal name "IMPORT EXPORT LLC".
+
+## 2026-12-08 — Sitemap focus, US wording, guide links (owner approved)
+- Search Console (Nov 10 – Dec 6): 17 clicks, ~1,600 impressions (US 426 / 3 clicks). Impressions peaked Nov 24 (291) and fell to 6–16/day from Dec 2; only 717 of 19,995 sitemap URLs had any impression. Likely cause: ~18k near-identical product pages with illustrations only.
+- /sitemap.xml is now a sitemap index: /sitemap-pages.xml (146 URLs: static pages, categories, brands, dashboard/interior hubs, guides) and /sitemap-interior.xml (1,578 interior listings). The other ~18,270 /part/ pages stay live, linked and indexable but are no longer in the sitemap.
+- Product pages: "the country we are shipping to" → "the US state we are shipping to" (all listings). W447 VIP guide: "the country where the van is registered" → "the US state where the van is registered".
+- Found & fixed: guide bodies printed [text](/link) markdown as plain text since launch, so all 49 in-guide links (to hubs, /wholesale-auto-parts-usa, listings, /request-a-part) did not exist as links. Markdown.tsx now renders site-relative links; all 27 distinct guide link targets return 200 locally.
+- Build OK, tsc clean; local preview: sitemaps 200 (application/xml), home, hubs, US page, guides and product pages 200.

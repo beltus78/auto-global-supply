@@ -1,24 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getRouterInstance } from "@tanstack/react-start";
-import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
-import { CATALOGUE_DATE, CATEGORIES, MAKES } from "@/lib/taxonomy";
-import { GUIDES } from "@/content/guides";
+import { CATALOGUE_DATE } from "@/lib/taxonomy";
 import { BUSINESS } from "@/lib/business";
 
+// Sitemap index (owner, Dec 2026): Google is pointed at the pages that matter most for US rankings.
+// /sitemap-pages.xml = static pages, categories, brands, dashboard/interior hubs and guides.
+// /sitemap-interior.xml = interior listings (dashboards, seats, trim...).
+// Other /part/ pages stay live and linked from the site, but are not listed here.
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async () => {
-        const router = await getRouterInstance();
-        const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
-        for (const c of CATEGORIES) entries.push({ path: `/category/${c.slug}`, lastmod: CATALOGUE_DATE });
-        for (const m of MAKES) entries.push({ path: `/brands/${m.slug}`, lastmod: CATALOGUE_DATE });
-        for (const m of MAKES) entries.push({ path: `/dashboards/${m.slug}`, lastmod: CATALOGUE_DATE }, { path: `/interior-parts/${m.slug}`, lastmod: CATALOGUE_DATE });
-        for (const g of GUIDES) entries.push({ path: `/guides/${g.slug}`, lastmod: g.published });
-        const { ITEMS } = await import("@/lib/catalog-index.server");
-        for (const i of ITEMS.slice(0, 45000)) entries.push({ path: `/part/${i.slug}`, lastmod: CATALOGUE_DATE });
-        return new Response(sitemapXML(BUSINESS.website, entries), { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" } });
+        const base = BUSINESS.website.replace(/\/$/, "");
+        const maps = ["/sitemap-pages.xml", "/sitemap-interior.xml"];
+        const body = `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${maps
+          .map((p) => `<sitemap><loc>${base}${p}</loc><lastmod>${CATALOGUE_DATE}</lastmod></sitemap>`)
+          .join("")}</sitemapindex>`;
+        return new Response(body, { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" } });
       },
     },
   },
