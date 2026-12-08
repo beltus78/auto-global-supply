@@ -9,6 +9,7 @@ import { productQuery } from "@/lib/catalog.functions";
 import { whatsappUrl } from "@/lib/business";
 import { aspName, categoryBy, conditions, engineBy, fuelName, gearboxBy, makeBy, partTypeBy, productDescription, vehicleBy, years, type ProductRow } from "@/lib/taxonomy";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
+import { VEHICLE_INTERIORS, interiorGroup } from "@/content/vehicle-interiors";
 
 /** <title> for long listing names (search results show ~65 characters). The H1 and the listing name stay unchanged. */
 function shortTitle(p: { name: string; make: string; veh: string | null }): string {
@@ -74,6 +75,9 @@ function PartPage() {
   const g = p.gbx ? gearboxBy.get(p.gbx) : undefined;
   const make = makeBy.get(v?.make ?? p.make);
   const fitVehicles = e ? e.vehicles.map((id) => vehicleBy.get(id)).filter(Boolean) : [];
+  const vi = p.cat === "interior" && v ? VEHICLE_INTERIORS[v.id] : undefined;
+  const viGroup = vi ? interiorGroup(p.ptype) : undefined;
+  const viText = vi && viGroup ? vi[viGroup] : undefined;
   const wa = whatsappUrl(`Hello Auto Global Supply, I'd like a quotation for: ${p.name} (${p.sku}). My VIN is: `);
 
   return (
@@ -135,6 +139,14 @@ function PartPage() {
             <div className="prose-ags">
               {p.note ? <p>{p.note}</p> : null}
               <p>{pt?.d}</p>
+              {vi && v ? (
+                <>
+                  <h3>About the {make?.name} {v.model} {v.gen} interior</h3>
+                  <p>{vi.intro}</p>
+                  {viText ? <p>{viText}</p> : null}
+                  {vi.guide ? <p>Read our guide: <Link to="/guides/$slug" params={{ slug: vi.guide.slug }}>{vi.guide.title}</Link>.</p> : null}
+                </>
+              ) : null}
               <p>
                 Catalog listings describe the part type and the vehicles it is listed for. The exact part number depends on the build of your vehicle, so we confirm it from your VIN before quoting. If more than one version exists for your car, the quotation shows which one we matched and why.
               </p>

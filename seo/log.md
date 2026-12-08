@@ -132,3 +132,9 @@ Linked from the /dashboards and /interior-parts hubs.
 - Product pages: "the country we are shipping to" → "the US state we are shipping to" (all listings). W447 VIP guide: "the country where the van is registered" → "the US state where the van is registered".
 - Found & fixed: guide bodies printed [text](/link) markdown as plain text since launch, so all 49 in-guide links (to hubs, /wholesale-auto-parts-usa, listings, /request-a-part) did not exist as links. Markdown.tsx now renders site-relative links; all 27 distinct guide link targets return 200 locally.
 - Build OK, tsc clean; local preview: sitemaps 200 (application/xml), home, hubs, US page, guides and product pages 200.
+
+## 2026-12-08 — Model-specific interior text (owner approved, audit fix 5)
+- New src/content/vehicle-interiors.ts: per-generation text for 18 top US vehicles (S-Class W222/W223, GLE W167, GLS X167, X5 G05, X7 G07, Range Rover L405/L460, F-150 P552/P702, Tahoe/Suburban T1XX, Escalade/ESV T1XL, Silverado 1500 T1XX, Ram 1500 DT, Wrangler JL, Grand Cherokee WL). Shown on their 140 interior /part/ pages as "About the <vehicle> interior": an intro plus a dashboard, seat, steering wheel or console paragraph matched to the part type, and a link to the matching guide where one exists.
+- Facts (model years, screen/cluster sizes, refresh years, seat layouts) checked against GM, Stellantis and Mercedes-Benz USA press releases and US auto media (cars.com, motor1, engadget, The Drive).
+- Listing names, slugs, catalogue index and D1 unchanged. Build OK, tsc clean; all 140 pages 200 locally with one H1 and the new section.
+- Next candidates: Sprinter W907, Cayenne 9YA, Expedition U553, Navigator U554, Sierra/Yukon T1XX, Escalade K2XL, Tahoe/Suburban K2UC/K2YC.
