@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { CF_WEB_ANALYTICS_TOKEN, analyticsEnabled } from "@/lib/analytics";
 import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -69,6 +70,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Marks the page as JS-capable before first paint so reveal animations never flash content.
       { children: "document.documentElement.classList.add('js')" },
       { type: "application/ld+json", children: JSON.stringify(organizationLd) },
+      ...(analyticsEnabled
+        ? [{
+            src: "https://static.cloudflareinsights.com/beacon.min.js",
+            defer: true,
+            "data-cf-beacon": JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN, spa: true }),
+          }]
+        : []),
     ],
   }),
   shellComponent: RootShell,

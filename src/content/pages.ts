@@ -1,3 +1,4 @@
+import { analyticsEnabled } from "@/lib/analytics";
 export type Block = { h?: string; p?: string[]; list?: string[]; ordered?: boolean };
 export type Card = { title: string; text: string };
 export type PageContent = { path: string; title: string; description: string; eyebrow: string; h1: string; intro: string; cards?: Card[]; cardsNumbered?: boolean; blocks: Block[]; cta?: { label: string; to: string } };
@@ -189,7 +190,7 @@ export const PAGES: Record<string, PageContent> = {
       { h: "What we collect", p: ["Contact details you give us (name, email, phone or WhatsApp number, company, US state), vehicle details such as VIN and registration information, the content of your inquiries, and the business details you provide if you apply for a trade account."] },
       { h: "How we use it", p: ["To identify the correct part, prepare quotations, arrange shipping, review trade account applications and respond to your inquiries. We do not sell personal data."] },
       { h: "Sharing", p: ["We may share what is needed with service providers and logistics providers to review or fulfill an inquiry and operate the site."] },
-      { h: "Site storage and cookies", p: ["The site stores your quote list in your browser so it remains available between visits. If you sign in to a trade account, a strictly necessary cookie keeps you signed in. We do not currently use advertising cookies or third-party analytics tracking."] },
+      { h: "Site storage and cookies", p: ["The site stores your quote list in your browser so it remains available between visits. If you sign in to a trade account, a strictly necessary cookie keeps you signed in. We do not use advertising cookies. " + (analyticsEnabled ? "To count page views we use Cloudflare Web Analytics, which sets no cookies and does not identify individual visitors." : "We do not currently use third-party analytics tracking.")] },
       { h: "Security", p: ["We use service providers to operate the website and protect submitted information using reasonable technical and organizational measures. Information needed to answer or fulfill an inquiry is shared only with the service providers and carriers involved."] },
       { h: "Retention", p: ["Inquiry and order records are kept only as long as reasonably needed for support, warranty, dispute resolution and accounting obligations."] },
       { h: "Your rights", p: ["You can ask for a copy of your data, ask us to correct it, or ask us to delete it where we have no outstanding obligation to keep it. Contact us and we'll handle the request."] },
