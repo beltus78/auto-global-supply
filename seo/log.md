@@ -144,3 +144,10 @@ Linked from the /dashboards and /interior-parts hubs.
 - Guide type gains optional `updated`; Article JSON-LD gets dateModified and the sitemap lastmod uses it.
 - Internal links: guide now links /dashboards, /interior-parts, /wholesale-auto-parts-usa and /request-a-part; /interior-parts hub guide list adds it (5); every /part/ page's "part number" bullet links to it.
 - Build OK, tsc clean; guide links all 200 locally.
+
+## 2026-12-10 — Daily check
+- Build OK (no test files), `tsc --noEmit` clean. Local crawl: all 146 /sitemap-pages.xml URLs + 150 random /part/ pages + /quote, /request-a-part, /request-a-part?part=…, /trade, /search, /parts?make=bmw (300 pages, all further internal links/images checked). All 200, one H1, unique titles ≤ 65, descriptions in range, canonicals on autoglobalsupply.com, OG tags and JSON-LD valid (no Product markup), lang en-US, og:locale en_US, no hreflang, all images have alt, no broken links. Filtered views, /quote and prefilled /request-a-part noindex (intended). No prices; no China/international/customs/sourcing wording; "freight" only as "courier, freight or pallet".
+- Live: home, robots.txt, sitemap index and both child sitemaps, /request-a-part, /quote, /contact, /trade, /wholesale-auto-parts-usa, /dashboards, /interior-parts 200 in < 0.7 s; all 146 page URLs + 80 random sitemap URLs pass the same checks, no broken links. HSTS, nosniff, X-Frame-Options present; TLS valid to Jan 8 2027 (apex and www).
+- SC-015 confirmed fixed live: https://www. and http://www. → https://autoglobalsupply.com/ in one 301 (path and query kept); http:// apex also one 301.
+- Found & fixed: the sitemap index gave /sitemap-pages.xml lastmod 2026-11-29 although it holds guides updated Dec 4 and Dec 8 → the index now uses the newest date inside each child sitemap (src/routes/sitemap[.]xml.ts).
+- Left as intended: part type names inside listing names/slugs and filter labels (Centre Console, Bonnet / Hood, Windscreen), legal name "IMPORT EXPORT LLC", old China guide URL kept only as a 301.

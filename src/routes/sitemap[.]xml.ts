@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CATALOGUE_DATE } from "@/lib/taxonomy";
+import { GUIDES } from "@/content/guides";
 import { BUSINESS } from "@/lib/business";
 
 // Sitemap index (owner, Dec 2026): Google is pointed at the pages that matter most for US rankings.
@@ -12,9 +13,14 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const base = BUSINESS.website.replace(/\/$/, "");
-        const maps = ["/sitemap-pages.xml", "/sitemap-interior.xml"];
+        // Each child's lastmod is the newest lastmod inside it (guides carry their own published/updated dates).
+        const pagesDate = GUIDES.reduce((d, g) => {
+          const x = g.updated ?? g.published;
+          return x > d ? x : d;
+        }, CATALOGUE_DATE);
+        const maps: [string, string][] = [["/sitemap-pages.xml", pagesDate], ["/sitemap-interior.xml", CATALOGUE_DATE]];
         const body = `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${maps
-          .map((p) => `<sitemap><loc>${base}${p}</loc><lastmod>${CATALOGUE_DATE}</lastmod></sitemap>`)
+          .map(([p, d]) => `<sitemap><loc>${base}${p}</loc><lastmod>${d}</lastmod></sitemap>`)
           .join("")}</sitemapindex>`;
         return new Response(body, { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" } });
       },
