@@ -5,6 +5,10 @@
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "autoglobalsupply.com", "custom_domain": true },
+    { "pattern": "www.autoglobalsupply.com", "custom_domain": true }
+  ],
   "assets": { "directory": "./dist/client", "not_found_handling": "none" },
   "d1_databases": [
     { "binding": "DB", "database_name": "auto-global-supply", "database_id": "cc74d12c-1635-4c19-8411-ccbd35d37243", "migrations_dir": "migrations" }
