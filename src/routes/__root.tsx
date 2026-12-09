@@ -90,6 +90,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en-US">
       <head>
         <HeadContent />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-N562WFSF4C" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N562WFSF4C');",
+          }}
+        />
       </head>
       <body>
         {children}
