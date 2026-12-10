@@ -151,3 +151,11 @@ Linked from the /dashboards and /interior-parts hubs.
 - SC-015 confirmed fixed live: https://www. and http://www. → https://autoglobalsupply.com/ in one 301 (path and query kept); http:// apex also one 301.
 - Found & fixed: the sitemap index gave /sitemap-pages.xml lastmod 2026-11-29 although it holds guides updated Dec 4 and Dec 8 → the index now uses the newest date inside each child sitemap (src/routes/sitemap[.]xml.ts).
 - Left as intended: part type names inside listing names/slugs and filter labels (Centre Console, Bonnet / Hood, Windscreen), legal name "IMPORT EXPORT LLC", old China guide URL kept only as a 301.
+
+## 2026-12-10 — Climate-region guides, batch 1 (owner approved approach)
+- Owner chose climate-region + model guides over per-state/per-city pages (doorway-page risk). Code targets the US as one market; no state/city lists exist.
+- Competitor check: "wholesale auto parts <city>" is owned by BBB/Superpages directories and Maps; product terms by CARiD, Walmart, Advance Auto Parts, eBay, AmericanTrucks; "dash cracking / Texas sun" answers by forums and thin tip pages — the gap these guides target.
+- New src/content/guides-regions.ts (spread into GUIDES): Southwest sun damage, Texas truck interiors, Florida humidity/flood, Midwest/Northeast winter, Colorado/Utah altitude. Each has its own climate mechanism, failure list, vehicles and FAQ; cross-linked; link /wholesale-auto-parts-usa, hubs, model guides and real /part/ pages. Facts: ASU 2018 Tempe hot-car study (dash 157°F sun / 118°F shade), WHO UV fact sheet (UV rises with altitude, snow reflects UV).
+- /interior-parts hub guide list adds the Southwest guide (6).
+- Build OK, tsc clean; 5 guides 200 locally, one H1, titles 57–59, descriptions 149–160; all 100 internal links 200.
+- Next batches: Pacific Northwest/coastal California; Gulf states (Louisiana, Mississippi, Alabama); Southeast (Georgia, Carolinas); model guides for Ram 1500 DT, Silverado/Sierra T1XX, Escalade, Sprinter W907, Wrangler JL.

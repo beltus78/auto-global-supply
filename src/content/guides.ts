@@ -1,3 +1,5 @@
+import { REGION_GUIDES } from "./guides-regions";
+
 export type Guide = { slug: string; title: string; excerpt: string; description: string; tags: string[]; published: string; /** Last substantial update, YYYY-MM-DD. */ updated?: string; body: string };
 
 export const GUIDES: Guide[] = [
@@ -744,6 +746,7 @@ Fleets, rental operators and dealers often need the same dashboard for several t
 ## Getting a quotation
 Send the VIN, model year and trim, photographs of the current dashboard and a note of any airbag deployment. See the [Tahoe T1XX dashboard assembly](/part/chevrolet-tahoe-t1xx-dashboard-assembly) and the [Suburban T1XX dashboard assembly](/part/chevrolet-suburban-t1xx-dashboard-assembly), browse all [Chevrolet dashboards](/dashboards/chevrolet) or every [dashboard and dashboard kit](/dashboards) we list, and [request a quote](/request-a-part) when you are ready.`,
   },
+  ...REGION_GUIDES,
 ];
 
 export const guideBy = new Map(GUIDES.map((g) => [g.slug, g]));
