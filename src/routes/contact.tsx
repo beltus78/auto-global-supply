@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "@/components/site/WhatsAppButton";
 import { submitContact } from "@/lib/forms.functions";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
 import { pageHead } from "@/lib/seo";
+import { track } from "@/lib/track";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -27,7 +28,7 @@ function ContactPage() {
     setError(null);
     try {
       const res = await submitContact({ data: form });
-      if (res.ok) setDone(true);
+      if (res.ok) { track("generate_lead", { lead_type: "contact" }); setDone(true); }
       else setError(res.error);
     } catch {
       setError("We could not send your message. Please email or WhatsApp us instead.");

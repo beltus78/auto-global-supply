@@ -9,6 +9,7 @@ import { submitQuote } from "@/lib/forms.functions";
 import { tradeProfileQuery } from "@/lib/trade.functions";
 import { whatsappUrl } from "@/lib/business";
 import { pageHead } from "@/lib/seo";
+import { track } from "@/lib/track";
 
 export const Route = createFileRoute("/quote")({
   staticData: { sitemap: false },
@@ -38,6 +39,7 @@ function QuotePage() {
     try {
       const res = await submitQuote({ data: { ...form, items: basket.items.map((i) => ({ slug: i.slug, sku: i.sku, name: i.name, qty: i.qty, note: i.note })) } });
       if (res.ok) {
+        track("generate_lead", { lead_type: "quote", items: basket.items.length });
         setDone(res.ref ?? "");
         basket.clear();
         window.scrollTo({ top: 0 });

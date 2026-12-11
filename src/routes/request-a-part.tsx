@@ -10,6 +10,7 @@ import { tradeProfileQuery } from "@/lib/trade.functions";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
 import { MAKES } from "@/lib/taxonomy";
 import { pageHead } from "@/lib/seo";
+import { track } from "@/lib/track";
 
 export const Route = createFileRoute("/request-a-part")({
   staticData: { sitemap: true },
@@ -41,6 +42,7 @@ function RequestPage() {
     try {
       const res = await submitPartRequest({ data: { ...form, quantity: Math.max(1, parseInt(form.quantity, 10) || 1) } });
       if (res.ok) {
+        track("generate_lead", { lead_type: "part_request" });
         setDone(res.ref ?? "");
         window.scrollTo({ top: 0 });
       } else setError(res.error);

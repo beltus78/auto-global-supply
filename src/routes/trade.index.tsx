@@ -7,6 +7,7 @@ import { Field, FormError, Honeypot, Success } from "@/components/site/Field";
 import { submitTradeApplication } from "@/lib/forms.functions";
 import { requestSignInLink, tradeProfileQuery } from "@/lib/trade.functions";
 import { pageHead } from "@/lib/seo";
+import { track } from "@/lib/track";
 
 export const Route = createFileRoute("/trade/")({
   staticData: { sitemap: true },
@@ -76,7 +77,7 @@ function TradePage() {
     setError(null);
     try {
       const res = await submitTradeApplication({ data: form });
-      if (res.ok) { setDone(true); window.scrollTo({ top: 0 }); } else setError(res.error);
+      if (res.ok) { track("generate_lead", { lead_type: "trade_account" }); setDone(true); window.scrollTo({ top: 0 }); } else setError(res.error);
     } catch {
       setError("We could not send your application. Check your connection and try again.");
     } finally {
