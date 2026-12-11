@@ -19,6 +19,7 @@ export function SiteFooter() {
             <a href={`mailto:${BUSINESS.email}`} className="hover:text-signal">{BUSINESS.email}</a>
             <a href={BUSINESS.usPhoneHref} className="hover:text-signal"><span className="text-steel-muted">US contact</span> {BUSINESS.usPhone}</a>
           </div>
+          <p className="mt-3 max-w-sm text-[12.5px] text-steel-muted">For parts buyers only. We do not need shipping, logistics or marketing services.</p>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-sm mt-5 bg-whatsapp text-white hover:brightness-110"><WhatsAppIcon className="h-4 w-4" /> Inquire on WhatsApp</a>
         </div>
         <div>

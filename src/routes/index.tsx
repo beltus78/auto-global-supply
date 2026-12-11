@@ -19,7 +19,7 @@ const FEATURES = [
   { Icon: Globe2, title: "US registered company", text: "AUTO SPARE PARTS IMPORT EXPORT LLC, registered in Opa-locka, Florida." },
   { Icon: Boxes, title: "New & replacement parts", text: "New, used and remanufactured options, depending on the part and your preference." },
   { Icon: PackageSearch, title: "Built for bulk buyers", text: "Send a full parts list and get one quotation, with volume pricing for repeat orders." },
-  { Icon: Truck, title: "Free shipping, 1–3 business days", text: "Free to every US state, bulk orders included. Courier, freight and pallet delivery." },
+  { Icon: Truck, title: "Free shipping, 1–3 business days", text: "Free to every US state, bulk orders included, arranged by our own team." },
 ];
 
 const STEPS = [

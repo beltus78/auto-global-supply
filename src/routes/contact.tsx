@@ -4,7 +4,8 @@ import { Mail, MapPin, Phone, Star } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Field, FormError, Honeypot } from "@/components/site/Field";
 import { WhatsAppIcon } from "@/components/site/WhatsAppButton";
-import { submitContact } from "@/lib/forms.functions";
+import { PartsBuyersOnly } from "@/components/site/PartsBuyersOnly";
+import { CONTACT_TOPICS, submitContact } from "@/lib/forms.functions";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
 import { pageHead } from "@/lib/seo";
 import { track } from "@/lib/track";
@@ -16,11 +17,11 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", body: "", hp: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", topic: "" as "" | (typeof CONTACT_TOPICS)[number], subject: "", body: "", hp: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -39,9 +40,10 @@ function ContactPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ name: "Contact" }]} eyebrow="Contact" title="Contact us" intro="For a quotation, the request form or WhatsApp is fastest. We hold our own stock and sell to trade buyers only, so vendor and business proposals are not answered." />
+      <PageHeader crumbs={[{ name: "Contact" }]} eyebrow="Contact" title="Contact us" intro="For a quotation, the request form or WhatsApp is fastest. Our email and WhatsApp line are for parts buyers only." />
       <div className="wrap grid gap-8 py-8 lg:grid-cols-[1fr_1fr] lg:py-12">
         <div className="space-y-4">
+          <PartsBuyersOnly />
           <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
             <a href={`mailto:${BUSINESS.email}`} className="bg-panel p-5 hover:bg-paper"><Mail className="h-5 w-5" /><p className="label mt-3">Email</p><p className="font-semibold">{BUSINESS.email}</p></a>
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="bg-panel p-5 hover:bg-paper"><WhatsAppIcon className="h-5 w-5 text-whatsapp" /><p className="label mt-3">WhatsApp</p><p className="font-semibold">{BUSINESS.usPhone}</p></a>
@@ -71,8 +73,14 @@ function ContactPage() {
               <Field label="Full name" htmlFor="c-name" required><input id="c-name" className="field" required value={form.name} onChange={set("name")} autoComplete="name" /></Field>
               <Field label="Email" htmlFor="c-email" required><input id="c-email" type="email" className="field" required value={form.email} onChange={set("email")} autoComplete="email" /></Field>
               <Field label="Phone / WhatsApp" htmlFor="c-phone"><input id="c-phone" type="tel" className="field" value={form.phone} onChange={set("phone")} autoComplete="tel" /></Field>
+              <Field label="What is this about?" htmlFor="c-topic" required className="sm:col-span-2">
+                <select id="c-topic" className="field" required value={form.topic} onChange={set("topic")}>
+                  <option value="" disabled>Choose one</option>
+                  {CONTACT_TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
+              </Field>
               <Field label="Subject" htmlFor="c-subject"><input id="c-subject" className="field" value={form.subject} onChange={set("subject")} /></Field>
-              <Field label="Message" htmlFor="c-body" required className="sm:col-span-2"><textarea id="c-body" className="field min-h-36" required value={form.body} onChange={set("body")} /></Field>
+              <Field label="Message" htmlFor="c-body" required className="sm:col-span-2"><textarea id="c-body" className="field min-h-36" required value={form.body} onChange={set("body")} placeholder="Part needed, vehicle (make, model, year) and VIN if you have it" /></Field>
             </div>
             <Honeypot value={form.hp} onChange={(v) => setForm((f) => ({ ...f, hp: v }))} />
             <div className="mt-4"><FormError message={error} /></div>

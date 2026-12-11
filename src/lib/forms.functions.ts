@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { looksLikePitch } from "./pitch-filter";
 
 const text = (max: number) => z.string().trim().max(max);
 const opt = (max: number) => text(max).optional().transform((v) => (v ? v : null));
@@ -52,10 +53,13 @@ export const tradeSchema = z.object({
   hp,
 });
 
+export const CONTACT_TOPICS = ["A part or a quotation", "An order I placed", "Trade account", "Offering a service to Auto Global Supply"] as const;
+
 export const contactSchema = z.object({
   name: text(100).min(2, "Enter your name"),
   email,
   phone: opt(40),
+  topic: z.enum(CONTACT_TOPICS),
   subject: opt(160),
   body: text(4000).min(5, "Enter your message"),
   hp,
@@ -111,7 +115,7 @@ export const submitQuote = createServerFn({ method: "POST" })
         subject: `We received your quote request ${ref}`,
         html: mailHtml({
           heading: "Your quote request is with our parts team",
-          intro: `Thank you, ${v.name}. Your reference is ${ref}. We check fitment and availability for each part and reply by email with price, condition, lead time and shipping cost. If you have a VIN or part numbers you have not sent yet, reply to this email with them.`,
+          intro: `Thank you, ${v.name}. Your reference is ${ref}. We check fitment and availability for each part and reply by email with price, condition and lead time. Shipping within the US is free. If you have a VIN or part numbers you have not sent yet, reply to this email with them.`,
           items,
           outro: "Nothing is charged at this stage. An order is only placed once you approve the quotation.",
         }),
@@ -133,15 +137,17 @@ export const submitPartRequest = createServerFn({ method: "POST" })
     const { currentAccount } = await import("./trade.server");
     const account = await currentAccount();
     const ref = makeRef("R");
+    const pitch = looksLikePitch(v.part_name, v.notes);
     try {
       await getDb()
         .prepare("INSERT INTO part_requests (id,ref,name,email,phone,country,make,model,year,vin,engine,part_name,oem,condition,quantity,notes,trade_account_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-        .bind(crypto.randomUUID(), ref, v.name, v.email, v.phone, v.country, v.make, v.model, v.year, v.vin, v.engine, v.part_name, v.oem, v.condition, v.quantity, v.notes, account?.id ?? null)
+        .bind(crypto.randomUUID(), ref, v.name, v.email, v.phone, v.country, v.make, v.model, v.year, v.vin, v.engine, pitch ? `[Filtered pitch] ${v.part_name}`.slice(0, 300) : v.part_name, v.oem, v.condition, v.quantity, v.notes, account?.id ?? null)
         .run();
     } catch (e) {
       console.error("part request save failed", e);
       return { ok: false, error: "We could not save your request. Please try again or contact us on WhatsApp." };
     }
+    if (pitch) return { ok: true, ref };
     const { sendMail, mailHtml, salesInbox } = await import("./mail.server");
     const rows: [string, unknown][] = [["Part needed", v.part_name], ["Part number", v.oem], ["Quantity", v.quantity], ["Condition", v.condition], ["Vehicle", [v.make, v.model, v.year].filter(Boolean).join(" ")], ["VIN", v.vin], ["Engine", v.engine], ["Notes", v.notes]];
     await Promise.allSettled([
@@ -218,14 +224,18 @@ export const submitContact = createServerFn({ method: "POST" })
     const v = parsed.data;
     const limited = await guard("contact");
     if (limited) return { ok: false, error: limited };
+    const pitch = v.topic === CONTACT_TOPICS[3] || looksLikePitch(v.subject, v.body);
+    const subject = `${pitch ? "[Filtered pitch] " : ""}${v.topic}${v.subject ? `: ${v.subject}` : ""}`;
     const { getDb } = await import("./env.server");
     try {
-      await getDb().prepare("INSERT INTO messages (id,name,email,phone,subject,body) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(), v.name, v.email, v.phone, v.subject, v.body).run();
+      await getDb().prepare("INSERT INTO messages (id,name,email,phone,subject,body) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(), v.name, v.email, v.phone, subject, v.body).run();
     } catch (e) {
       console.error("message save failed", e);
       return { ok: false, error: "We could not send your message. Please email or WhatsApp us instead." };
     }
+    // Vendor pitches stay in D1 (admin) but never reach the sales inbox.
+    if (pitch) return { ok: true };
     const { sendMail, mailHtml, salesInbox } = await import("./mail.server");
-    await sendMail({ to: salesInbox(), replyTo: v.email, subject: `Website message: ${v.subject || v.name}`, html: mailHtml({ heading: "Website message", rows: [["Name", v.name], ["Email", v.email], ["Phone", v.phone], ["Subject", v.subject], ["Message", v.body]] }) });
+    await sendMail({ to: salesInbox(), replyTo: v.email, subject: `Website message: ${v.subject || v.topic}`, html: mailHtml({ heading: "Website message", rows: [["Name", v.name], ["Email", v.email], ["Phone", v.phone], ["Topic", v.topic], ["Subject", v.subject], ["Message", v.body]] }) });
     return { ok: true };
   });

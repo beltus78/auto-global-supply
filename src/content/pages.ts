@@ -114,7 +114,7 @@ export const PAGES: Record<string, PageContent> = {
   shipping: {
     path: "/shipping",
     title: "Free Auto Parts Shipping Across the USA | Auto Global Supply",
-    description: "Free shipping on automotive parts to every US state, delivered in 1 to 3 business days, bulk orders included. Courier, freight and pallet delivery.",
+    description: "Free shipping on automotive parts to every US state, delivered in 1 to 3 business days, bulk orders included. Delivery is arranged by our own team.",
     eyebrow: "Shipping",
     h1: "Free shipping across the United States",
     intro: "Shipping is free to every US state, and orders arrive in 1 to 3 business days, bulk orders included. We ship to repair shops, dealers, parts stores, fleets and other buyers by courier, freight or pallet, depending on the size of the order.",
@@ -128,6 +128,7 @@ export const PAGES: Record<string, PageContent> = {
       { h: "Cost", p: ["Shipping within the United States is free. There is no shipping charge on your quotation."] },
       { h: "Packing", p: ["Engines and transmissions travel on pallets or in crates. Body panels and lighting are packed to protect edges and lenses. Dashboards and seats are crated or packed in reinforced cartons. Smaller components are boxed and, for mixed orders, consolidated into one shipment."] },
       { h: "Tracking", p: ["You receive tracking details when the order leaves."] },
+      { h: "Carriers and logistics companies", p: ["Delivery is arranged by our own team. We are not looking for new carriers, freight forwarders, brokers or logistics services, and we do not reply to those offers. Our contact details are for parts buyers only."] },
     ],
     cta: { label: "Request a quote", to: "/request-a-part" },
   },

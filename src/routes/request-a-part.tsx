@@ -89,7 +89,7 @@ function RequestPage() {
               <Field label="Email" htmlFor="r-email" required><input id="r-email" type="email" className="field" required value={form.email} onChange={set("email")} autoComplete="email" /></Field>
               <Field label="Phone / WhatsApp" htmlFor="r-phone"><input id="r-phone" type="tel" className="field" value={form.phone} onChange={set("phone")} autoComplete="tel" /></Field>
               <Field label="Ship to state" htmlFor="r-country" required><input id="r-country" className="field" required placeholder="e.g. Texas" value={form.country} onChange={set("country")} autoComplete="address-level1" /></Field>
-              <Field label="Anything else" htmlFor="r-notes" className="sm:col-span-2"><textarea id="r-notes" className="field" value={form.notes} onChange={set("notes")} placeholder="Deadline, city or port, how the fault shows up…" /></Field>
+              <Field label="Anything else" htmlFor="r-notes" className="sm:col-span-2"><textarea id="r-notes" className="field" value={form.notes} onChange={set("notes")} placeholder="Deadline, delivery city, how the fault shows up…" /></Field>
             </div>
             <Honeypot value={form.hp} onChange={(v) => setForm((f) => ({ ...f, hp: v }))} />
             <div className="mt-4"><FormError message={error} /></div>
