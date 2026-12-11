@@ -26,9 +26,9 @@ Turbocharger position, wiring plugs and mounting brackets vary between applicati
   },
   {
     slug: "how-to-find-your-oem-part-number",
-    title: "How to Find Your OEM Part Number (by VIN or on the Part)",
+    title: "OEM Part Number: What It Is and How to Find It by VIN",
     excerpt: "Where the OEM part number is printed, how to look it up by VIN, how to read Mercedes, BMW, Ford, GM and Mopar numbers, and what to send for a quote.",
-    description: "Find the OEM part number for any car part: where it is printed, how to look it up by VIN, brand number formats and what to do when the number is gone.",
+    description: "What an OEM (manufacturer) part number is, where it is printed on the part, how to find it by VIN, brand number formats and what to do when it is gone.",
     tags: ["Guides", "OEM"],
     published: "2026-09-12",
     updated: "2026-12-08",
