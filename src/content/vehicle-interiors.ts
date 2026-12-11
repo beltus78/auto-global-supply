@@ -159,6 +159,9 @@ const ESCALADE_T1XL: VehicleInterior = {
     "2021 to 2024 trucks have a 38-inch curved OLED display made of three screens: a 14.2-inch cluster, a 16.9-inch center screen and a 7.2-inch touch panel to the left of the wheel. From the 2025 model year a curved pillar-to-pillar display measures 55 inches diagonally. Tell us the model year and trim when you ask for a quote.",
   seats:
     "Second-row seats are a bench or captain's chairs, and rear-seat entertainment uses 12.6-inch screens on the front seat backs. The 2025 Executive Second Row package adds massaging seats. Send the VIN, the seat layout and the interior color.",
+  wheel:
+    "The 2025 refresh brought a new steering wheel, so 2021 to 2024 and 2025-on wheels are different parts. Trucks with Super Cruise use a wheel with a light bar along the top of the rim, and heated rims and trim materials change the part number too. The VIN settles which one fits.",
+  guide: { slug: "cadillac-escalade-steering-wheel-replacement", title: "Cadillac Escalade steering wheel replacement guide" },
 };
 
 const SILVERADO_T1XX: VehicleInterior = {

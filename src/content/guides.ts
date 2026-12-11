@@ -746,6 +746,76 @@ Fleets, rental operators and dealers often need the same dashboard for several t
 ## Getting a quotation
 Send the VIN, model year and trim, photographs of the current dashboard and a note of any airbag deployment. See the [Tahoe T1XX dashboard assembly](/part/chevrolet-tahoe-t1xx-dashboard-assembly) and the [Suburban T1XX dashboard assembly](/part/chevrolet-suburban-t1xx-dashboard-assembly), browse all [Chevrolet dashboards](/dashboards/chevrolet) or every [dashboard and dashboard kit](/dashboards) we list, and [request a quote](/request-a-part) when you are ready.`,
   },
+  {
+    slug: "cadillac-escalade-steering-wheel-replacement",
+    title: "Cadillac Escalade Steering Wheel Replacement Guide",
+    excerpt: "Worn leather, a dead heated rim, broken switches or a Super Cruise light bar fault? How Escalade steering wheels differ by generation and what to send before you order.",
+    description: "Cadillac Escalade steering wheel replacement for 2015–2020, 2021–2024 and 2025-on Escalade and ESV: heated rims, Super Cruise light bar, airbags and quotes.",
+    tags: ["Cadillac", "Interior parts", "Steering wheels"],
+    published: "2026-12-11",
+    body: `The steering wheel is the part of an Escalade the driver touches most, and on a full-size luxury SUV it shows wear early. Leather goes shiny and cracks at the ten-and-two positions, wood trim chips, switch buttons stop responding, and heated rims fail. On newer trucks the wheel also carries the Super Cruise light bar, so a fault there is more than cosmetic.
+
+For repair shops, body shops, dealers reconditioning trade-ins and fleet or livery operators, the difficult part is not finding "an Escalade steering wheel". It is getting the one that matches the truck in the bay. This guide explains what changes between generations, what decides the part within one generation, and what to send so the quotation is right the first time.
+
+## When the steering wheel needs replacing
+- **Worn or damaged rim.** Cracked, peeling or shiny leather, chipped or lifted wood trim, and cuts from rings or keys. Reconditioning dealers see this on high-mileage trucks.
+- **Heated rim failure.** The rim stays cold, heats only in one area or sets a fault. The heating element sits inside the rim, so the fix is often a complete wheel.
+- **Switches and controls.** Audio, cruise, voice and driver display buttons that stick or stop working. Sometimes the switch pack can be replaced on its own; when the wiring or housing is damaged, the wheel is the better repair.
+- **Super Cruise light bar.** On trucks with Super Cruise, the light bar on the wheel shows system status and attention alerts. Damage to the rim or light bar area needs a wheel built for Super Cruise.
+- **Collision repair.** After a frontal crash the wheel, airbag and clockspring are often replaced together.
+- **Trim pieces.** Spoke covers and appliques can be ordered separately when the rest of the wheel is fine. GM ran a customer satisfaction program for some 2023 Escalade and ESV trucks built with the wrong steering wheel spoke applique, which shows how small trim differences can be.
+
+## Know your generation
+Escalade steering wheels change completely between generations, so start with the model year.
+
+### 2015–2020 (K2XL)
+This generation has a column-mounted shifter behind the wheel and a wheel with audio, cruise and driver display controls. Rim material and trim inserts follow the trim level, and a heated rim was fitted on many trucks. A wood-and-leather wheel and an all-leather wheel are different parts even on the same model year.
+
+### 2021–2024 (T1XL)
+The redesigned Escalade arrived with a new interior built around a curved display, and a new steering wheel to match. Super Cruise was available on this generation; trucks that have it use a wheel with the light bar along the top of the rim, and Super Cruise also relies on a driver attention camera on the steering column. A wheel from a truck without Super Cruise is not the right part for one that has it.
+
+### 2025 on (T1XL refresh)
+For 2025 Cadillac refreshed the interior with a 55-inch pillar-to-pillar display, a new steering wheel and a column-mounted shifter, and made Super Cruise standard on all trims. Wheels from 2021–2024 trucks do not carry over, so always give the exact model year.
+
+## Escalade, Escalade ESV, Tahoe and Yukon
+Within one generation, the Escalade and the long-wheelbase Escalade ESV share the same cabin design, and the trim and options decide the steering wheel. The Chevrolet Tahoe, Suburban and GMC Yukon sit on the same platform but use their own wheels, trims and badges, so treat them as separate parts. If you also need the dashboard on a Tahoe or Suburban, see our [Chevy Tahoe dashboard replacement guide](/guides/chevy-tahoe-dashboard-replacement-guide).
+
+## What changes the part within one generation
+The VIN settles most of these, but it helps to check:
+1. **Heated rim.** Heated and non-heated wheels have different wiring and part numbers.
+2. **Super Cruise.** Wheels for Super Cruise trucks carry the light bar and its connector.
+3. **Rim material.** All leather, wood and leather, or the sport and V-Series versions.
+4. **Color and stitching.** The rim color follows the interior color. Photograph the wheel in daylight.
+5. **Switch layout.** Control buttons and their housings change with the year and equipment.
+
+## New, used or a recovered wheel?
+**A used wheel** from a donor truck of the same generation and equipment is usually the most economical repair for a worn rim or a failed heater. Ask for photographs of the actual wheel: the top and the grip areas, the switches, the back cover and the connectors.
+
+**A new wheel** suits a truck you plan to keep or a reconditioning job where the finish has to be perfect. Availability depends on the exact version, and the quotation states it.
+
+**Re-covering the rim** with new leather can work when only the surface is worn, but it does not fix a failed heater, a broken light bar or damaged switches.
+
+## Airbags and safety systems
+The driver airbag sits in the center of the wheel and is a safety part. Our steering wheel listings are supplied without the airbag module unless the quotation says otherwise. After a deployment the airbag, clockspring and any other parts the repair procedure lists must be replaced, and the work belongs with a qualified repair shop. Tell us whether the airbag deployed. After fitting, the shop should scan the truck, clear stored faults and confirm that the heated rim, switches and, where fitted, Super Cruise work as they should. Our guide to [replacement seats, wiring and airbags](/guides/replacement-car-seats-wiring-airbags-fitment) covers the same safety points for seats.
+
+## Fitting
+Replacing the wheel means disarming the airbag system, removing the airbag module, unplugging the switch, heater and light bar connectors and pulling the wheel from the column. It is a repair shop job. While the wheel is off, check the clockspring and the column switches, because replacing a failing part at the same time saves a second round of labor.
+
+## Ordering for several trucks
+Livery operators, fleets and dealers often need the same wheel for several trucks. Send one VIN per truck: Escalades that look identical can differ in heated rim, Super Cruise and color, and checking each VIN avoids one wrong part in the order. Quotations are in USD, and our [wholesale page for US buyers](/wholesale-auto-parts-usa) explains how trade and bulk orders work.
+
+## Common questions
+**Will an Escalade ESV steering wheel fit a standard Escalade?** Within the same generation they share the cabin design, so often yes, as long as the heated rim, Super Cruise, rim material and color match. The VIN confirms it.
+
+**Can I fit a 2025 wheel to a 2021–2024 Escalade?** Not as a direct swap. The wheel design, controls and wiring changed with the refresh.
+
+**Does the wheel come with the airbag?** Our steering wheel listings are supplied without the airbag module. The quotation lists exactly what is included.
+
+**How is a steering wheel shipped?** Boxed and padded, with the rim protected. Shipping is free to every US state, bulk orders included, and takes 1 to 3 business days.
+
+## Getting a quotation
+Send the VIN, model year and trim, photographs of the current wheel from the front and back, and a note of any airbag deployment. See the [2021-on Escalade steering wheel](/part/cadillac-escalade-t1xl-steering-wheel), the [Escalade ESV steering wheel](/part/cadillac-escalade-esv-t1xl-steering-wheel) and the [2015–2020 Escalade steering wheel](/part/cadillac-escalade-k2xl-steering-wheel), browse all [Cadillac interior parts](/interior-parts/cadillac) or every [car interior part](/interior-parts) we list, and [request a quote](/request-a-part) when you are ready.`,
+  },
   ...REGION_GUIDES,
 ];
 
