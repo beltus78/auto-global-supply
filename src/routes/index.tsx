@@ -1,7 +1,7 @@
 import type React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Boxes, CarFront, Globe2, PackageSearch, Truck } from "lucide-react";
+import { ArrowRight, Boxes, CarFront, MapPin, PackageSearch, Truck } from "lucide-react";
 import { VehicleFinder } from "@/components/site/VehicleFinder";
 import { PartArt } from "@/components/site/PartArt";
 import { HeroRig, Ticker } from "@/components/site/HeroRig";
@@ -16,7 +16,7 @@ import { pageHead } from "@/lib/seo";
 
 const FEATURES = [
   { Icon: CarFront, title: "VIN-based fitment", text: "Vehicle details identify the required specification before an order is finalized." },
-  { Icon: Globe2, title: "US registered company", text: "AUTO SPARE PARTS IMPORT EXPORT LLC, registered in Opa-locka, Florida." },
+  { Icon: MapPin, title: "US registered company", text: "Florida-registered company, based in Opa-locka, Florida." },
   { Icon: Boxes, title: "New & replacement parts", text: "New, used and remanufactured options, depending on the part and your preference." },
   { Icon: PackageSearch, title: "Built for bulk buyers", text: "Send a full parts list and get one quotation, with volume pricing for repeat orders." },
   { Icon: Truck, title: "Free shipping, 1–3 business days", text: "Free to every US state, bulk orders included, arranged by our own team." },
