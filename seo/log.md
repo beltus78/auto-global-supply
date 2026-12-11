@@ -169,3 +169,8 @@ Linked from the /dashboards and /interior-parts hubs.
 - Ideas for next time: Escalade K2XL interior listings; Mercedes Sprinter W907 dashboard/seats; strengthen /part/rolls-royce-cullinan-rr31-dashboard-assembly (pos 10.5); both hub guide lists are full (6) — swap the oldest generic guide when adding.
 
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
+
+## 2026-12-11 — Layout shift fix and search typos (owner approved)
+- Stats read in the dashboards (Windsor.ai no longer used): GSC 28 days to Dec 9: 18 clicks, 1,610 impressions, pos 34.7; last 7 days 83 impressions, US 46%. Indexed 8,510; discovered-not-indexed 11,324; sitemap index read Dec 10 (1,724 URLs). Cloudflare Web Analytics since Dec 9: ~360 visits (US 69), direct 251, chatgpt.com 9; LCP p75 1.2 s; CLS poor on 8% of loads (footer).
+- Found & fixed: the query cache was not sent from SSR to the browser, so useSuspenseQuery suspended during hydration and the page content vanished for ~100 ms (footer jumped up; CLS ~1.6 on every page after the first load, and a duplicate server-function request per page view). Added @tanstack/react-router-ssr-query (setupRouterSsrQueryIntegration, wrapQueryClient: false) in src/router.tsx. Local Playwright: CLS 1.6 → 0 on /, /parts, product pages, hubs and guides (mobile and desktop); client navigation hub → make → part and /parts filters still work, no console errors.
+- Catalog search: TYPOS map in src/lib/catalog.functions.ts fixes common make and part misspellings/nicknames before searching (bentely → bentley: 0 → 513 results; chevy, porshe, rangerover, dashbaord, vw, volkswagon...).

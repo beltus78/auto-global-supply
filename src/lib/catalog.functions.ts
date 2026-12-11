@@ -19,10 +19,34 @@ export const searchSchema = z.object({
 });
 export type CatalogueSearch = z.infer<typeof searchSchema>;
 
+// Common misspellings and nicknames typed into the catalog search (search log, Dec 2026: "bentely"
+// found 0 results while "bentley" found 513). Keys are single typed words; values replace them.
+const TYPOS: Record<string, string> = {
+  bentely: "bentley", bently: "bentley", bentlee: "bentley",
+  mercedez: "mercedes", mercades: "mercedes", mersedes: "mercedes",
+  porshe: "porsche", porche: "porsche", porsh: "porsche",
+  lamborgini: "lamborghini", lamborghine: "lamborghini", lambo: "lamborghini",
+  maserrati: "maserati", masserati: "maserati", maseratti: "maserati",
+  rollsroyce: "rolls-royce", "rolls-roys": "rolls-royce", roys: "royce",
+  rangerover: "range rover", landrover: "land rover",
+  volkswagon: "volkswagen", vw: "volkswagen",
+  chevy: "chevrolet", chevorlet: "chevrolet", chevrolette: "chevrolet",
+  cadilac: "cadillac", caddilac: "cadillac",
+  hyundia: "hyundai", hundai: "hyundai", huyndai: "hyundai",
+  nissian: "nissan", toyta: "toyota", toyoto: "toyota",
+  jaguer: "jaguar", jagaur: "jaguar", lexsus: "lexus", lincon: "lincoln", telsa: "tesla",
+  dashbaord: "dashboard", dasboard: "dashboard", dashbord: "dashboard", dashborad: "dashboard",
+  stearing: "steering", steeringwheel: "steering wheel", transmision: "transmission", tranmission: "transmission",
+  infotaiment: "infotainment", instrumentcluster: "instrument cluster",
+};
+
 function tokens(q?: string) {
   return (q ?? "")
     .toLowerCase()
     .replace(/[^a-z0-9.\- ]+/g, " ")
+    .split(/\s+/)
+    .map((w) => TYPOS[w] ?? w)
+    .join(" ")
     // Mercedes model names typed the French/Italian or German way: "classe v", "v klasse" -> "v-class"
     .replace(/\bclasse\s+([a-z]{1,3})\b/g, "$1-class")
     .replace(/\b([a-z]{1,3})[\s-]?klasse\b/g, "$1-class")
