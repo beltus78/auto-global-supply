@@ -177,3 +177,9 @@ Linked from the /dashboards and /interior-parts hubs.
 
 ## 2026-12-12 (site check, Project of the day)
 - /guides/how-to-find-your-oem-part-number: title/H1 now "OEM Part Number: What It Is and How to Find It by VIN" and description mentions "manufacturer part number" (Search Console: 166 impressions, pos ~34, queries "how to find part number", "manufacturer part number", "what is an oem number").
+
+## 2026-12-14 — Deep check + weekly catalogue review
+- Build OK, tsc clean (no test files). Local crawl: all 148 non-/part/ sitemap URLs + 150 random /part/ pages + /quote, /request-a-part, /trade, /search, /parts?make=bmw, /contact, /wholesale (305 pages, 5,112 further internal links): all 200, one H1, titles ≤ 65 (decoded), descriptions in range, canonicals on autoglobalsupply.com, OG tags, JSON-LD valid (no Product markup), lang en-US, og:locale en_US, GA4 G-N562WFSF4C on every page, no banned China/international/customs/sourcing wording, no prices, no placeholders, only 1–3 business days.
+- Live: home 0.45 s, robots.txt 0.18 s, sitemap index 0.46 s; 232 URLs (148 page URLs + 80 random sitemap URLs, plus 4,318 linked URLs) pass the same checks. HSTS, nosniff, X-Frame-Options; TLS valid to Jan 12 2027 (apex and www).
+- SC-036 fixed (already live): http://autoglobalsupply.com and http://www. now answer one 301 to https://autoglobalsupply.com/ (path and query kept) from a data-centre IP, also with a non-browser User-Agent.
+- Catalog search fixes from the weekly review (see seo/catalogue-log.md): filler words and model years dropped, Mercedes badges ("s 550") read as the model, "schermo" → screen, seat/screen synonyms; numeric ?q= values no longer dropped.

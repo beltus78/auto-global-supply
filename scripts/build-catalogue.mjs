@@ -26,6 +26,8 @@ const SYN = {
   "drive-unit": "motor electric motor", "front-cut": "nose cut half cut front clip front end assembly", "facelift-conversion-kit": "upgrade kit new look lci conversion body kit",
   "dashboard-upgrade-kit": "dash upgrade screen upgrade interior conversion", "vip-interior-conversion": "maybach style luxury van interior captain seats", "infotainment-upgrade": "android screen carplay head unit upgrade",
   "complete-seat-set": "seats full set", "clutch-pack": "dual clutch assembly duel clutch dct clutch kit", "interior-upgrade-package": "interior kit retrofit", "front-bumper": "bumper cover", "rear-bumper": "bumper cover", "side-step-set": "running boards",
+  // search log Dec 2026: "front and rear seats for s 550 ...", "schermo (screen) land rover discovery 2015"
+  "infotainment-screen": "screen touchscreen touch screen monitor", "front-seat-set": "seats front seats", "rear-seat": "seats rear seats bench",
 };
 
 const FOCUS = new Set(["dashboard", "dashboard-upgrade-kit", "vip-interior-conversion", "complete-seat-set", "steering-wheel"]);

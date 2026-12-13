@@ -38,7 +38,14 @@ const TYPOS: Record<string, string> = {
   dashbaord: "dashboard", dasboard: "dashboard", dashbord: "dashboard", dashborad: "dashboard",
   stearing: "steering", steeringwheel: "steering wheel", transmision: "transmission", tranmission: "transmission",
   infotaiment: "infotainment", instrumentcluster: "instrument cluster",
+  schermo: "screen",
 };
+
+// Filler words in sentence-style searches ("front and rear seats for s 550 mercedes benz 2014", search log
+// Dec 2026, 0 results): every word must match, so these are dropped. Model years are dropped too when other
+// words remain, because listings carry generation codes, not years.
+const STOP = new Set(["a", "an", "and", "the", "for", "of", "to", "with", "on", "in", "my", "need", "looking"]);
+const YEAR = /^(19[5-9]\d|20[0-4]\d)$/;
 
 function tokens(q?: string) {
   return (q ?? "")
@@ -50,9 +57,12 @@ function tokens(q?: string) {
     // Mercedes model names typed the French/Italian or German way: "classe v", "v klasse" -> "v-class"
     .replace(/\bclasse\s+([a-z]{1,3})\b/g, "$1-class")
     .replace(/\b([a-z]{1,3})[\s-]?klasse\b/g, "$1-class")
+    // Mercedes badges typed with the engine number: "s 550", "s550", "e350", "c 300", "g550" -> "s-class" etc.
+    .replace(/\b([abcegs])\s?\d{3}[a-z]?\b/g, "$1-class")
     .split(/\s+/)
     .map((w) => w.replace(/^[.\-]+|[.\-]+$/g, ""))
-    .filter(Boolean)
+    .filter((w) => w && !STOP.has(w))
+    .filter((w, _i, all) => !YEAR.test(w) || all.every((x) => YEAR.test(x)))
     .slice(0, 8);
 }
 
