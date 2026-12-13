@@ -18,7 +18,8 @@ The default build token cannot write to D1, so for the database part either:
 ## 2. Secrets
 Workers & Pages > auto-global-supply > Settings > Variables and Secrets (type: Secret):
 - `ADMIN_KEY`: any long password; opens /admin
-- `RESEND_API_KEY`: resend.com key; verify `notify.autoglobalsupply.com` there so quote emails send
+- Form emails go through Cloudflare Email Sending (`EMAIL` binding in wrangler.jsonc). The sender domain `notify.autoglobalsupply.com` must be onboarded once: Compute > Email Service > Email Sending > Onboard Domain. Until then no form email is sent (leads are still saved in D1 and shown in /admin).
+- `RESEND_API_KEY` (optional): only used as a fallback if Cloudflare sending fails
 
 ## 3. Domain
 Settings > Domains & Routes > add `autoglobalsupply.com` and `www.autoglobalsupply.com`. This replaces the Lovable site.

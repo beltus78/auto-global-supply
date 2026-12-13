@@ -6,9 +6,9 @@
 const PITCH = [
   /freight\s*forward/i,
   /logistics?\s+(company|services?|solutions?|provider|partner|agent)/i,
-  /(shipping|forwarding|cargo)\s+(agent|company|services?|solutions?|rates?)/i,
+  /(forwarding|cargo)\s+(agent|company|services?|solutions?|rates?)|\bshipping\s+agents?\b|\b(we|our\s+company)\s+(offer|provide)s?\s+(shipping|logistics)/i,
   /\b(our|competitive|best)\s+(shipping|freight|cargo)\s+(rates?|prices?)/i,
-  /\b(customs\s+clearance|door[\s-]to[\s-]door|fcl|lcl|3pl|ocean\s+freight|air\s+freight|sea\s+freight)\b/i,
+  /\b(customs\s+clearance|fcl|lcl|3pl|ocean\s+freight|air\s+freight|sea\s+freight)\b/i,
   /\bseo\b|search\s+engine\s+optimi[sz]ation|rank(ing)?\s+(on|in)\s+google|first\s+page\s+of\s+google|backlinks?/i,
   /\b(web\s*design|website\s+(redesign|development)|digital\s+marketing|lead\s+generation|marketing\s+services?)\b/i,
 ];

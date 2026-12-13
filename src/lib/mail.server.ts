@@ -25,11 +25,41 @@ ${opts.outro ? `<p style="margin:18px 0 0;font-size:14px;line-height:1.5">${esc(
 </table></td></tr></table></body></html>`;
 }
 
-/** Sends through Resend. Returns false (and logs) when mail is not configured or the send fails; callers never depend on it. */
+const toText = (html: string) =>
+  html
+    .replace(/<(br|\/p|\/tr|\/h1|\/h2|hr)[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+/**
+ * Sends through Cloudflare Email Sending (EMAIL binding), the same way Beltus's other sites do.
+ * Falls back to Resend only if RESEND_API_KEY is set. Returns false (and logs) when nothing
+ * could send; callers never depend on it, because every lead is saved in D1 first.
+ */
 export async function sendMail(opts: { to: string; subject: string; html: string; replyTo?: string }): Promise<boolean> {
   const env = getEnv();
+  const fromRaw = env.MAIL_FROM || `${BUSINESS.brand} <noreply@notify.autoglobalsupply.com>`;
+  const m = fromRaw.match(/^(.*?)\s*<([^>]+)>$/);
+  const from = m ? { name: m[1]!.trim(), email: m[2]!.trim() } : fromRaw;
+  const text = toText(opts.html);
+  if (env.EMAIL) {
+    try {
+      await env.EMAIL.send({ from, to: opts.to, subject: opts.subject, html: opts.html, text, ...(opts.replyTo ? { replyTo: opts.replyTo } : {}) });
+      return true;
+    } catch (e) {
+      console.error(`Cloudflare Email Sending failed: ${(e as Error).message} (${opts.subject})`);
+      if (!env.RESEND_API_KEY) return false;
+    }
+  }
   if (!env.RESEND_API_KEY) {
-    console.warn("RESEND_API_KEY not set; email skipped:", opts.subject);
+    console.warn("No EMAIL binding or RESEND_API_KEY; email skipped:", opts.subject);
     return false;
   }
   try {
@@ -37,17 +67,18 @@ export async function sendMail(opts: { to: string; subject: string; html: string
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: env.MAIL_FROM || `${BUSINESS.brand} <noreply@notify.autoglobalsupply.com>`,
+        from: fromRaw,
         to: [opts.to],
         subject: opts.subject,
         html: opts.html,
+        text,
         ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
       }),
     });
-    if (!res.ok) console.error("Email send failed", res.status, await res.text());
+    if (!res.ok) console.error("Resend send failed", res.status, await res.text());
     return res.ok;
   } catch (e) {
-    console.error("Email send failed", e);
+    console.error("Resend send failed", e);
     return false;
   }
 }

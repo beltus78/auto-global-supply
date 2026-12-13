@@ -6,6 +6,7 @@ export type AppEnv = {
   SITE_URL?: string;
   MAIL_FROM?: string;
   SALES_EMAIL?: string;
+  EMAIL?: SendEmail;
   RESEND_API_KEY?: string;
   ADMIN_KEY?: string;
 };

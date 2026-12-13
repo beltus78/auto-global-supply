@@ -13,6 +13,9 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "auto-global-supply", "database_id": "cc74d12c-1635-4c19-8411-ccbd35d37243", "migrations_dir": "migrations" }
   ],
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "auto-global-supply-media" }
   ],
