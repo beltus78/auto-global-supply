@@ -8,5 +8,6 @@ Disallow: /search
 Disallow: /*?q=
 Disallow: /*&q=
 Disallow: /api/
+Disallow: /order/
 
 Sitemap: https://autoglobalsupply.com/sitemap.xml

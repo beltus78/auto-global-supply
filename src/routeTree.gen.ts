@@ -42,6 +42,7 @@ import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as InteriorPartsIndexRouteImport } from './routes/interior-parts.index'
 import { Route as InteriorPartsMakeRouteImport } from './routes/interior-parts.$make'
 import { Route as MediaSplatRouteImport } from './routes/media/$'
+import { Route as OrderIdRouteImport } from './routes/order.$id'
 import { Route as PartSlugRouteImport } from './routes/part.$slug'
 import { Route as TradeIndexRouteImport } from './routes/trade.index'
 import { Route as TradeAccountRouteImport } from './routes/trade.account'
@@ -212,6 +213,11 @@ const MediaSplatRoute = MediaSplatRouteImport.update({
   path: '/media/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrderIdRoute = OrderIdRouteImport.update({
+  id: '/order/$id',
+  path: '/order/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartSlugRoute = PartSlugRouteImport.update({
   id: '/part/$slug',
   path: '/part/$slug',
@@ -263,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/guides/$slug': typeof GuidesSlugRoute
   '/interior-parts/$make': typeof InteriorPartsMakeRoute
   '/media/$': typeof MediaSplatRoute
+  '/order/$id': typeof OrderIdRoute
   '/part/$slug': typeof PartSlugRoute
   '/trade/account': typeof TradeAccountRoute
   '/trade/verify': typeof TradeVerifyRoute
@@ -302,6 +309,7 @@ export interface FileRoutesByTo {
   '/guides/$slug': typeof GuidesSlugRoute
   '/interior-parts/$make': typeof InteriorPartsMakeRoute
   '/media/$': typeof MediaSplatRoute
+  '/order/$id': typeof OrderIdRoute
   '/part/$slug': typeof PartSlugRoute
   '/trade/account': typeof TradeAccountRoute
   '/trade/verify': typeof TradeVerifyRoute
@@ -342,6 +350,7 @@ export interface FileRoutesById {
   '/guides/$slug': typeof GuidesSlugRoute
   '/interior-parts/$make': typeof InteriorPartsMakeRoute
   '/media/$': typeof MediaSplatRoute
+  '/order/$id': typeof OrderIdRoute
   '/part/$slug': typeof PartSlugRoute
   '/trade/account': typeof TradeAccountRoute
   '/trade/verify': typeof TradeVerifyRoute
@@ -383,6 +392,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/interior-parts/$make'
     | '/media/$'
+    | '/order/$id'
     | '/part/$slug'
     | '/trade/account'
     | '/trade/verify'
@@ -422,6 +432,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/interior-parts/$make'
     | '/media/$'
+    | '/order/$id'
     | '/part/$slug'
     | '/trade/account'
     | '/trade/verify'
@@ -461,6 +472,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/interior-parts/$make'
     | '/media/$'
+    | '/order/$id'
     | '/part/$slug'
     | '/trade/account'
     | '/trade/verify'
@@ -501,6 +513,7 @@ export interface RootRouteChildren {
   GuidesSlugRoute: typeof GuidesSlugRoute
   InteriorPartsMakeRoute: typeof InteriorPartsMakeRoute
   MediaSplatRoute: typeof MediaSplatRoute
+  OrderIdRoute: typeof OrderIdRoute
   PartSlugRoute: typeof PartSlugRoute
   TradeAccountRoute: typeof TradeAccountRoute
   TradeVerifyRoute: typeof TradeVerifyRoute
@@ -744,6 +757,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/order/$id': {
+      id: '/order/$id'
+      path: '/order/$id'
+      fullPath: '/order/$id'
+      preLoaderRoute: typeof OrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/part/$slug': {
       id: '/part/$slug'
       path: '/part/$slug'
@@ -805,6 +825,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesSlugRoute: GuidesSlugRoute,
   InteriorPartsMakeRoute: InteriorPartsMakeRoute,
   MediaSplatRoute: MediaSplatRoute,
+  OrderIdRoute: OrderIdRoute,
   PartSlugRoute: PartSlugRoute,
   TradeAccountRoute: TradeAccountRoute,
   TradeVerifyRoute: TradeVerifyRoute,
