@@ -314,7 +314,7 @@ Interior parts go by different names in different shops and catalogs: a door pan
 - **Infotainment screen (head unit display, center display):** the central screen for navigation, audio and settings. Screen size and connector type depend on the infotainment generation. See [infotainment screens](/parts?part=infotainment-screen).
 - **Air vents (vent registers, louvers):** the adjustable outlets in the dashboard and console. Usually matched by trim finish.
 - **Climate control panel (HVAC controls):** the buttons, knobs or touch panel for heating and air conditioning. Single-, dual- or multi-zone versions are different parts.
-- **Glove box (glove compartment):** the lockable storage box in front of the passenger seat. Matched by color, lock type and, on some cars, a cooled compartment.
+- **Glove box (glove compartment):** the lockable storage box in front of the passenger seat. Matched by color, lock type and, on some cars, a cooled compartment. See [glove boxes](/parts?part=glove-box).
 - **Knee bolster and lower dash panels:** the trim under the steering column and glove box. On many newer vehicles the driver's knee bolster holds a knee airbag.
 - **Steering wheel:** matched by rim design and material, heated rim, shift paddles and driver-assistance buttons. Steering wheels are normally supplied without the airbag module. See [steering wheels](/parts?part=steering-wheel).
 - **Steering column shroud:** the plastic covers around the steering column, behind the wheel.
@@ -323,19 +323,19 @@ Interior parts go by different names in different shops and catalogs: a door pan
 - **Center console (console assembly):** the unit between the front seats, with the gear selector, cup holders, storage bin and armrest. Check the color, the controls it carries (rotary controller, gear selector, climate panel) and whether it has a cooled box or wireless charging pad. See [center consoles](/parts?part=centre-console).
 - **Shifter bezel (gear selector trim):** the trim surround of the gear lever or selector. It changes with automatic or manual transmission (gearbox) and with the selector design.
 - **Armrest lid:** the padded cover on top of the console storage bin. Matched by color and stitching.
-- **Carpet (floor covering) and floor mats:** the molded carpet that covers the floor pan, and the removable mats on top. The molded carpet differs between left- and right-hand drive and between front-seat configurations.
+- **Carpet (floor covering) and floor mats:** the molded carpet that covers the floor pan, and the removable mats on top. The molded carpet differs between left- and right-hand drive and between front-seat configurations. See [floor carpet sets](/parts?part=floor-carpet).
 
 ### Doors and pillars
 - **Door panel (door card, door trim panel):** the interior cover of each door, with the armrest, door pull, window switches and speaker grilles. Check the color, inlay finish, speaker system and ambient lighting. See [door panel sets](/parts?part=door-panel-set).
 - **Window switch panel (master switch):** the driver's door switch block for all windows and mirrors. Different on cars with power-folding mirrors or memory seats.
-- **A-pillar trim:** the covers on the posts either side of the windshield. On many vehicles they contain a curtain airbag and a speaker or tweeter, so they must be the correct version.
+- **A-pillar trim:** the covers on the posts either side of the windshield. On many vehicles they contain a curtain airbag and a speaker or tweeter, so they must be the correct version. See [A-pillar trim panels](/parts?part=a-pillar-trim).
 - **B-pillar trim:** the covers on the post between the front and rear doors, around the seat belt mounting.
 - **C-pillar and D-pillar trim:** the rear pillar covers behind the rear doors, and in SUVs and vans the post at the back of the cargo area.
-- **Sill plates (door sill trim, scuff plates):** the trim along the bottom of each door opening, sometimes illuminated or carrying the model name.
+- **Sill plates (door sill trim, scuff plates):** the trim along the bottom of each door opening, sometimes illuminated or carrying the model name. See [door sill plates](/parts?part=door-sill-plate).
 
 ### Roof
 - **Headliner (roof lining):** the fabric-covered panel under the roof. Check the color and roof type: standard, sunroof or panoramic roof. See [headliners](/parts?part=headliner).
-- **Sun visors:** the flip-down shades above the windshield, with or without lighted vanity mirrors.
+- **Sun visors:** the flip-down shades above the windshield, with or without lighted vanity mirrors. See [sun visors](/parts?part=sun-visor).
 - **Overhead console (dome light console):** the roof unit with interior lights, the sunroof switch and, on some vehicles, garage door or emergency call buttons.
 - **Grab handles (assist handles):** the handles above each door, often with coat hooks.
 
@@ -816,7 +816,7 @@ Fleets, rental operators and dealers often need the same dashboard for several t
 **How is a dashboard shipped?** Crated or in reinforced cartons with the surface protected and loose trim packed separately. Shipping is free to every US state, bulk orders included, and takes 1 to 3 business days.
 
 ## Getting a quotation
-Send the VIN, model year and trim, photographs of the current dashboard and a note of any airbag deployment. See the [Tahoe T1XX dashboard assembly](/part/chevrolet-tahoe-t1xx-dashboard-assembly) and the [Suburban T1XX dashboard assembly](/part/chevrolet-suburban-t1xx-dashboard-assembly), browse all [Chevrolet dashboards](/dashboards/chevrolet) or every [dashboard and dashboard kit](/dashboards) we list, and [request a quote](/request-a-part) when you are ready.`,
+Send the VIN, model year and trim, photographs of the current dashboard and a note of any airbag deployment. See the [Tahoe T1XX dashboard assembly](/part/chevrolet-tahoe-t1xx-dashboard-assembly), the [Suburban T1XX dashboard assembly](/part/chevrolet-suburban-t1xx-dashboard-assembly) and, for 2015–2020 trucks, the [Tahoe K2UC dashboard assembly](/part/chevrolet-tahoe-k2uc-dashboard-assembly), browse all [Chevrolet dashboards](/dashboards/chevrolet) or every [dashboard and dashboard kit](/dashboards) we list, and [request a quote](/request-a-part) when you are ready.`,
   },
   {
     slug: "cadillac-escalade-steering-wheel-replacement",

@@ -27,7 +27,10 @@ const SYN = {
   "dashboard-upgrade-kit": "dash upgrade screen upgrade interior conversion", "vip-interior-conversion": "maybach style luxury van interior captain seats", "infotainment-upgrade": "android screen carplay head unit upgrade",
   "complete-seat-set": "seats full set", "clutch-pack": "dual clutch assembly duel clutch dct clutch kit", "interior-upgrade-package": "interior kit retrofit", "front-bumper": "bumper cover", "rear-bumper": "bumper cover", "side-step-set": "running boards",
   // search log Dec 2026: "front and rear seats for s 550 ...", "schermo (screen) land rover discovery 2015"
-  "infotainment-screen": "screen touchscreen touch screen monitor", "front-seat-set": "seats front seats", "rear-seat": "seats rear seats bench",
+  "infotainment-screen": "screen touchscreen touch screen monitor",
+  // gap products Dec 2026 (interior part types listed only as individual listings)
+  "glove-box": "glovebox glove compartment dash box", "a-pillar-trim": "a pillar trim windshield pillar cover pillar panel", "sun-visor": "sunvisor visor shade",
+  "floor-carpet": "carpet carpeting floor covering flooring", "door-sill-plate": "scuff plate scuff plates sill plates treadplate tread plate kick plate entry guard", "front-seat-set": "seats front seats", "rear-seat": "seats rear seats bench",
 };
 
 const FOCUS = new Set(["dashboard", "dashboard-upgrade-kit", "vip-interior-conversion", "complete-seat-set", "steering-wheel"]);

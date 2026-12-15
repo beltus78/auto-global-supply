@@ -172,6 +172,12 @@ t("v", "interior", [
   ["door-panel-set", "Door Panel Set", "door", 2, "", 0, "NU", "Interior door cards, matched by trim color, speaker system and ambient lighting."],
   ["headliner", "Headliner", "panel", 3, "", 0, "NU", "Roof lining, matched by color and roof type."],
   ["interior-trim-set", "Interior Trim Set", "dashboard", 3, "", 0, "N", "Decorative trim strips for the dashboard, console and doors in wood, aluminum, piano black or carbon finishes."],
+  // tier 9: listed only as individual listings in data-extra.mjs (gap products, Dec 2026)
+  ["glove-box", "Glove Box Assembly", "dashboard", 9, "", 0, "NU", "Glove box door and bin assembly, with latch, damper and lamp where fitted. The finish, color and lock change the part number, so send the VIN and a photograph of the existing glove box."],
+  ["a-pillar-trim", "A-Pillar Trim Panel", "panel", 9, "", 0, "NU", "Windshield pillar trim panel. Left and right are quoted individually. Most modern pillar trims cover a curtain airbag and use special retaining clips, so the trim must match the airbag version and be refitted with new clips as the manufacturer specifies."],
+  ["sun-visor", "Sun Visor", "panel", 9, "", 0, "NU", "Sun visor with mounting bracket. Left and right are quoted individually. Vanity mirror lighting, the extension blade, the garage door opener buttons and the headliner color change the part number."],
+  ["floor-carpet", "Floor Carpet Set", "panel", 9, "", 0, "NU", "Molded floor carpet with sound insulation backing, matched by cab or body style, color and console type. Supplied as the front section, rear section or a complete set, as agreed in the quotation. Floor mats are quoted separately."],
+  ["door-sill-plate", "Door Sill Plate Set", "panel", 9, "", 0, "N", "Door sill plates (scuff plates or treadplates) for the front doors or all doors. Illuminated plates, model lettering and finish change the part number, so tell us what is fitted now."],
 ]);
 t("v", "fuel-exhaust", [
   ["exhaust-system", "Exhaust System", "exhaust", 2, "noev", 1, "NU", "Exhaust system from the center section back, or individual mufflers and tailpipe trims on request."],

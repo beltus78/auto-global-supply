@@ -97,7 +97,7 @@ export const HUBS: Record<Hub["key"], Hub> = {
     eyebrow: "Seats · dashboards · steering wheels · trim · conversions",
     h1: "Car interior parts",
     intro: "Seats and seat sets, dashboards, steering wheels, center consoles, door panels, headliners, trim and complete interior conversions, including VIP interiors for the Mercedes-Benz V-Class, Vito and Sprinter.",
-    types: ["front-seat-set", "complete-seat-set", "rear-seat", "dashboard", "dashboard-upgrade-kit", "steering-wheel", "centre-console", "door-panel-set", "headliner", "interior-trim-set", "interior-upgrade-package", "vip-interior-conversion"],
+    types: ["front-seat-set", "complete-seat-set", "rear-seat", "dashboard", "dashboard-upgrade-kit", "steering-wheel", "centre-console", "door-panel-set", "headliner", "interior-trim-set", "glove-box", "a-pillar-trim", "sun-visor", "floor-carpet", "door-sill-plate", "interior-upgrade-package", "vip-interior-conversion"],
     featuredTypes: ["complete-seat-set", "dashboard", "steering-wheel", "vip-interior-conversion"],
     tableTypes: [
       { s: "front-seat-set", label: "Front seats" },

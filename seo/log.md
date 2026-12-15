@@ -193,3 +193,9 @@ Linked from the /dashboards and /interior-parts hubs.
 - Competitor findings: "car interior parts names" is held by engineering/mechanic explainer blogs (15–25 part lists aimed at consumers) and shop category pages (eBay, CARiD). None groups parts by cabin area or says what to check before ordering (part number, trim, airbag, coding) — the gap this targets. Product gaps: no listings for glove box, A-pillar trim, sun visors, carpet, sill plates, cargo trim or overhead consoles (guide routes these to /request-a-part).
 - Build OK, tsc clean; locally page 200, one H1, title 62, description 156, canonical OK, all 79 internal links 200.
 - Next time: strengthen the Cullinan dashboard listing (10.5); consider small listings for A-pillar trim / glove box on top US models if requests come in.
+
+## 2026-12-15 — Gap products added
+- Added 15 interior listings (details in seo/catalogue-log.md): 5 new part types (glove box, A-pillar trim, sun visor, floor carpet set, door sill plate set) listed for top US models (F-150 P552/P702, Ram 1500 DT, Grand Cherokee WK2, Tahoe T1XX, Silverado 1500 T1XX, Escalade T1XL, S-Class W222, Rolls-Royce Cullinan), plus dashboard assemblies for 4 US generations that had none (Escalade K2XL, Tahoe K2UC, Grand Cherokee WL, Wrangler JL).
+- Why: owner gap-products request; the car interior parts names guide (Search Demand row 25) sends buyers to these part names and the catalog had no listings; US dashboard/interior is the priority theme, and Search Console shows "car dashboard replacement"-type US queries with no page one result.
+- Links: /interior-parts hub chips, interior parts names guide glossary, Tahoe dashboard guide. Pages are in /sitemap-interior.xml.
+- Left out: cargo/trunk trim, overhead console, seat covers (next batch); Ram DT air struts and W222 seat set already listed.
