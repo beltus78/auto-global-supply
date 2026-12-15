@@ -74,6 +74,8 @@ export const ENGINES = [
   ["mercedes-benz", "M157", "5.5L", "P", "T", "V8", "Mercedes-AMG 5.5L twin-turbo V8."],
   ["mercedes-benz", "M156", "6.2L", "P", "N", "V8", "Mercedes-AMG 6.2L naturally aspirated V8."],
   ["mercedes-benz", "M279", "6.0L", "P", "T", "V12", "Mercedes 6.0L twin-turbo V12."],
+  ["mercedes-benz", "M111", "2.0L", "P", "S", "inline-4", "Mercedes 2.0L and 2.3L four-cylinder, naturally aspirated (SLK200) or supercharged (SLK230 Kompressor)."],
+  ["mercedes-benz", "M112", "3.2L", "P", "N", "V6", "Mercedes 3.2L V6 used in the SLK320."],
   ["mercedes-benz", "OM651", "2.1L", "D", "T", "inline-4", "Mercedes 2.1L four-cylinder diesel used widely in cars and vans."],
   ["mercedes-benz", "OM654", "2.0L", "D", "T", "inline-4", "Mercedes 2.0L four-cylinder diesel, successor to the OM651."],
   ["mercedes-benz", "OM642", "3.0L", "D", "T", "V6", "Mercedes 3.0L V6 diesel."],
@@ -280,6 +282,7 @@ add("mercedes-benz", [
   ["AMG GT", "C190", 2014, 2023, "sports", "std", "", "M178"],
   ["AMG GT 4-Door", "X290", 2018, 0, "sedan", "std", "air awd", "M256 M177", 1],
   ["SL", "R231", 2012, 2020, "sports", "std", "", "M276 M278 M157 M279", 1],
+  ["SLK", "R170", 1996, 2004, "sports", "std", "classic 2seat", "M111 M112"],
   ["E-Class Coupe / Cabriolet", "C207", 2009, 2017, "coupe", "std", "", "M274 M276 OM651 OM642"],
   ["M-Class", "W164", 2005, 2011, "suv", "std", "air awd", "M272 M273 M156 OM642"],
 ]);

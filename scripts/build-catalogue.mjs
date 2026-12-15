@@ -14,7 +14,7 @@ const hash = (s) => {
 };
 const SKU_PREFIX = { engines: "ENG", "turbo-performance": "TRB", transmission: "TRN", suspension: "SUS", brakes: "BRK", "body-parts": "BDY", lighting: "LGT", cooling: "CLG", electrical: "ELE", interior: "INT", "fuel-exhaust": "FEX", wheels: "WHL" };
 const ENGINE_BRAND = { audi: "Audi / VW", "land-rover": "Jaguar Land Rover", toyota: "Toyota / Lexus", hyundai: "Hyundai / Kia", jeep: "Jeep / Chrysler", chevrolet: "GM" };
-const PORT_INJECTED = new Set(["N52", "M272", "M273", "M156", "2ZR-FE", "2TR-FE", "1GR-FE", "1UR-FE", "3UR-FE", "QR25DE", "3.6 Pentastar", "5.7 HEMI", "6.4 HEMI", "M48"]);
+const PORT_INJECTED = new Set(["N52", "M272", "M273", "M156", "2ZR-FE", "2TR-FE", "1GR-FE", "1UR-FE", "3UR-FE", "QR25DE", "3.6 Pentastar", "5.7 HEMI", "6.4 HEMI", "M48", "M111", "M112"]);
 const SYN = {
   bonnet: "hood", "front-fender": "wing fender", tailgate: "trunk boot lid liftgate", "wing-mirror": "door mirror side mirror", "front-grille": "kidney grille radiator grille",
   "engine-ecu": "dme ecm pcm engine computer", gearbox: "transmission", "mechatronic-unit": "tcu tcm valve body mechatronics", "front-air-strut": "air shock airmatic air spring air suspension strut air ride left right",
@@ -97,8 +97,14 @@ function push(key, p) {
 
 const TWO_DOOR = new Set(["coupe", "sports"]);
 const TALL = new Set(["suv", "van", "pickup", "wagon"]);
+// Vehicle flag "classic" (cars from before about 2005): skip part types for equipment those cars never had.
+// Flag "2seat": two-seat cars, no rear seats.
+const CLASSIC_SKIP = new Set(["radar-sensor", "camera", "parking-sensor-set", "infotainment-screen", "infotainment-upgrade", "dashboard-upgrade-kit", "headlight-control-module", "power-tailgate-strut"]);
+const TWO_SEAT_SKIP = new Set(["complete-seat-set", "rear-seat"]);
 function vehicleOk(pt, v) {
   if (pt.tier > tierRank[v.tier]) return false;
+  if (v.flags.includes("classic") && CLASSIC_SKIP.has(pt.s)) return false;
+  if (v.flags.includes("2seat") && TWO_SEAT_SKIP.has(pt.s)) return false;
   const ev = v.flags.includes("ev");
   for (const r of pt.req.split(" ").filter(Boolean)) {
     if (r === "air" && !v.flags.includes("air")) return false;
