@@ -296,17 +296,74 @@ Send your VIN, photographs of the current dashboard and the route you prefer. Se
   },
   {
     slug: "car-interior-parts-buying-checklist",
-    title: "Car Interior Parts Buying Checklist: Seats, Trim & More",
-    excerpt: "Interior parts depend on trim, color and equipment, not just the model. Use this checklist before ordering seats, wheels, consoles or trim.",
-    description: "A checklist for buying car interior parts: seats, steering wheels, consoles, door panels and trim matched by VIN, color, equipment and steering side.",
+    title: "Car Interior Parts Names & Buying Checklist: Seats, Dash, Trim",
+    excerpt: "The names of car interior parts, grouped by area of the cabin, and a checklist of what to confirm before ordering seats, dashboards, consoles or trim.",
+    description: "Car interior parts names explained by area: dashboard, center console, door panels, pillars, headliner, seats and cargo trim, plus a checklist for ordering.",
     tags: ["Interior", "Buying"],
     published: "2026-11-14",
-    body: `Two cars of the same model can have very different interiors. Seat design, leather color, stitching, trim inlays and equipment all vary. This checklist helps you order the right part the first time.
+    updated: "2026-12-15",
+    body: `Two cars of the same model can have very different interiors. Seat design, leather color, stitching, trim inlays and equipment all vary. This guide starts with the names of the main car interior parts, grouped by area of the cabin, so the shop, the parts counter and the customer all mean the same thing. The checklist after it helps you order the right part the first time.
 
-## For every interior part
+## Car interior parts names, explained in plain English
+Interior parts go by different names in different shops and catalogs: a door panel is also a door card or door trim, a headliner is also a roof lining. Below, each part has its common name, the other names you will hear, what it does, and what a trade buyer should check before ordering it.
+
+### Front cabin: dashboard area
+- **Dashboard (dash, instrument panel, IP):** the large molded panel across the front of the cabin. It carries the vents, screens, passenger airbag and the instrument cluster. Check the trim material and color, left- or right-hand drive, head-up display opening and passenger airbag type. See [dashboards and dashboard kits](/dashboards).
+- **Dashboard top pad (dash cover, crash pad):** the upper skin of the dashboard under the windshield. It is the part that cracks, peels or warps in the sun. On many vehicles it is not sold separately from the dashboard.
+- **Instrument cluster (gauge cluster, speedometer cluster):** the display behind the steering wheel showing speed, RPM, fuel and warning lights. Analog or fully digital. It stores vehicle data and must be coded to the car, so send the part number from the label on the back. See [instrument clusters](/parts?part=instrument-cluster).
+- **Infotainment screen (head unit display, center display):** the central screen for navigation, audio and settings. Screen size and connector type depend on the infotainment generation. See [infotainment screens](/parts?part=infotainment-screen).
+- **Air vents (vent registers, louvers):** the adjustable outlets in the dashboard and console. Usually matched by trim finish.
+- **Climate control panel (HVAC controls):** the buttons, knobs or touch panel for heating and air conditioning. Single-, dual- or multi-zone versions are different parts.
+- **Glove box (glove compartment):** the lockable storage box in front of the passenger seat. Matched by color, lock type and, on some cars, a cooled compartment.
+- **Knee bolster and lower dash panels:** the trim under the steering column and glove box. On many newer vehicles the driver's knee bolster holds a knee airbag.
+- **Steering wheel:** matched by rim design and material, heated rim, shift paddles and driver-assistance buttons. Steering wheels are normally supplied without the airbag module. See [steering wheels](/parts?part=steering-wheel).
+- **Steering column shroud:** the plastic covers around the steering column, behind the wheel.
+
+### Center console and floor
+- **Center console (console assembly):** the unit between the front seats, with the gear selector, cup holders, storage bin and armrest. Check the color, the controls it carries (rotary controller, gear selector, climate panel) and whether it has a cooled box or wireless charging pad. See [center consoles](/parts?part=centre-console).
+- **Shifter bezel (gear selector trim):** the trim surround of the gear lever or selector. It changes with automatic or manual transmission (gearbox) and with the selector design.
+- **Armrest lid:** the padded cover on top of the console storage bin. Matched by color and stitching.
+- **Carpet (floor covering) and floor mats:** the molded carpet that covers the floor pan, and the removable mats on top. The molded carpet differs between left- and right-hand drive and between front-seat configurations.
+
+### Doors and pillars
+- **Door panel (door card, door trim panel):** the interior cover of each door, with the armrest, door pull, window switches and speaker grilles. Check the color, inlay finish, speaker system and ambient lighting. See [door panel sets](/parts?part=door-panel-set).
+- **Window switch panel (master switch):** the driver's door switch block for all windows and mirrors. Different on cars with power-folding mirrors or memory seats.
+- **A-pillar trim:** the covers on the posts either side of the windshield. On many vehicles they contain a curtain airbag and a speaker or tweeter, so they must be the correct version.
+- **B-pillar trim:** the covers on the post between the front and rear doors, around the seat belt mounting.
+- **C-pillar and D-pillar trim:** the rear pillar covers behind the rear doors, and in SUVs and vans the post at the back of the cargo area.
+- **Sill plates (door sill trim, scuff plates):** the trim along the bottom of each door opening, sometimes illuminated or carrying the model name.
+
+### Roof
+- **Headliner (roof lining):** the fabric-covered panel under the roof. Check the color and roof type: standard, sunroof or panoramic roof. See [headliners](/parts?part=headliner).
+- **Sun visors:** the flip-down shades above the windshield, with or without lighted vanity mirrors.
+- **Overhead console (dome light console):** the roof unit with interior lights, the sunroof switch and, on some vehicles, garage door or emergency call buttons.
+- **Grab handles (assist handles):** the handles above each door, often with coat hooks.
+
+### Seating
+- **Front seats:** driver and passenger seats. Heating, ventilation, massage, memory, power adjustment and side airbags all change the seat and its wiring. See [front seat sets](/parts?part=front-seat-set).
+- **Rear seats (rear bench, second and third row):** a bench, a split-folding seat or individual captain chairs. See [rear seats](/parts?part=rear-seat) and [complete seat sets](/parts?part=complete-seat-set).
+- **Seat covers (seat upholstery, seat trim):** the leather or fabric skin over the seat foam. Matched by color, stitching and perforation.
+- **Headrests (head restraints):** some contain active headrest mechanisms or screens for rear entertainment.
+- **Seat belts and buckles:** safety parts that should be replaced by part number for the exact seating position.
+
+### Cargo area
+- **Trunk or cargo liner (load floor):** the floor panel and carpet in the trunk or cargo area, often covering the spare wheel.
+- **Cargo side trim panels (quarter trim):** the side walls of the trunk or cargo area, with tie-downs, lights and power outlets.
+- **Cargo cover (tonneau cover, parcel shelf):** the roll-out cover or rear shelf that hides luggage.
+- **Rear deck and tailgate trim:** the trim behind the rear seats and the inside cover of the liftgate or tailgate.
+
+### Decorative trim and upgrades
+- **Interior trim set (inlays, trim strips):** the decorative strips on the dashboard, console and doors in wood, aluminum, piano black or carbon. See [interior trim sets](/parts?part=interior-trim-set).
+- **Ambient lighting:** LED strips in the dashboard, doors and console. Often built into the trim pieces and door panels, so it is matched with them.
+- **Interior upgrade packages and VIP conversions:** a refreshed or higher-specification cabin, or a complete passenger-cabin conversion for vans. See [interior upgrades](/parts?part=interior-upgrade-package) and [VIP interior conversions](/parts?part=vip-interior-conversion).
+
+Not every part on this list is carried for every vehicle. If you cannot find a part in the catalog, [request it by name](/request-a-part) with the VIN and a photograph, and availability is confirmed in the quotation.
+
+## The buying checklist: for every interior part
 - **VIN.** It identifies the factory trim and equipment.
+- **Part number.** Look for a label on the back of the part; see [how to find the OEM part number](/guides/how-to-find-your-oem-part-number).
 - **Photographs.** Show the part you are replacing and the cabin around it.
-- **Steering side.** Dashboards, consoles and some trims differ between left- and right-hand drive.
+- **Steering side.** Dashboards, consoles, carpets and some trims differ between left- and right-hand drive.
 - **Color and material.** Name it if you know it, and photograph it in daylight.
 
 ## Seats
@@ -325,15 +382,30 @@ Send your VIN, photographs of the current dashboard and the route you prefer. Se
 - The controls in the console, such as the controller, gear selector and climate panel
 - Speaker system and ambient lighting in the door panels
 
-## Headliners and trim
+## Headliners, pillars and trim
 - Roof type: standard, sunroof or panoramic roof
+- Curtain airbags and speakers in the A-pillar trim
 - Inlay finish: wood, aluminum, piano black or carbon
 
 ## Upgrades and conversions
-Interior upgrade packages and VIP van conversions are specified to your layout. Describe the result you want and the equipment that must stay. See [interior upgrades](/parts?part=interior-upgrade-package) and [VIP interior conversions](/parts?part=vip-interior-conversion).
+Interior upgrade packages and VIP van conversions are specified to your layout. Describe the result you want and the equipment that must stay.
+
+## Ordering for a shop, dealer or fleet
+Repair shops, body shops, dealers and fleets often order the same interior part for several vehicles. Send one VIN per vehicle: two trucks that look identical can differ in seat equipment, screen size or color. Quotations are in USD, shipping is free to every US state, and orders, bulk orders included, are delivered in 1 to 3 business days by courier, freight or pallet. See how trade orders work on our [wholesale page for US buyers](/wholesale-auto-parts-usa).
+
+## Common questions
+**What are the main interior parts of a car?** The dashboard with its instrument cluster and screen, the steering wheel, the center console, the door panels, the pillar trims, the headliner, the seats, the carpet and the cargo area trim. The glossary above explains each one.
+
+**What is the difference between a dashboard and an instrument panel?** Usually nothing: both names describe the whole panel across the front of the cabin. Some catalogs use "instrument panel" for the dashboard and "instrument cluster" for the gauges behind the steering wheel.
+
+**Is a door card the same as a door panel?** Yes. Door card, door trim panel and door panel all mean the interior cover of the door.
+
+**What is the trim on the posts beside the windshield called?** That is the A-pillar trim. On many vehicles it covers a curtain airbag, so order it by part number.
+
+**Which interior parts need coding after fitting?** Instrument clusters, screens and some control panels store vehicle data and must be coded to the car by a technician. Seats with memory or airbags may also need setup.
 
 ## Next step
-Browse [all car interior parts](/interior-parts) by brand and model, or [send a request](/request-a-part) with your VIN and photographs.`,
+Browse [all car interior parts](/interior-parts) by brand and model, for example [Mercedes-Benz](/interior-parts/mercedes-benz), [BMW](/interior-parts/bmw) or [Cadillac](/interior-parts/cadillac) interiors, or [send a request](/request-a-part) with your VIN, the part name and photographs.`,
   },
   {
     slug: "mercedes-s-class-w222-dashboard-peeling-replacement",

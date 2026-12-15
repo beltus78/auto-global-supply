@@ -12,7 +12,7 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-/** Minimal renderer for guide bodies: ## headings, paragraphs, bullet and numbered lists, **bold**, [links](/path). */
+/** Minimal renderer for guide bodies: ## and ### headings, paragraphs, bullet and numbered lists, **bold**, [links](/path). */
 export function Markdown({ source }: { source: string }) {
   const out: ReactNode[] = [];
   const blocks = source.trim().split(/\n{2,}/);
@@ -21,7 +21,10 @@ export function Markdown({ source }: { source: string }) {
     let i = 0;
     while (i < lines.length) {
       const line = lines[i]!;
-      if (line.startsWith("## ")) {
+      if (line.startsWith("### ")) {
+        out.push(<h3 key={`${bi}-${i}`}>{line.slice(4)}</h3>);
+        i++;
+      } else if (line.startsWith("## ")) {
         out.push(<h2 key={`${bi}-${i}`}>{line.slice(3)}</h2>);
         i++;
       } else if (/^- /.test(line)) {
@@ -34,7 +37,7 @@ export function Markdown({ source }: { source: string }) {
         out.push(<ol key={`${bi}-${i}`}>{items.map((t) => <li key={t}>{inline(t)}</li>)}</ol>);
       } else {
         const para: string[] = [];
-        while (i < lines.length && !/^(## |- |\d+\. )/.test(lines[i]!)) para.push(lines[i++]!);
+        while (i < lines.length && !/^(#{2,3} |- |\d+\. )/.test(lines[i]!)) para.push(lines[i++]!);
         out.push(<p key={`${bi}-${i}`}>{inline(para.join(" "))}</p>);
       }
     }
