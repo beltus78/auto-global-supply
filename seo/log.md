@@ -199,3 +199,5 @@ Linked from the /dashboards and /interior-parts hubs.
 - Why: owner gap-products request; the car interior parts names guide (Search Demand row 25) sends buyers to these part names and the catalog had no listings; US dashboard/interior is the priority theme, and Search Console shows "car dashboard replacement"-type US queries with no page one result.
 - Links: /interior-parts hub chips, interior parts names guide glossary, Tahoe dashboard guide. Pages are in /sitemap-interior.xml.
 - Left out: cargo/trunk trim, overhead console, seat covers (next batch); Ram DT air struts and W222 seat set already listed.
+
+- 2026-12-17: GA4 WhatsApp tracking — every click on a WhatsApp link (wa.me / api.whatsapp.com) or WhatsApp button now sends the event whatsapp_click (link_url, link_text, page_path). GA tag and consent setup unchanged.
