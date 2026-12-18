@@ -15,7 +15,7 @@ import type { Hub } from "@/content/hubs";
 
 const st = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function Faq({ items }: { items: [string, string][] }) {
+export function Faq({ items }: { items: [string, string][] }) {
   return (
     <div className="border border-line bg-panel">
       {items.map(([q, a]) => (

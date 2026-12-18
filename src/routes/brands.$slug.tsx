@@ -6,6 +6,9 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { featuredQuery } from "@/lib/catalog.functions";
 import { CATEGORIES, engineBy, makeBy, modelsOf, years } from "@/lib/taxonomy";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
+import { Markdown } from "@/components/site/Markdown";
+import { Faq, hubFaqLd } from "@/components/site/Hub";
+import { BRAND_EXTRAS } from "@/content/brand-pages";
 
 export const Route = createFileRoute("/brands/$slug")({
   staticData: { sitemap: true },
@@ -18,11 +21,15 @@ export const Route = createFileRoute("/brands/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Brand not found" }, { name: "robots", content: "noindex" }] };
     const m = loaderData.make;
+    const extra = BRAND_EXTRAS[m.slug];
     return pageHead({
-      title: `${m.name} Parts | Engines, Body, Lighting & Suspension`,
-      description: `${m.intro} ${m.count.toLocaleString("en-US")} listings. Send your VIN for fitment confirmation and a quotation.`,
+      title: extra?.title ?? `${m.name} Parts | Engines, Body, Lighting & Suspension`,
+      description: extra?.description ?? `${m.intro} ${m.count.toLocaleString("en-US")} listings. Send your VIN for fitment confirmation and a quotation.`,
       path: `/brands/${params.slug}`,
-      ld: [breadcrumbLd([{ name: "Brands", path: "/brands" }, { name: m.name, path: `/brands/${m.slug}` }])],
+      ld: [
+        breadcrumbLd([{ name: "Brands", path: "/brands" }, { name: m.name, path: `/brands/${m.slug}` }]),
+        ...(extra?.faq.length ? [hubFaqLd(extra.faq)] : []),
+      ],
     });
   },
   component: BrandPage,
@@ -32,6 +39,7 @@ function BrandPage() {
   const { make } = Route.useLoaderData();
   const { data: featured } = useSuspenseQuery(featuredQuery({ make: make.slug, limit: 8 }));
   const models = modelsOf(make.slug);
+  const extra = BRAND_EXTRAS[make.slug];
   const engines = [...new Set(models.flatMap((m) => m.gens.flatMap((g) => g.engines)))].map((c) => engineBy.get(c)).filter(Boolean);
   return (
     <>
@@ -90,6 +98,18 @@ function BrandPage() {
           ) : null}
         </div>
       </section>
+      {extra ? (
+        <section className="wrap grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="max-w-3xl"><Markdown source={extra.body} /></div>
+          {extra.faq.length ? (
+            <div>
+              <p className="eyebrow text-muted">FAQ</p>
+              <h2 className="mt-2 text-3xl">{make.name} parts questions</h2>
+              <div className="mt-5"><Faq items={extra.faq} /></div>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
       <CtaBand />
     </>
   );
