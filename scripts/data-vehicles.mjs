@@ -126,6 +126,8 @@ export const ENGINES = [
   ["toyota", "2GR-FKS", "3.5L", "P", "N", "V6", "Toyota / Lexus 3.5L V6."],
   ["toyota", "1GR-FE", "4.0L", "P", "N", "V6", "Toyota 4.0L V6."],
   ["toyota", "1UR-FE", "4.6L", "P", "N", "V8", "Toyota / Lexus 4.6L V8."],
+  ["toyota", "1UR-FSE", "4.6L", "P", "N", "V8", "Toyota / Lexus 4.6L direct-injection V8 used in the Lexus LS 460 and LS 460 L."],
+  ["toyota", "2UR-FSE", "5.0L", "P", "N", "V8", "Toyota / Lexus 5.0L V8 used with two electric motors in the Lexus LS 600h and LS 600h L hybrid."],
   ["toyota", "3UR-FE", "5.7L", "P", "N", "V8", "Toyota / Lexus 5.7L V8."],
   ["toyota", "V35A-FTS", "3.4L", "P", "T", "V6", "Toyota / Lexus 3.4L twin-turbo V6."],
   ["toyota", "2GD-FTV", "2.4L", "D", "T", "inline-4", "Toyota 2.4L four-cylinder diesel."],
@@ -165,6 +167,11 @@ export const ENGINES = [
   ["hyundai", "G4KJ", "2.4L", "P", "N", "inline-4", "Hyundai / Kia Theta II 2.4L GDi."],
   ["hyundai", "G4KH", "2.0L", "P", "T", "inline-4", "Hyundai / Kia Theta II 2.0L turbo GDi."],
   ["hyundai", "D4HB", "2.2L", "D", "T", "inline-4", "Hyundai / Kia R-series 2.2L CRDi diesel."],
+  ["hyundai", "G4JS", "2.4L", "P", "N", "inline-4", "Hyundai / Kia Sirius II 2.4L four-cylinder used in the first-generation Kia Sorento."],
+  ["hyundai", "G6CU", "3.5L", "P", "N", "V6", "Hyundai / Kia Sigma 3.5L V6 used in the Kia Sorento from 2002 to 2006."],
+  ["hyundai", "G6DB", "3.3L", "P", "N", "V6", "Hyundai / Kia Lambda 3.3L V6 used in the Kia Sorento from the 2007 update."],
+  ["hyundai", "G6DA", "3.8L", "P", "N", "V6", "Hyundai / Kia Lambda 3.8L V6 used in the Kia Sorento from the 2007 update."],
+  ["hyundai", "D4CB", "2.5L", "D", "T", "inline-4", "Hyundai / Kia A-series 2.5L CRDi turbo-diesel used in the first-generation Kia Sorento."],
   ["hyundai", "D4HA", "2.0L", "D", "T", "inline-4", "Hyundai / Kia R-series 2.0L CRDi diesel."],
 
   ["jeep", "3.6 Pentastar", "3.6L", "P", "N", "V6", "Chrysler 3.6L Pentastar V6."],
@@ -414,6 +421,8 @@ add("lexus", [
   ["ES", "XZ10", 2018, 0, "sedan", "lite", "", "A25A-FKS 2GR-FKS"],
   ["IS", "XE30", 2013, 0, "sedan", "lite", "awd", "8AR-FTS 2GR-FKS"],
   ["LS", "XF50", 2017, 0, "sedan", "lite", "air awd", "V35A-FTS"],
+  // search log Dec 2026: "2015 lexus ls460 ls600h awd front forward & rearward control arm" (XF40 = 2007-2017 model years)
+  ["LS", "XF40", 2006, 2017, "sedan", "lite", "air awd", "1UR-FSE 2UR-FSE"],
 ]);
 add("nissan", [
   ["Patrol", "Y62", 2010, 0, "suv", "std", "awd", "VK56VD", 1],
@@ -461,6 +470,8 @@ add("hyundai", [
 add("kia", [
   ["Sportage", "QL", 2016, 2021, "suv", "lite", "awd", "G4KJ D4HA"],
   ["Sportage", "NQ5", 2021, 0, "suv", "lite", "awd", ""],
+  // search log Dec 2026: "fourchette transmission manuel kia sorento 2008" (BL = 2002-2009; US model years 2003-2009)
+  ["Sorento", "BL", 2002, 2009, "suv", "lite", "awd classic", "G4JS G6CU G6DB G6DA D4CB"],
   ["Sorento", "UM", 2015, 2020, "suv", "lite", "awd", "G4KJ G4KH D4HB"],
   ["Sorento", "MQ4", 2020, 0, "suv", "lite", "awd", "D4HB"],
 ]);

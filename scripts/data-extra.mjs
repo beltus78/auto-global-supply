@@ -220,4 +220,15 @@ export const EXTRA = [
     added: "2026-12-15",
     source: "customer request (owner, Dec 15 2026): 1998 SLK200 owner could not find the R170 in the vehicle finder",
   },
+  {
+    key: "x|kia:sorento:bl|gearbox-shift-fork-5th-reverse",
+    name: "Kia Sorento BL Manual Transmission Shift Fork (5th / Reverse)",
+    ptype: "gearbox-shift-fork",
+    make: "kia",
+    veh: "kia:sorento:bl",
+    note: "Shift fork for 5th and reverse gear in the 5-speed manual transmission of the first-generation Kia Sorento (BL, 2002 to 2009). Send the VIN or the code on the transmission case so the fork is matched to the gearbox fitted; we can also quote the other shift forks, the shift rail and the synchronizer parts for the same transmission.",
+    search: "fourchette selecteur de vitesse 5eme 5e marche arriere boite manuelle transmission manuel 5th gear reverse gear selector fork shift fork sorento bl 2003 2004 2005 2006 2007 2008 2009",
+    added: "2026-12-21",
+    source: "search: 'fourchette selecteur de vitesse 5eme et marche arriere pour kia sorento 2008' x2, 'fourchette transmission manuel kia sorento 2008' x1 (same country)",
+  },
 ];

@@ -44,12 +44,16 @@ const TYPOS: Record<string, string> = {
 // Filler words in sentence-style searches ("front and rear seats for s 550 mercedes benz 2014", search log
 // Dec 2026, 0 results): every word must match, so these are dropped. Model years are dropped too when other
 // words remain, because listings carry generation codes, not years.
-const STOP = new Set(["a", "an", "and", "the", "for", "of", "to", "with", "on", "in", "my", "need", "looking"]);
+// Drivetrain words ("awd", "rwd"...) are dropped too: listings carry the generation, not the drive layout.
+const STOP = new Set(["a", "an", "and", "the", "for", "of", "to", "with", "on", "in", "my", "need", "looking", "awd", "rwd", "fwd", "2wd"]);
 const YEAR = /^(19[5-9]\d|20[0-4]\d)$/;
 
 function tokens(q?: string) {
   return (q ?? "")
     .toLowerCase()
+    // accents typed in other languages ("sélecteur", "arrière") -> plain letters, so the word still matches
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9.\- ]+/g, " ")
     .split(/\s+/)
     .map((w) => TYPOS[w] ?? w)
@@ -59,6 +63,8 @@ function tokens(q?: string) {
     .replace(/\b([a-z]{1,3})[\s-]?klasse\b/g, "$1-class")
     // Mercedes badges typed with the engine number: "s 550", "s550", "e350", "c 300", "g550" -> "s-class" etc.
     .replace(/\b([abcegs])\s?\d{3}[a-z]?\b/g, "$1-class")
+    // Lexus badges typed with the engine number: "ls460", "ls 600h", "gx 460", "rx350" -> the model name
+    .replace(/\b(ls|gs|is|es|rx|gx|lx)\s?\d{3}[a-z]{0,2}\b/g, "$1")
     .split(/\s+/)
     .map((w) => w.replace(/^[.\-]+|[.\-]+$/g, ""))
     .filter((w) => w && !STOP.has(w))

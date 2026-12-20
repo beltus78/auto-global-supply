@@ -14,23 +14,27 @@ const hash = (s) => {
 };
 const SKU_PREFIX = { engines: "ENG", "turbo-performance": "TRB", transmission: "TRN", suspension: "SUS", brakes: "BRK", "body-parts": "BDY", lighting: "LGT", cooling: "CLG", electrical: "ELE", interior: "INT", "fuel-exhaust": "FEX", wheels: "WHL" };
 const ENGINE_BRAND = { audi: "Audi / VW", "land-rover": "Jaguar Land Rover", toyota: "Toyota / Lexus", hyundai: "Hyundai / Kia", jeep: "Jeep / Chrysler", chevrolet: "GM" };
-const PORT_INJECTED = new Set(["N52", "M272", "M273", "M156", "2ZR-FE", "2TR-FE", "1GR-FE", "1UR-FE", "3UR-FE", "QR25DE", "3.6 Pentastar", "5.7 HEMI", "6.4 HEMI", "M48", "M111", "M112"]);
+const PORT_INJECTED = new Set(["N52", "M272", "M273", "M156", "2ZR-FE", "2TR-FE", "1GR-FE", "1UR-FE", "3UR-FE", "QR25DE", "3.6 Pentastar", "5.7 HEMI", "6.4 HEMI", "M48", "M111", "M112", "G4JS", "G6CU", "G6DB", "G6DA"]);
+// engines with a timing belt instead of a chain: no timing chain kit listing
+const BELT_DRIVEN = new Set(["G4JS", "G6CU"]);
 const SYN = {
   bonnet: "hood", "front-fender": "wing fender", tailgate: "trunk boot lid liftgate", "wing-mirror": "door mirror side mirror", "front-grille": "kidney grille radiator grille",
   "engine-ecu": "dme ecm pcm engine computer", gearbox: "transmission", "mechatronic-unit": "tcu tcm valve body mechatronics", "front-air-strut": "air shock airmatic air spring air suspension strut air ride left right",
-  "rear-air-spring": "air bag air bellow airmatic air suspension air ride left right", "air-suspension-compressor": "air pump airmatic", "alloy-wheel-set": "rims wheels", headlight: "headlamp head lamp led xenon matrix laser",
+  "rear-air-spring": "air bag air bellow airmatic air suspension air ride left right", "air-suspension-compressor": "air pump airmatic", "alloy-wheel-set": "rims wheels", headlight: "headlamp head lamp head light front led xenon matrix laser",
   "tail-light": "taillight rear lamp tail lamp", "steering-rack": "steering gear power steering eps", dashboard: "dash board instrument panel", "complete-engine": "motor long block engine assembly",
   "abs-pump-module": "dsc esp abs pump", "instrument-cluster": "speedometer digital cockpit", "infotainment-head-unit": "navigation idrive mmi comand mbux pcm nbt", "transfer-case": "transfer box vtg atc",
   "radiator-fan": "cooling fan", "ac-compressor": "air con compressor aircon", "catalytic-converter": "cat", turbocharger: "turbo", "fuel-injector-set": "injectors nozzle",
   "body-kit": "m sport amg line s line bodykit", "front-brake-disc-set": "rotors brake rotor", "rear-brake-disc-set": "rotors brake rotor", "wheel-hub-bearing": "wheel bearing",
   "drive-unit": "motor electric motor", "front-cut": "nose cut half cut front clip front end assembly", "facelift-conversion-kit": "upgrade kit new look lci conversion body kit",
-  "dashboard-upgrade-kit": "dash upgrade screen upgrade interior conversion", "vip-interior-conversion": "maybach style luxury van interior captain seats", "infotainment-upgrade": "android screen carplay head unit upgrade",
+  "dashboard-upgrade-kit": "dash upgrade screen upgrade interior conversion complete interior conversion kit", "vip-interior-conversion": "maybach style luxury van interior captain seats", "infotainment-upgrade": "android screen carplay head unit upgrade",
   "complete-seat-set": "seats full set", "clutch-pack": "dual clutch assembly duel clutch dct clutch kit", "interior-upgrade-package": "interior kit retrofit", "front-bumper": "bumper cover", "rear-bumper": "bumper cover", "side-step-set": "running boards",
   // search log Dec 2026: "front and rear seats for s 550 ...", "schermo (screen) land rover discovery 2015"
   "infotainment-screen": "screen touchscreen touch screen monitor",
   // gap products Dec 2026 (interior part types listed only as individual listings)
   "glove-box": "glovebox glove compartment dash box", "a-pillar-trim": "a pillar trim windshield pillar cover pillar panel", "sun-visor": "sunvisor visor shade",
   "floor-carpet": "carpet carpeting floor covering flooring", "door-sill-plate": "scuff plate scuff plates sill plates treadplate tread plate kick plate entry guard", "front-seat-set": "seats front seats", "rear-seat": "seats rear seats bench",
+  // search log Dec 2026: "front head light 2020 ram", "lexus ... front forward & rearward control arm", "fourchette (shift fork) transmission manuel kia sorento"
+  "front-control-arm-set": "control arms forward rearward lower upper wishbone a-arm", "gearbox-shift-fork": "shift fork selector fork gear fork fourchette selecteur manual gearbox manual transmission",
 };
 
 const FOCUS = new Set(["dashboard", "dashboard-upgrade-kit", "vip-interior-conversion", "complete-seat-set", "steering-wheel"]);
@@ -153,6 +157,7 @@ for (const e of engines) {
     if (req.includes("diesel") && e.fuel !== "D") continue;
     if (req.includes("petrol") && e.fuel !== "P") continue;
     if (pt.s === "high-pressure-fuel-pump" && PORT_INJECTED.has(e.code)) continue;
+    if (pt.s === "timing-chain-kit" && BELT_DRIVEN.has(e.code)) continue;
     push(`e|${e.code}|${pt.s}`, {
       name: `${label} ${pt.n}`, cat: pt.c, ptype: pt.s, make: e.make, makes: [...new Set([e.make, ...fitMakes])], veh: null, eng: e.code, gbx: null, side: null,
       pop: pt.pop * 2 + Math.min(e.popular, 3) + (e.tier === 3 ? 1 : 0),

@@ -75,6 +75,8 @@ t("g", "transmission", [
 ]);
 
 t("v", "transmission", [
+  // tier 9: listed only as individual listings in data-extra.mjs (search log Dec 2026: manual gearbox shift fork)
+  ["gearbox-shift-fork", "Manual Transmission Shift Fork", "gearbox", 9, "", 0, "NU", "Shift fork (selector fork) for a manual transmission, the part that moves the synchronizer sleeve to engage a gear. Forks are specific to the gearbox and to the gears they select, so send the VIN or the transmission code and say which gears the fork operates."],
   ["transfer-case", "Transfer Case", "differential", 2, "awd noev", 2, "NUR", "Transfer case for all-wheel-drive models. Ratio and actuator design are confirmed against the VIN."],
   ["front-differential", "Front Differential", "differential", 2, "awd noev", 1, "NU", "Front axle differential. The ratio must match the rear axle, so we confirm it from the VIN or the label on your unit."],
   ["rear-differential", "Rear Differential", "differential", 2, "noev", 1, "NU", "Rear axle differential. Open, locking and electronically controlled units are all used in this model range and are matched by ratio and part number."],
