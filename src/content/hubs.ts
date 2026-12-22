@@ -2,6 +2,7 @@
 // Copy here is the main lever for rankings; the scheduled SEO task may extend it.
 
 export type HubFaq = [question: string, answer: string];
+export type HubMakeExtra = { title?: string; description?: string; body: string; faq: HubFaq[] };
 export type Hub = {
   key: "dashboards" | "interior-parts";
   path: string;
@@ -16,6 +17,12 @@ export type Hub = {
   sections: { h: string; p: string[]; list?: string[] }[];
   faq: HubFaq[];
   guides: string[];
+  /**
+   * Optional extra copy for individual /<hub>/<make> pages: title/description override the generic head,
+   * body is markdown (##, ###, -, 1., **bold**, [text](/path)), faq replaces the generic FAQ block and is
+   * emitted as FAQPage JSON-LD. American English, US-only wording, no prices.
+   */
+  makeExtras?: Record<string, HubMakeExtra>;
   upgradeCategories: string[];
   makeTitle: (make: string) => string;
   makeDescription: (make: string, models: string, count: number) => string;
@@ -83,6 +90,71 @@ export const HUBS: Record<Hub["key"], Hub> = {
       ["Do you ship dashboards to every US state?", "Yes, and shipping is free. Dashboards are crated or packed in reinforced cartons and arrive in 1 to 3 business days."],
     ],
     guides: ["mercedes-w447-dashboard-upgrade-guide", "mercedes-s-class-w222-dashboard-peeling-replacement", "ford-f-150-dashboard-replacement-guide", "chevy-tahoe-dashboard-replacement-guide", "dashboard-upgrade-kits-what-to-check-before-ordering", "replacement-car-dashboard-new-used-or-upgrade"],
+    makeExtras: {
+      dodge: {
+        title: "Dodge Dashboard & Display Parts: Challenger, Charger, Durango",
+        description:
+          "Dodge dashboards, instrument clusters, Uconnect displays and head units for Challenger, Charger and Durango. VIN-matched, quotes in USD, free US shipping.",
+        body: `## Dodge dashboard and display parts for US shops and dealers
+
+This page brings together every Dodge dashboard and display listing in our catalog: complete dashboard assemblies, digital instrument clusters, Uconnect touchscreen displays, head units, OEM-style infotainment upgrades, steering wheels, center consoles and dashboard upgrade kits for the **Challenger (LC)**, **Charger (LD)** and **Durango (WD)**. Auto Global Supply sells from its own stock to trade buyers across the United States, including independent repair shops, collision and body shops, used-car dealers, audio and restyling installers, and rental or police-fleet operators that keep Chargers and Durangos in service. Every order starts with a written quotation in USD, each part is matched to the VIN before we quote, and shipping is free to every US state, delivered in 1–3 business days by courier, freight or pallet. Trade terms are explained on our [US wholesale auto parts page](/wholesale-auto-parts-usa).
+
+## Which Dodge display do you need? Know the model year first
+
+Dodge kept the same three platforms for more than a decade, but each one had a mid-life interior update that changed the dashboard, the cluster and the screen. Naming the model year is the fastest way to avoid a part that will not fit.
+
+### Challenger (LC), 2008–2023
+
+The 2015 model year brought an all-new Challenger interior: a new instrument panel with a **7-inch configurable driver information display** between the speedometer and tachometer, and an **8.4-inch Uconnect touchscreen** in the center stack. A dashboard, cluster or center bezel from a 2008–2014 car does not carry over to a 2015–2023 car, and the reverse is also true. Hellcat, Scat Pack and widebody cars can use different cluster faces and speedometer scales, so the trim on the VIN matters as well.
+
+### Charger (LD), 2011–2023
+
+The Charger was updated for 2015 with a new interior. Depending on trim, it used a **7-inch full-color driver information display** in the cluster and either a **5-inch or 8.4-inch Uconnect touchscreen**, with an electronic shifter across the lineup. Clusters differ by speedometer range (SRT and Scat Pack versions read higher than base cars), and screens differ by size and by navigation. Police-package Chargers carry their own equipment, so fleets should always send the VIN.
+
+### Durango (WD), 2011 on
+
+The 2014 refresh gave the Durango a **7-inch LCD instrument cluster**, a **5-inch or 8.4-inch Uconnect touchscreen** depending on trim and a rotary gear selector. The 2021 refresh went further: a redesigned, driver-focused dashboard and a **10.1-inch Uconnect 5 touchscreen** on most trims, while some trims kept the 8.4-inch screen. That makes three distinct Durango dashboard designs, and a 2021-on dashboard or screen will not drop into an earlier truck.
+
+### Looking for a Ram truck display?
+
+Ram pickups were once sold as the Dodge Ram, which is why many buyers still search for "Dodge" when they need a Ram 1500 or 2500 screen. Ram trucks have been sold under their own brand since the early 2010s, and their dashboards, Uconnect displays and conversion kits are listed separately on [Ram dashboards](/dashboards/ram), for example the [Ram 1500 DT dashboard and infotainment upgrade kit](/part/ram-1500-dt-dashboard-and-infotainment-upgrade-kit) and the [Ram 1500 DT facelift conversion kit](/part/ram-1500-dt-facelift-new-look-conversion-kit).
+
+## Dodge dashboard and display parts in the catalog
+
+### Instrument clusters
+
+Digital clusters are usually replaced after a dead screen, a flickering backlight or water damage. Listings include the [Challenger LC instrument cluster](/part/dodge-challenger-lc-instrument-cluster), the [Charger LD instrument cluster](/part/dodge-charger-ld-instrument-cluster) and the [Durango WD instrument cluster](/part/dodge-durango-wd-instrument-cluster). A cluster stores mileage and vehicle data, so plan for it to be programmed to the car by a qualified repair shop after fitting.
+
+### Uconnect displays and head units
+
+The touchscreen and the radio module behind it are separate parts on these cars. If the screen is cracked, delaminating or no longer responds to touch, the display alone may be enough, such as the [Charger LD infotainment display](/part/dodge-charger-ld-infotainment-display) or the [Durango WD infotainment display](/part/dodge-durango-wd-infotainment-display). If the system will not boot, has no audio or has lost navigation, the fault is often in the head unit, like the [Challenger LC infotainment head unit](/part/dodge-challenger-lc-infotainment-head-unit). Screen size, navigation and the hardware number on the unit all have to match.
+
+### Dashboard assemblies
+
+Complete dashboards are ordered after a passenger airbag deployment, a cracked or sun-faded dash pad, or a cabin fire. Examples are the [Challenger LC dashboard assembly](/part/dodge-challenger-lc-dashboard-assembly), the [Charger LD dashboard assembly](/part/dodge-charger-ld-dashboard-assembly) and the [Durango WD dashboard assembly](/part/dodge-durango-wd-dashboard-assembly). After an airbag deployment, the airbag modules and control unit also need replacing; ask for them in the same request. Our guide on [new, used or upgrade dashboards](/guides/replacement-car-dashboard-new-used-or-upgrade) helps you choose.
+
+### Upgrade kits and OEM-style screen upgrades
+
+Some owners want a later look rather than a like-for-like part: a larger Uconnect screen in an earlier car, or a later dashboard design. We list dashboard and infotainment upgrade kits and OEM-style infotainment upgrades for all three models, for example the [Durango WD dashboard and infotainment upgrade kit](/part/dodge-durango-wd-dashboard-and-infotainment-upgrade-kit). Treat any kit as a conversion, not a plug-and-play part: wiring adaptation and programming are normally needed, and every component is listed in the quotation. Read [what to check before ordering a dashboard upgrade kit](/guides/dashboard-upgrade-kits-what-to-check-before-ordering) first, and see other conversions on [parts and upgrades](/parts-upgrades).
+
+## How a Dodge dashboard or display quote works
+
+1. Send the 17-character VIN and the part you need through [request a part](/request-a-part). Add the part number from the label on the back of the cluster, screen or head unit if you can read it; our guide on [finding an OEM part number](/guides/how-to-find-your-oem-part-number) shows where to look.
+2. Tell us the screen size you have now (5, 7, 8.4 or 10.1 inches), whether the car has navigation, and send a photo of the dashboard if the trim color matters.
+3. We match the part to the VIN and send a written quotation in USD with condition, availability and quantities confirmed.
+4. After approval, the order ships free to any US state, delivered in 1–3 business days. Dashboards travel crated or in reinforced cartons; see our [shipping page](/shipping).
+
+Need seats, consoles or trim as well? Browse [Dodge interior parts](/interior-parts/dodge) or [all Dodge parts](/brands/dodge).`,
+        faq: [
+          ["Will a 2014 Challenger dashboard or cluster fit a 2015–2023 Challenger?", "No. The 2015 model year brought an all-new Challenger interior with a new instrument panel, a 7-inch cluster display and an 8.4-inch Uconnect screen. Dashboards, clusters and center bezels are not interchangeable between the two designs. Send the VIN and we match the right version."],
+          ["Do I need the Uconnect display or the head unit?", "On these Dodge models the touchscreen and the radio module are separate parts. A cracked or unresponsive screen usually needs the display; a system that will not start, has no sound or has lost navigation often needs the head unit. Send the part number from the back of the unit and a short description of the fault."],
+          ["Can I put the 10.1-inch Uconnect 5 screen in an older Durango?", "The 2021-on Durango uses a redesigned dashboard around the 10.1-inch screen, so it is not a simple swap into a 2011–2020 truck. Upgrade kits and OEM-style screen upgrades exist; we check what is possible for your VIN and list every component and the wiring and programming involved."],
+          ["Does a replacement instrument cluster need programming?", "Almost always. Clusters store mileage and vehicle data and must be programmed to the car by a qualified repair shop. We match the cluster by part number so that programming is possible."],
+          ["Where are Ram truck screens and dashboards?", "Ram pickups have their own brand pages. Ram 1500, 1500 Classic, 2500 and 3500 dashboards, Uconnect displays and conversion kits are on our Ram dashboards page."],
+          ["Do you ship Dodge dashboards to every US state?", "Yes, and shipping is free. Orders are delivered in 1 to 3 business days by courier, freight or pallet, bulk and fleet orders included."],
+        ],
+      },
+    },
     upgradeCategories: ["Interior & Infotainment"],
     makeTitle: (make) => `${make} Dashboards & Dashboard Kits`,
     makeDescription: (make, models, count) => `${make} dashboards, upgrade kits, instrument clusters and screens for ${models}. ${count} listings, matched to your VIN. Free US shipping.`,

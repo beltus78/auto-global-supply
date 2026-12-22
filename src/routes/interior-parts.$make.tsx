@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { HubMakePage, makeForHub } from "@/components/site/Hub";
+import { HubMakePage, hubFaqLd, makeForHub } from "@/components/site/Hub";
 import { HUBS } from "@/content/hubs";
 import { hubQuery } from "@/lib/catalog.functions";
 import { modelsOf } from "@/lib/taxonomy";
@@ -20,11 +20,15 @@ export const Route = createFileRoute("/interior-parts/$make")({
     if (!loaderData) return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     const { make, count } = loaderData;
     const models = modelsOf(make.slug).map((m) => m.name).slice(0, 4).join(", ");
+    const extra = hub.makeExtras?.[make.slug];
     return pageHead({
-      title: hub.makeTitle(make.name),
-      description: hub.makeDescription(make.name, models, count),
+      title: extra?.title ?? hub.makeTitle(make.name),
+      description: extra?.description ?? hub.makeDescription(make.name, models, count),
       path: `${hub.path}/${params.make}`,
-      ld: [breadcrumbLd([{ name: hub.h1, path: hub.path }, { name: make.name, path: `${hub.path}/${make.slug}` }])],
+      ld: [
+        breadcrumbLd([{ name: hub.h1, path: hub.path }, { name: make.name, path: `${hub.path}/${make.slug}` }]),
+        ...(extra?.faq.length ? [hubFaqLd(extra.faq)] : []),
+      ],
     });
   },
   component: Page,

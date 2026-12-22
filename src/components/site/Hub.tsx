@@ -6,6 +6,7 @@ import { PageHeader, Section } from "./PageHeader";
 import { PartArt } from "./PartArt";
 import { ProductCard, ProductRowItem } from "./ProductCard";
 import { CtaBand } from "./CtaBand";
+import { Markdown } from "./Markdown";
 import { TypeCycle } from "./Motion";
 import { hubQuery } from "@/lib/catalog.functions";
 import { MAKES, makeBy, modelsOf, partTypeBy, years, type Make } from "@/lib/taxonomy";
@@ -161,6 +162,7 @@ export function HubMakePage({ hub, make }: { hub: Hub; make: Make }) {
   const featured = data.items.filter((p) => hub.featuredTypes.includes(p.ptype)).slice(0, 8);
   const base = hub.key === "dashboards" ? "/dashboards" : "/interior-parts";
   const others = MAKES.filter((m) => m.slug !== make.slug && (data.byMake[m.slug] ?? 0) > 0).slice(0, 14);
+  const extra = hub.makeExtras?.[make.slug];
   return (
     <>
       <PageHeader crumbs={[{ name: hub.h1, to: base }, { name: make.name }]} eyebrow={`${Object.values(data.byType).reduce((a, b) => a + b, 0).toLocaleString("en-US")} listings`} title={hub.makeTitle(make.name)} intro={hub.makeIntro(make.name, models.map((m) => m.name).slice(0, 6).join(", "))}>
@@ -212,11 +214,17 @@ export function HubMakePage({ hub, make }: { hub: Hub; make: Make }) {
         {data.total > 60 ? <Link to="/parts" search={{ make: make.slug, category: "interior" }} className="btn btn-line mt-4">Show more in the catalog</Link> : null}
       </Section>
 
+      {extra ? (
+        <section className="wrap py-12">
+          <div className="max-w-3xl"><Markdown source={extra.body} /></div>
+        </section>
+      ) : null}
+
       <section className="border-y border-line bg-panel">
         <div className="wrap grid gap-10 py-12 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl">Questions about {make.name} {hub.key === "dashboards" ? "dashboards" : "interior parts"}</h2>
-            <div className="mt-5"><Faq items={hub.faq.slice(1, 5)} /></div>
+            <div className="mt-5"><Faq items={extra?.faq.length ? extra.faq : hub.faq.slice(1, 5)} /></div>
           </div>
           <div>
             <h2 className="text-3xl">Other brands</h2>
