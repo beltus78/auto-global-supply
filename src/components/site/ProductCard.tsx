@@ -30,7 +30,7 @@ export function ProductCard({ p }: { p: ProductRow }) {
   const pt = partTypeBy.get(p.ptype);
   return (
     <article data-reveal className="panel bracket group flex flex-col transition-colors hover:border-ink">
-      <Link to="/part/$slug" params={{ slug: p.slug }} className="block">
+      <Link to="/part/$slug" params={{ slug: p.slug }} className="block" aria-label={p.name}>
         <ProductImage p={p} className="aspect-[4/3] w-full" />
       </Link>
       <div className="flex flex-1 flex-col p-4">
@@ -59,7 +59,7 @@ export function ProductRowItem({ p }: { p: ProductRow }) {
   const pt = partTypeBy.get(p.ptype);
   return (
     <article className="flex items-center gap-3 border-b border-line bg-panel px-3 py-3 last:border-b-0 hover:bg-paper sm:gap-4 sm:px-4">
-      <Link to="/part/$slug" params={{ slug: p.slug }} className="hidden shrink-0 sm:block">
+      <Link to="/part/$slug" params={{ slug: p.slug }} className="hidden shrink-0 sm:block" aria-label={p.name}>
         <ProductImage p={p} className="h-16 w-[5.4rem]" />
       </Link>
       <div className="min-w-0 flex-1">
