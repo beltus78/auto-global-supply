@@ -89,8 +89,19 @@ export const HUBS: Record<Hub["key"], Hub> = {
       ["What do you need to quote a dashboard?", "Your VIN, the steering side, photographs of the current dashboard and, for upgrade kits, a description or photo of the look you want. The VIN settles most of the fitment questions."],
       ["Do you ship dashboards to every US state?", "Yes, and shipping is free. Dashboards are crated or packed in reinforced cartons and arrive in 1 to 3 business days."],
     ],
-    guides: ["mercedes-w447-dashboard-upgrade-guide", "mercedes-s-class-w222-dashboard-peeling-replacement", "ford-f-150-dashboard-replacement-guide", "chevy-tahoe-dashboard-replacement-guide", "dashboard-upgrade-kits-what-to-check-before-ordering", "replacement-car-dashboard-new-used-or-upgrade"],
+    guides: ["mercedes-w447-dashboard-upgrade-guide", "mercedes-s-class-w222-dashboard-peeling-replacement", "ford-f-150-dashboard-replacement-guide", "chevy-tahoe-dashboard-replacement-guide", "dashboard-upgrade-kits-what-to-check-before-ordering", "mercedes-sprinter-dashboard-replacement-w906-w907"],
     makeExtras: {
+      "mercedes-benz": {
+        body: `## Mercedes Sprinter dashboards: W906 (2007–2018) vs W907 (2019 on)
+
+The Sprinter is the Mercedes-Benz most US fleets, upfitters and camper-van builders work on, and its two generations use completely different dashboards. A part from one will not fit the other, so start with the model year.
+
+- **Sprinter W906, US model years 2007–2018** (sold as Dodge, Freightliner and Mercedes-Benz). The 2014 update brought a standard 5.8-inch dashboard screen, so early and late vans differ in the center of the dash. Listings: [W906 dashboard assembly](/part/mercedes-benz-sprinter-w906-dashboard-assembly), [W906 instrument cluster](/part/mercedes-benz-sprinter-w906-instrument-cluster), [W906 infotainment head unit](/part/mercedes-benz-sprinter-w906-infotainment-head-unit), [W906 dashboard and infotainment upgrade kit](/part/mercedes-benz-sprinter-w906-dashboard-and-infotainment-upgrade-kit).
+- **Sprinter W907, US model years 2019 on.** All-new cabin with the MBUX touchscreen, USB-C ports in the dash and steering wheel touch controls. Listings: [W907 dashboard assembly](/part/mercedes-benz-sprinter-w907-dashboard-assembly), [W907 instrument cluster](/part/mercedes-benz-sprinter-w907-instrument-cluster), [W907 infotainment display](/part/mercedes-benz-sprinter-w907-infotainment-display), [W907 dashboard and infotainment upgrade kit](/part/mercedes-benz-sprinter-w907-dashboard-and-infotainment-upgrade-kit).
+
+Within each generation, body type (cargo, crew or passenger), screen, cluster, driver assistance equipment and upfitter changes decide the exact part, so we check the VIN before quoting. Upgrade kits are conversions, not plug-and-play parts. Fleets and upfitters can send one VIN per van for a bulk quotation in USD, with free shipping to every US state in 1–3 business days. Read the [Sprinter dashboard replacement guide](/guides/mercedes-sprinter-dashboard-replacement-w906-w907), see [US wholesale terms](/wholesale-auto-parts-usa) or [request a Sprinter quote](/request-a-part).`,
+        faq: [],
+      },
       dodge: {
         title: "Dodge Dashboard & Display Parts: Challenger, Charger, Durango",
         description:

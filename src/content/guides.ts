@@ -888,6 +888,71 @@ Livery operators, fleets and dealers often need the same wheel for several truck
 ## Getting a quotation
 Send the VIN, model year and trim, photographs of the current wheel from the front and back, and a note of any airbag deployment. See the [2021-on Escalade steering wheel](/part/cadillac-escalade-t1xl-steering-wheel), the [Escalade ESV steering wheel](/part/cadillac-escalade-esv-t1xl-steering-wheel) and the [2015–2020 Escalade steering wheel](/part/cadillac-escalade-k2xl-steering-wheel), browse all [Cadillac interior parts](/interior-parts/cadillac) or every [car interior part](/interior-parts) we list, and [request a quote](/request-a-part) when you are ready.`,
   },
+  {
+    slug: "mercedes-sprinter-dashboard-replacement-w906-w907",
+    title: "Mercedes Sprinter Dashboard Replacement: W906 vs W907 Guide",
+    excerpt: "Cracked dash, dead cluster or a screen that no longer works in a Sprinter? How the 2007–2018 W906 and 2019-on W907 dashboards differ and what to send before you order.",
+    description: "Mercedes Sprinter dashboard replacement for W906 (2007–2018) and W907 (2019-on) vans: clusters, MBUX screens, upgrade kits, fleet orders and what to send.",
+    tags: ["Mercedes-Benz", "Dashboards"],
+    published: "2026-12-25",
+    body: `The Mercedes-Benz Sprinter does more work than almost any other van in the United States. Parcel and delivery fleets, plumbers and electricians, shuttle and airport operators, camper-van builders and upfitters all run them hard, often with several drivers a day climbing in and out. That shows on the dashboard: cracked top pads under the windshield, broken storage lids and cup holders, worn switch panels, instrument clusters that go dark and screens that stop responding to touch.
+
+For repair shops, body shops, dealers and fleet managers, the hard part is not finding "a Sprinter dashboard". It is getting the one that matches the van in the bay. This guide explains the difference between the two Sprinter generations sold in the US, what changes the part within each one, and what to send so the quotation is right the first time.
+
+## When a Sprinter dashboard needs replacing
+- **Sun and heat damage.** The large, steep windshield puts a lot of sun on the top pad. Cracks, warping and faded, chalky plastic are common on vans parked outside every day.
+- **Passenger airbag deployment.** A deployed passenger airbag usually tears the panel around it and can damage the mounting area behind it.
+- **Broken storage and mounts.** Sprinter dashboards are full of trays, bins and lids. Broken hinges, cracked trays and loose mounts cause rattles that drivers complain about.
+- **Upfit damage.** Extra switches, radios, phone mounts and tracking units are often screwed straight into the dash. When a van is re-upfitted or sold, those holes stay.
+- **Electrical faults.** A dead instrument cluster or a frozen screen is often a single-part repair, not a full dashboard. More on that below.
+
+## W906 or W907? Start with the model year
+The two generations look similar from the outside to many buyers, but the dashboards have nothing in common. A W906 dashboard will not fit a W907 van, and the reverse is also true.
+
+### W906: US model years 2007–2018
+The second-generation Sprinter (chassis code W906, often called NCV3) was sold in the US under the Dodge, Freightliner and Mercedes-Benz names. The badge on the grille does not change the dashboard design, but it can change the radio, cluster and part numbers fitted at the factory, so the VIN matters more than the badge. For the 2014 model year the Sprinter was updated: the front end was restyled and a 5.8-inch dashboard screen became standard, along with more safety equipment. Early and late W906 vans therefore differ in the center of the dashboard, and a radio or screen surround from a 2010 van may not suit a 2016 one.
+
+### W907: US model years 2019 on
+The third-generation Sprinter (W907) arrived in the US as a 2019 model with an all-new cabin. The dashboard and controls were redesigned to match current Mercedes-Benz cars, and the van gained the MBUX multimedia system with a touchscreen (10.25 inches on many vans), USB-C ports in the dashboard and steering wheel touch controls. For the 2025 model year Mercedes-Benz USA lists the latest-generation MBUX with a 10.25-inch touchscreen, and a heated steering wheel became available in a new package. Screen size, cluster type and steering wheel all vary by year and package, so give the exact model year and, if you can, a photo of the cluster and screen.
+
+## What changes the part within one generation
+The VIN settles most of these, but it helps to check them before you ask for a quote:
+1. **Cargo, crew or passenger van.** Trim, storage and switch panels can differ between body types.
+2. **Screen and head unit.** A basic radio, a smaller screen and a large MBUX touchscreen use different openings, surrounds and wiring.
+3. **Instrument cluster type.** Clusters with a small monochrome display and clusters with a color display sit in the same place but are not the same part.
+4. **Driver assistance equipment.** Camera, parking and lane or distance systems add buttons and wiring.
+5. **Color and finish.** Photograph the dashboard in daylight so the color and grain can be matched.
+6. **Upfitter changes.** Mention any extra switch panels, holes or brackets so the replacement is quoted with or without them.
+
+## Dashboard, cluster, screen or upgrade kit?
+Replace only what has failed. A full dashboard is worth it when the main panel is cracked, deformed or damaged around the airbag; see the [Sprinter W906 dashboard assembly](/part/mercedes-benz-sprinter-w906-dashboard-assembly) and the [Sprinter W907 dashboard assembly](/part/mercedes-benz-sprinter-w907-dashboard-assembly).
+
+If the gauges are dead or flickering, the cluster alone is usually the fix: the [W906 instrument cluster](/part/mercedes-benz-sprinter-w906-instrument-cluster) or the [W907 instrument cluster](/part/mercedes-benz-sprinter-w907-instrument-cluster). A cluster stores mileage and vehicle data, so it has to be coded to the van by a qualified repair shop after fitting.
+
+If the screen is cracked or no longer responds but the system still plays audio, the [W907 infotainment display](/part/mercedes-benz-sprinter-w907-infotainment-display) may be enough. If the system will not start at all, the fault is often in the unit behind it, such as the [W906 infotainment head unit](/part/mercedes-benz-sprinter-w906-infotainment-head-unit).
+
+Some owners and builders want a newer look or a bigger screen rather than a like-for-like part. The [Sprinter W907 dashboard and infotainment upgrade kit](/part/mercedes-benz-sprinter-w907-dashboard-and-infotainment-upgrade-kit) and the [W906 dashboard and infotainment upgrade kit](/part/mercedes-benz-sprinter-w906-dashboard-and-infotainment-upgrade-kit) are conversions, not plug-and-play parts: wiring adaptation and coding are normally needed, and the quotation lists every component. Read [what to check before ordering a dashboard upgrade kit](/guides/dashboard-upgrade-kits-what-to-check-before-ordering) first. The [V-Class W447 dashboard guide](/guides/mercedes-w447-dashboard-upgrade-guide) covers the smaller Mercedes van.
+
+## Airbags and fitting
+The passenger airbag, its module and the airbag control unit are safety parts. After a deployment they must be replaced and the work belongs with a qualified repair shop. Tell us which airbags deployed; the quotation states whether airbag parts are included or quoted separately.
+
+Removing a Sprinter dashboard means taking out the cluster, screen, center stack, switch panels and the wiring behind them. Agree the labor time with your shop before ordering, and keep the original cluster and head unit unless they are being replaced, because they hold vehicle data. While the dash is out, check the [W907 steering wheel](/part/mercedes-benz-sprinter-w907-steering-wheel) and the center console; replacing a worn part at the same time saves a second round of labor.
+
+## Orders for fleets and upfitters
+Fleets, rental operators, dealers and upfitters often need the same part for several vans. Send one VIN per van: vans that look identical can differ in screen, cluster, driver assistance equipment or color, and checking each VIN avoids one wrong part in a bulk order. Quotations are in USD, and shipping is free to every US state, bulk orders included, delivered in 1–3 business days by courier, freight or pallet. Trade terms are explained on our [US wholesale auto parts page](/wholesale-auto-parts-usa) and on [trade accounts](/trade).
+
+## Common questions
+**Will a W906 dashboard fit a W907 Sprinter?** No. The two generations use completely different dashboards, wiring and screens.
+
+**Is a Freightliner Sprinter dashboard the same as a Mercedes-Benz one?** Within the same generation the basic design is shared, but the factory radio, cluster and part numbers can differ. The VIN confirms it.
+
+**Does the dashboard come with the cluster and screen?** Usually not. The quotation lists exactly what is included: bare panel, panel with vents and trim, or a complete assembly.
+
+**How do I find the right part number?** The VIN is the starting point. Our guide on [finding an OEM part number by VIN](/guides/how-to-find-your-oem-part-number) explains how.
+
+## Getting a quotation
+Send the VIN, model year, body type (cargo, crew or passenger), photographs of the current dashboard, cluster and screen, and a note of any airbag deployment or upfitter changes. Browse every Sprinter dashboard, cluster and screen listing on [Mercedes-Benz dashboards](/dashboards/mercedes-benz), seats and trim on [Mercedes-Benz interior parts](/interior-parts/mercedes-benz), then [request a quote](/request-a-part). We check the VIN, confirm availability and send a written quotation in USD.`,
+  },
   ...REGION_GUIDES,
 ];
 
