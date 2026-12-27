@@ -50,3 +50,12 @@ Weekly review of what customers searched for (D1 `search_log`, `part_requests`) 
 - Rejected: none.
 - deploy-ci (local D1, from last week's seed): 173 new, 0 removed, 1,008 changed (search text from the SYN additions), then 0/0/0.
 - Local checks: 173 new /part/ pages 200, one H1, titles ≤ 65, descriptions in range, canonical OK, no Product markup, no banned wording.
+
+## 2026-12-28 — weekly review (search_log, part_requests and quotes, last 8 days)
+- Data: 7 distinct searches (8 searches, 4 countries); 3 with 0 results; 0 part requests, 0 quotes.
+- Fixed (wording, no new listings; catalog stays 20,146):
+  - "radio" (DK, 1 result): SYN infotainment head unit + "radio stereo car stereo head unit". "radio", "car stereo" and "head unit" now list the infotainment head units (e.g. Audi A4 B9, A6 C7/C8, Q5 head units).
+- Not added: "ags-q-261215-8gd8" (US) — a visitor typed their own quote reference into the catalog search (not a part; quotes are answered by email); "wddkj5kb4cf 164358" (US) — a VIN (Mercedes-Benz), no part named, VIN lookup not offered; "international" (DE) — too vague (brand or shipping wording), not repeated.
+- Met: "vr38det" 18, "supercharger" 7, "jeep wrangler jk" 93.
+- Rejected: none.
+- deploy-ci (local D1): 0 new, 0 removed, 0 changed after the local reseed, then 0/0/0. Local preview: /parts?q=radio, car stereo, head unit return head-unit listings.
