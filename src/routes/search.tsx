@@ -10,12 +10,13 @@ export const Route = createFileRoute("/search")({
   validateSearch: catalogueParams,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(catalogueQuery(deps)),
-  head: ({ match }) =>
+  head: () =>
     pageHead({
       title: "Search Automotive Parts | Auto Global Supply",
       description: "Search 15,000+ automotive parts by part name, part number, engine code or vehicle model, then send your list for a written quotation with shipping.",
       path: "/search",
-      noindex: Object.keys(match.search).length > 0,
+      // Search results duplicate /parts and /search is disallowed in robots.txt: always noindex.
+      noindex: true,
     }),
   component: SearchPage,
 });
