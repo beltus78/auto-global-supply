@@ -11,6 +11,8 @@ import { whatsappUrl } from "@/lib/business";
 import { aspName, categoryBy, conditions, engineBy, fuelName, gearboxBy, makeBy, partTypeBy, productDescription, vehicleBy, years, type ProductRow } from "@/lib/taxonomy";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 import { VEHICLE_INTERIORS, interiorGroup } from "@/content/vehicle-interiors";
+import { fixedPrice } from "@/content/fixed-prices";
+import { BUSINESS } from "@/lib/business";
 
 /** <title> for long listing names (search results show ~65 characters). The H1 and the listing name stay unchanged. */
 function shortTitle(p: { name: string; make: string; veh: string | null }): string {
@@ -38,17 +40,38 @@ export const Route = createFileRoute("/part/$slug")({
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
-    return { name: data.product.name, description: productDescription(data.product), sku: data.product.sku, cat: data.product.cat, make: data.product.make, veh: data.product.veh };
+    return { name: data.product.name, description: productDescription(data.product), sku: data.product.sku, cat: data.product.cat, make: data.product.make, veh: data.product.veh, ptype: data.product.ptype };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Part not found" }, { name: "robots", content: "noindex" }] };
     const cat = categoryBy.get(loaderData.cat);
+    const fp = fixedPrice(params.slug);
+    const productLd = fp
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: loaderData.name,
+          sku: loaderData.sku,
+          description: `${loaderData.name}. Version: ${fp.version}.`,
+          image: `${BUSINESS.website}/feed/${loaderData.ptype === "headlight" ? "headlight" : loaderData.ptype === "tail-light" ? "taillight" : loaderData.ptype === "wing-mirror" ? "mirror" : "grille"}.png`,
+          offers: {
+            "@type": "Offer",
+            url: `${BUSINESS.website}/part/${params.slug}`,
+            priceCurrency: "USD",
+            price: fp.usd.toFixed(2),
+            availability: "https://schema.org/InStock",
+            itemCondition: fp.condition === "used" ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
+            shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "USD" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" } },
+          },
+        }
+      : null;
     return pageHead({
       title: shortTitle(loaderData),
       description: loaderData.description,
       path: `/part/${params.slug}`,
       ld: [
         breadcrumbLd([{ name: "Parts catalog", path: "/parts" }, ...(cat ? [{ name: cat.name, path: `/category/${cat.slug}` }] : []), { name: loaderData.name, path: `/part/${params.slug}` }]),
+        ...(productLd ? [productLd] : []),
       ],
     });
   },
@@ -81,7 +104,11 @@ function PartPage() {
   const viGroup = vi ? interiorGroup(p.ptype) : undefined;
   const viText = vi && viGroup ? vi[viGroup] : undefined;
   const inBasket = basket.has(p.slug);
-  const wa = whatsappUrl(`Hello Auto Global Supply, I'd like a quotation for: ${p.name} (${p.sku}). My VIN is: `);
+  const fp = fixedPrice(p.slug);
+  const usd = (n: number) => `$${n.toFixed(2)}`;
+  const wa = fp
+    ? whatsappUrl(`Hello Auto Global Supply, I'd like to order: ${p.name} (${p.sku}), ${fp.version}, ${usd(fp.usd)}. My VIN is: `)
+    : whatsappUrl(`Hello Auto Global Supply, I'd like a quotation for: ${p.name} (${p.sku}). My VIN is: `);
 
   return (
     <>
@@ -108,12 +135,25 @@ function PartPage() {
             {v ? `For ${make?.name} ${v.model} ${v.gen}, model years ${years(v)}.` : e ? `For vehicles fitted with the ${e.code} ${e.disp} ${e.layout} ${fuelName(e.fuel).toLowerCase()} engine.` : g ? `Used in: ${g.apps}.` : ""}
           </p>
 
-          <Link to="/request-a-part" search={{ part: `${p.name} (SKU ${p.sku})`.slice(0, 300) }} className="btn btn-signal btn-lg mt-4 w-full whitespace-normal text-center sm:w-auto">Request a quote for this part</Link>
+          {fp ? null : <Link to="/request-a-part" search={{ part: `${p.name} (SKU ${p.sku})`.slice(0, 300) }} className="btn btn-signal btn-lg mt-4 w-full whitespace-normal text-center sm:w-auto">Request a quote for this part</Link>}
 
           <div className="mt-5 flex flex-wrap gap-1.5">
             {conditions(pt).map((c) => <span key={c} className="tag h-7 px-2.5">{c}</span>)}
           </div>
 
+          {fp ? (
+            <div className="panel mt-6 border-l-4 border-l-signal-deep p-5">
+              <p className="font-display text-4xl font-bold">{usd(fp.usd)} <span className="text-base font-normal text-muted">USD</span></p>
+              <p className="mt-1 text-[14px]"><span className="font-semibold">Version:</span> {fp.version}</p>
+              <p className="mt-0.5 text-[14px]"><span className="font-semibold">Condition:</span> {fp.condition === "used" ? "Used original part" : "New aftermarket part"}</p>
+              <p className="mt-0.5 text-[14px]"><span className="font-semibold">Shipping:</span> Free to every US state, 1 to 3 business days</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link to="/request-a-part" search={{ part: `ORDER: ${p.name} (SKU ${p.sku}), ${fp.version}, ${usd(fp.usd)} USD`.slice(0, 300) }} className="btn btn-signal btn-lg">Order now</Link>
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-lg bg-whatsapp text-white hover:brightness-110"><WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp</a>
+              </div>
+              <p className="mt-3 text-[13px] text-ink-2">Send your order with your VIN. We confirm the fit and email your payment link, then ship. Need a different version (for example LED instead of halogen)? <Link to="/request-a-part" search={{ part: `${p.name} (SKU ${p.sku}), other version`.slice(0, 300) }} className="underline decoration-signal-deep decoration-2 underline-offset-4">Ask for a quote</Link>.</p>
+            </div>
+          ) : (
           <div className="panel mt-6 border-l-4 border-l-signal-deep p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -127,9 +167,10 @@ function PartPage() {
             </div>
             <p className="mt-3 text-[13px] text-ink-2">Need several parts? Added parts go to your <Link to="/quote" className="underline decoration-signal-deep decoration-2 underline-offset-4">quote list</Link>. Send the list with your VIN when you are ready.</p>
           </div>
+          )}
 
           <ul className="mt-6 grid gap-3 text-[13.5px] sm:grid-cols-2">
-            {[[FileSearch, "Fitment checked against your VIN"], [ClipboardCheck, "Written quotation before purchase"], [ShieldCheck, "Warranty terms stated in the quotation"], [Truck, "Free US shipping, 1 to 3 business days"]].map(([Icon, text]) => {
+            {[[FileSearch, "Fitment checked against your VIN"], [ClipboardCheck, fp ? "Fixed price, no quotation needed" : "Written quotation before purchase"], [ShieldCheck, "Warranty terms stated in the quotation"], [Truck, "Free US shipping, 1 to 3 business days"]].map(([Icon, text]) => {
               const I = Icon as typeof Truck;
               return <li key={text as string} className="flex items-center gap-2.5"><I className="h-4.5 w-4.5 shrink-0 text-ink" />{text as string}</li>;
             })}

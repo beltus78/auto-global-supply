@@ -4,6 +4,7 @@ import { PartArt } from "./PartArt";
 import { useQuoteBasket } from "@/lib/quote-basket";
 import { categoryBy, conditions, fitmentLine, partTypeBy, type ProductRow } from "@/lib/taxonomy";
 import { cn } from "@/lib/utils";
+import { fixedPrice } from "@/content/fixed-prices";
 
 export function ProductImage({ p, className }: { p: ProductRow; className?: string }) {
   const pt = partTypeBy.get(p.ptype);
@@ -46,7 +47,7 @@ export function ProductCard({ p }: { p: ProductRow }) {
           {conditions(pt).map((c) => <span key={c} className="tag">{c}</span>)}
         </div>
         <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-          <span className="mono text-[11px] uppercase tracking-[0.08em] text-ink-2">Price on quote</span>
+          {fixedPrice(p.slug) ? <span className="font-display text-xl font-bold">${fixedPrice(p.slug)!.usd.toFixed(2)}</span> : <span className="mono text-[11px] uppercase tracking-[0.08em] text-ink-2">Price on quote</span>}
           <AddToQuote p={p} />
         </div>
       </div>

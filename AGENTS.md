@@ -4,7 +4,7 @@ Automotive parts import/export site for AUTO SPARE PARTS IMPORT EXPORT LLC (Flor
 TanStack Start on Cloudflare Workers + D1 (`DB`) + R2 (`MEDIA`). Deploys from branch `cloudflare`.
 
 ## Business rules (never change without the owner)
-- Quote only. No prices anywhere on the site or in content. Every order starts with a written quotation.
+- Quote only, except the fixed-price listings in src/content/fixed-prices.ts (owner decision, Dec 29 2026: 70 top US collision parts, priced at the lowest US online price minus 35%, or unchanged when that price is under $100). Those show a price, an Order button and are in the Google Merchant feed /merchant-feed.xml (Merchant Center 5301467573). Edit scripts/top70-prices.json and run `node scripts/build-fixed-prices.mjs`. No other prices anywhere on the site or in content.
 - Contact details, company details and addresses live in src/lib/business.ts. Do not edit them.
 - Do not promise plug-and-play fitment for upgrade/conversion kits, fixed delivery times, guarantees, or manufacturer affiliation.
 - No invented statistics, reviews, testimonials or customer names.
