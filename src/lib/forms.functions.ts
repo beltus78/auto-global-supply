@@ -12,7 +12,8 @@ export const quoteSchema = z.object({
   email,
   phone: opt(40),
   company: opt(120),
-  country: text(80).min(2, "Enter your state"),
+  // Optional (Dec 2026): name, email and the part are enough to start a quotation.
+  country: opt(80),
   destination: opt(160),
   buyer_type: z.enum(["Vehicle owner", "Repair shop / garage", "Dealer / reseller", "Fleet / company", "Other"]),
   notes: opt(2000),
@@ -24,7 +25,7 @@ export const partRequestSchema = z.object({
   name: text(100).min(2, "Enter your name"),
   email,
   phone: opt(40),
-  country: text(80).min(2, "Enter your state"),
+  country: opt(80),
   make: opt(60),
   model: opt(80),
   year: opt(20),
@@ -236,6 +237,7 @@ export const submitContact = createServerFn({ method: "POST" })
     // Vendor pitches stay in D1 (admin) but never reach the sales inbox.
     if (pitch) return { ok: true };
     const { sendMail, mailHtml, salesInbox } = await import("./mail.server");
-    await sendMail({ to: salesInbox(), replyTo: v.email, subject: `Website message: ${v.subject || v.topic}`, html: mailHtml({ heading: "Website message", rows: [["Name", v.name], ["Email", v.email], ["Phone", v.phone], ["Topic", v.topic], ["Subject", v.subject], ["Message", v.body]] }) });
+    // The message is already saved: a failed notification email must not show an error to the buyer.
+    await Promise.allSettled([sendMail({ to: salesInbox(), replyTo: v.email, subject: `Website message: ${v.subject || v.topic}`, html: mailHtml({ heading: "Website message", rows: [["Name", v.name], ["Email", v.email], ["Phone", v.phone], ["Topic", v.topic], ["Subject", v.subject], ["Message", v.body]] }) })]);
     return { ok: true };
   });

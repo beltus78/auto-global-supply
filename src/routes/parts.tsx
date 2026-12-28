@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Catalogue } from "@/components/site/Catalogue";
+import { Catalogue, CatalogueCta } from "@/components/site/Catalogue";
 import { PageHeader } from "@/components/site/PageHeader";
 import { catalogueQuery } from "@/lib/catalog.functions";
 import { catalogueParams } from "@/lib/search-params";
@@ -31,7 +31,9 @@ function PartsPage() {
   const bits = [search.make ? makeBy.get(search.make)?.name : null, v ? (search.gen ? `${v.model} ${v.gen}` : v.model) : null, search.part ? partTypeBy.get(search.part)?.n : search.category ? categoryBy.get(search.category)?.name : null].filter(Boolean);
   return (
     <>
-      <PageHeader crumbs={[{ name: "Parts catalog" }]} eyebrow="Catalog" title={bits.length ? bits.join(" · ") : "Automotive parts catalog"} intro="Filter by vehicle, category or part type. Add what you need to your quote list and we reply with price, condition and shipping." />
+      <PageHeader crumbs={[{ name: "Parts catalog" }]} eyebrow="Catalog" title={bits.length ? bits.join(" · ") : "Automotive parts catalog"} intro="Filter by vehicle, category or part type. Add what you need to your quote list and we reply with price, condition and shipping.">
+        <CatalogueCta q={search.q} />
+      </PageHeader>
       <Catalogue search={search} target={{ to: "/parts" }} />
     </>
   );

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Catalogue } from "@/components/site/Catalogue";
+import { Catalogue, CatalogueCta } from "@/components/site/Catalogue";
 import { PageHeader } from "@/components/site/PageHeader";
 import { catalogueQuery } from "@/lib/catalog.functions";
 import { catalogueParams } from "@/lib/search-params";
@@ -25,7 +25,9 @@ function SearchPage() {
   const search = Route.useSearch();
   return (
     <>
-      <PageHeader crumbs={[{ name: "Search" }]} eyebrow="Search" title={search.q ? `Results for “${search.q}”` : "Search automotive parts"} intro="Search by part name, part number, engine code or model. Use the filters to narrow the results to your vehicle." />
+      <PageHeader crumbs={[{ name: "Search" }]} eyebrow="Search" title={search.q ? `Results for “${search.q}”` : "Search automotive parts"} intro="Search by part name, part number, engine code or model. Use the filters to narrow the results to your vehicle.">
+        <CatalogueCta q={search.q} />
+      </PageHeader>
       <Catalogue search={search} target={{ to: "/search" }} />
     </>
   );

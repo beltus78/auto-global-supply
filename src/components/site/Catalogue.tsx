@@ -8,6 +8,23 @@ import { ProductCard, ProductRowItem } from "./ProductCard";
 import { VehicleFinder } from "./VehicleFinder";
 import { cn } from "@/lib/utils";
 
+/** Buyers sometimes paste their request reference (AGS-Q-…, AGS-R-…) into the catalog search. */
+export const looksLikeQuoteRef = (q?: string) => Boolean(q && /^\s*ags-[qrt]-/i.test(q));
+
+/** Header CTA for catalog pages: request a part, or contact us when the search is a request reference. */
+export function CatalogueCta({ q }: { q?: string }) {
+  return (
+    <div className="mt-5 flex flex-wrap items-center gap-3">
+      {looksLikeQuoteRef(q) ? (
+        <Link to="/contact" className="btn btn-signal">Contact us about your request</Link>
+      ) : (
+        <Link to="/request-a-part" search={q ? { part: q } : {}} className="btn btn-signal">Can’t find it? Request a part</Link>
+      )}
+      <span className="text-[13.5px] text-steel-muted">We reply by email with a written quotation.</span>
+    </div>
+  );
+}
+
 type Target = { to: "/parts" } | { to: "/category/$slug"; params: { slug: string } } | { to: "/search" };
 
 /** Search params without a key (and without the page, which resets on any filter change). */
@@ -27,7 +44,9 @@ export function Catalogue({ search, target, lockCategory }: { search: CatalogueS
   const allCount = Object.values(data.categories).reduce((a, b) => a + b, 0);
 
   // Report text searches and empty results so the weekly review can add what customers look for.
+  const isQuoteRef = looksLikeQuoteRef(effective.q);
   useEffect(() => {
+    if (isQuoteRef) return;
     if (!effective.q && data.total > 0) return;
     if (!effective.q && !effective.make && !effective.part && !effective.engine) return;
     try {
@@ -113,7 +132,16 @@ export function Catalogue({ search, target, lockCategory }: { search: CatalogueS
           </p>
         ) : null}
 
-        {data.items.length ? (
+        {isQuoteRef ? (
+          <div className="panel mt-4 border-l-4 border-l-signal-deep p-6">
+            <h2 className="text-2xl">Looking for your quote request?</h2>
+            <p className="mt-2 max-w-xl text-ink-2"><span className="mono">{effective.q!.trim().toUpperCase()}</span> is a request reference, not a part. The catalog search only finds parts. Contact us with your reference and our parts team will reply about your request.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn btn-signal">Contact us about my request</Link>
+              <Link {...linkTo({})} className="btn btn-line">Browse the catalog</Link>
+            </div>
+          </div>
+        ) : data.items.length ? (
           view === "list" ? (
             <div className="mt-4 border border-line">{data.items.map((p) => <ProductRowItem key={p.slug} p={p} />)}</div>
           ) : (
@@ -124,13 +152,13 @@ export function Catalogue({ search, target, lockCategory }: { search: CatalogueS
             <h2 className="text-2xl">No listing matches those filters</h2>
             <p className="mt-2 max-w-xl text-ink-2">The catalog shows our most requested lines, not every part we hold. Send the part name or number with your VIN and we will check our stock.</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/request-a-part" className="btn btn-signal">Request this part</Link>
+              <Link to="/request-a-part" search={effective.q ? { part: effective.q } : {}} className="btn btn-signal">Request this part</Link>
               <Link {...linkTo({})} className="btn btn-line">Clear filters</Link>
             </div>
           </div>
         )}
 
-        {pages > 1 ? (
+        {pages > 1 && !isQuoteRef ? (
           <nav aria-label="Pagination" className="mt-6 flex items-center justify-between gap-3">
             {data.page > 1 ? <Link {...linkTo({ ...search, page: data.page - 1 })} className="btn btn-line">Previous</Link> : <span />}
             <span className="mono text-[12px] text-muted">{data.page} / {pages}</span>

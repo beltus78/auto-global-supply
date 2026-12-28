@@ -6,6 +6,7 @@ import { AddToQuote, ProductCard, ProductImage } from "@/components/site/Product
 import { WhatsAppIcon } from "@/components/site/WhatsAppButton";
 import { CtaBand } from "@/components/site/CtaBand";
 import { productQuery } from "@/lib/catalog.functions";
+import { useQuoteBasket } from "@/lib/quote-basket";
 import { whatsappUrl } from "@/lib/business";
 import { aspName, categoryBy, conditions, engineBy, fuelName, gearboxBy, makeBy, partTypeBy, productDescription, vehicleBy, years, type ProductRow } from "@/lib/taxonomy";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
@@ -66,6 +67,7 @@ function Spec({ label, children }: { label: string; children: React.ReactNode })
 function PartPage() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(productQuery(slug));
+  const basket = useQuoteBasket();
   if (!data) return null;
   const { product: p, related } = data;
   const pt = partTypeBy.get(p.ptype);
@@ -78,6 +80,7 @@ function PartPage() {
   const vi = p.cat === "interior" && v ? VEHICLE_INTERIORS[v.id] : undefined;
   const viGroup = vi ? interiorGroup(p.ptype) : undefined;
   const viText = vi && viGroup ? vi[viGroup] : undefined;
+  const inBasket = basket.has(p.slug);
   const wa = whatsappUrl(`Hello Auto Global Supply, I'd like a quotation for: ${p.name} (${p.sku}). My VIN is: `);
 
   return (
@@ -88,8 +91,8 @@ function PartPage() {
         </div>
       </div>
 
-      <div className="wrap grid gap-8 py-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:py-12">
-        <div>
+      <div className="wrap grid gap-8 py-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:py-12">
+        <div className="max-lg:order-last">
           <ProductImage p={p} className="aspect-[4/3] w-full border border-line" />
           {!p.image ? <p className="mt-2 text-[12.5px] text-muted">Technical illustration of the part type. Photographs of the actual part are supplied with your quotation.</p> : null}
         </div>
@@ -105,6 +108,8 @@ function PartPage() {
             {v ? `For ${make?.name} ${v.model} ${v.gen}, model years ${years(v)}.` : e ? `For vehicles fitted with the ${e.code} ${e.disp} ${e.layout} ${fuelName(e.fuel).toLowerCase()} engine.` : g ? `Used in: ${g.apps}.` : ""}
           </p>
 
+          <Link to="/request-a-part" search={{ part: `${p.name} (SKU ${p.sku})`.slice(0, 300) }} className="btn btn-signal btn-lg mt-4 w-full whitespace-normal text-center sm:w-auto">Request a quote for this part</Link>
+
           <div className="mt-5 flex flex-wrap gap-1.5">
             {conditions(pt).map((c) => <span key={c} className="tag h-7 px-2.5">{c}</span>)}
           </div>
@@ -117,10 +122,10 @@ function PartPage() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
-              <AddToQuote p={p} size="lg" />
+              <AddToQuote p={p} size="lg" className={inBasket ? undefined : "btn-line"} />
               <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-lg bg-whatsapp text-white hover:brightness-110"><WhatsAppIcon className="h-5 w-5" /> Ask on WhatsApp</a>
             </div>
-            <p className="mt-3 text-[13px] text-ink-2">Added parts go to your <Link to="/quote" className="underline decoration-signal-deep decoration-2 underline-offset-4">quote list</Link>. Send the list with your VIN when you are ready.</p>
+            <p className="mt-3 text-[13px] text-ink-2">Need several parts? Added parts go to your <Link to="/quote" className="underline decoration-signal-deep decoration-2 underline-offset-4">quote list</Link>. Send the list with your VIN when you are ready.</p>
           </div>
 
           <ul className="mt-6 grid gap-3 text-[13.5px] sm:grid-cols-2">

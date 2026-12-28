@@ -64,33 +64,38 @@ function RequestPage() {
           </Success>
         ) : (
           <form onSubmit={onSubmit} className="panel relative border-t-4 border-t-signal p-5 sm:p-7">
-            <h2 className="text-2xl">01 · The part</h2>
+            <h2 className="text-2xl">What you need</h2>
+            <p className="mt-1 text-[13.5px] text-muted">Only the fields marked * are needed. We reply by email with a written quotation.</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Part needed" htmlFor="r-part" required className="sm:col-span-2" hint="One part or a list. Include left or right, front or rear where it matters."><textarea id="r-part" className="field" required value={form.part_name} onChange={set("part_name")} placeholder="e.g. Front left air strut and both front control arms" /></Field>
-              <Field label="Part number (if known)" htmlFor="r-oem"><input id="r-oem" className="field mono" value={form.oem} onChange={set("oem")} /></Field>
-              <div className="grid grid-cols-2 gap-4">
-                <Field label="Quantity" htmlFor="r-qty"><input id="r-qty" type="number" min={1} className="field" value={form.quantity} onChange={set("quantity")} /></Field>
-                <Field label="Condition" htmlFor="r-cond"><select id="r-cond" className="field" value={form.condition} onChange={set("condition")}>{CONDITIONS.map((c) => <option key={c}>{c}</option>)}</select></Field>
-              </div>
-            </div>
-
-            <h2 className="mt-8 text-2xl">02 · The vehicle</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <Field label="VIN" htmlFor="r-vin" className="sm:col-span-2" hint="17 characters, on the registration document or the lower corner of the windshield."><input id="r-vin" className="field mono uppercase" maxLength={20} value={form.vin} onChange={set("vin")} placeholder="WBA…" /></Field>
-              <Field label="Make" htmlFor="r-make"><input id="r-make" className="field" list="r-makes" value={form.make} onChange={set("make")} /><datalist id="r-makes">{MAKES.map((m) => <option key={m.slug} value={m.name} />)}</datalist></Field>
-              <Field label="Model" htmlFor="r-model"><input id="r-model" className="field" value={form.model} onChange={set("model")} placeholder="e.g. X5 G05" /></Field>
-              <Field label="Year" htmlFor="r-year"><input id="r-year" className="field" value={form.year} onChange={set("year")} /></Field>
-              <Field label="Engine" htmlFor="r-engine"><input id="r-engine" className="field" value={form.engine} onChange={set("engine")} placeholder="e.g. B58 3.0 gas" /></Field>
-            </div>
-
-            <h2 className="mt-8 text-2xl">03 · Your details</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Full name" htmlFor="r-name" required><input id="r-name" className="field" required value={form.name} onChange={set("name")} autoComplete="name" /></Field>
               <Field label="Email" htmlFor="r-email" required><input id="r-email" type="email" className="field" required value={form.email} onChange={set("email")} autoComplete="email" /></Field>
-              <Field label="Phone / WhatsApp" htmlFor="r-phone"><input id="r-phone" type="tel" className="field" value={form.phone} onChange={set("phone")} autoComplete="tel" /></Field>
-              <Field label="Ship to state" htmlFor="r-country" required><input id="r-country" className="field" required placeholder="e.g. Texas" value={form.country} onChange={set("country")} autoComplete="address-level1" /></Field>
-              <Field label="Anything else" htmlFor="r-notes" className="sm:col-span-2"><textarea id="r-notes" className="field" value={form.notes} onChange={set("notes")} placeholder="Deadline, delivery city, how the fault shows up…" /></Field>
+              <Field label="Phone / WhatsApp (optional)" htmlFor="r-phone"><input id="r-phone" type="tel" className="field" value={form.phone} onChange={set("phone")} autoComplete="tel" /></Field>
+              <Field label="Ship to state (optional)" htmlFor="r-country"><input id="r-country" className="field" placeholder="e.g. Texas" value={form.country} onChange={set("country")} autoComplete="address-level1" /></Field>
             </div>
+
+            <details className="group mt-6 border border-line bg-paper">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+                <span>Optional details <span className="font-normal text-muted">· VIN, vehicle, part number, quantity</span></span>
+                <span aria-hidden="true" className="mono text-lg leading-none group-open:rotate-45">+</span>
+              </summary>
+              <div className="border-t border-line p-4">
+                <p className="text-[13px] text-muted">A VIN or part number gets the fastest, most accurate quotation.</p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <Field label="VIN" htmlFor="r-vin" className="sm:col-span-2" hint="17 characters, on the registration document or the lower corner of the windshield."><input id="r-vin" className="field mono uppercase" maxLength={20} value={form.vin} onChange={set("vin")} placeholder="WBA…" /></Field>
+                  <Field label="Make" htmlFor="r-make"><input id="r-make" className="field" list="r-makes" value={form.make} onChange={set("make")} /><datalist id="r-makes">{MAKES.map((m) => <option key={m.slug} value={m.name} />)}</datalist></Field>
+                  <Field label="Model" htmlFor="r-model"><input id="r-model" className="field" value={form.model} onChange={set("model")} placeholder="e.g. X5 G05" /></Field>
+                  <Field label="Year" htmlFor="r-year"><input id="r-year" className="field" value={form.year} onChange={set("year")} /></Field>
+                  <Field label="Engine" htmlFor="r-engine"><input id="r-engine" className="field" value={form.engine} onChange={set("engine")} placeholder="e.g. B58 3.0 gas" /></Field>
+                  <Field label="Part number (if known)" htmlFor="r-oem"><input id="r-oem" className="field mono" value={form.oem} onChange={set("oem")} /></Field>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Field label="Quantity" htmlFor="r-qty"><input id="r-qty" type="number" min={1} className="field" value={form.quantity} onChange={set("quantity")} /></Field>
+                    <Field label="Condition" htmlFor="r-cond"><select id="r-cond" className="field" value={form.condition} onChange={set("condition")}>{CONDITIONS.map((c) => <option key={c}>{c}</option>)}</select></Field>
+                  </div>
+                  <Field label="Anything else" htmlFor="r-notes" className="sm:col-span-2"><textarea id="r-notes" className="field" value={form.notes} onChange={set("notes")} placeholder="Deadline, delivery city, how the fault shows up…" /></Field>
+                </div>
+              </div>
+            </details>
             <Honeypot value={form.hp} onChange={(v) => setForm((f) => ({ ...f, hp: v }))} />
             <div className="mt-4"><FormError message={error} /></div>
             <button type="submit" disabled={busy} className="btn btn-signal btn-lg mt-6 w-full sm:w-auto">{busy ? "Sending…" : "Send request"}</button>
