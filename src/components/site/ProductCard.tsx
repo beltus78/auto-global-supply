@@ -8,6 +8,8 @@ import { fixedPrice } from "@/content/fixed-prices";
 
 export function ProductImage({ p, className }: { p: ProductRow; className?: string }) {
   const pt = partTypeBy.get(p.ptype);
+  const photo = fixedPrice(p.slug)?.image;
+  if (photo) return <img src={photo} alt={p.name} loading="lazy" className={cn("bg-panel object-cover", className)} />;
   if (p.image) {
     const src = /^https?:\/\//.test(p.image) || p.image.startsWith("/") ? p.image : `/media/${p.image}`;
     return <img src={src} alt={p.name} loading="lazy" className={cn("bg-panel object-cover", className)} />;

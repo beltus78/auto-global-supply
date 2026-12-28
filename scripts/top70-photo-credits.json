@@ -1,0 +1,142 @@
+{
+ "ford:f-150:p702": {
+  "front": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2021_Ford_F-150_SuperCrew,_front_4.28.21.jpg",
+   "caption": "2021 Ford F-150 SuperCrew, front 4.28.21"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2021_Ford_F-150_SuperCrew,_rear_4.28.21.jpg",
+   "caption": "2021 Ford F-150 SuperCrew, rear 4.28.21"
+  }
+ },
+ "chevrolet:silverado-1500:t1xx": {
+  "front": {
+   "author": "Ghostofakina",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Silverado_1500_Crew_Cab_LT_(front),_10.20.19.jpg",
+   "caption": "2019 Chevrolet Silverado 1500 Crew Cab LT (front), 10.20.19"
+  },
+  "rear": {
+   "author": "Ghostofakina",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Silverado_1500_Crew_Cab_LT_(rear),_10.20.19.jpg",
+   "caption": "2019 Chevrolet Silverado 1500 Crew Cab LT (rear), 10.20.19"
+  }
+ },
+ "toyota:rav4:xa50": {
+  "front": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_XLE_AWD,_front_12.31.19.jpg",
+   "caption": "2019 Toyota RAV4 XLE AWD, front 12.31.19"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_XLE_AWD,_rear_12.31.19.jpg",
+   "caption": "2019 Toyota RAV4 XLE AWD, rear 12.31.19"
+  }
+ },
+ "honda:cr-v:rw": {
+  "front": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2017_Honda_CR-V_front_4.11.18.jpg",
+   "caption": "2017 Honda CR-V front 4.11.18"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2017_Honda_CR-V_rear_4.11.18.jpg",
+   "caption": "2017 Honda CR-V rear 4.11.18"
+  }
+ },
+ "ram:1500:dt": {
+  "front": {
+   "author": "Mr.choppers",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Ram_1500_Tradesman_in_White,_front_left.jpg",
+   "caption": "2019 Ram 1500 Tradesman in White, front left"
+  },
+  "rear": {
+   "author": "Mr.choppers",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Ram_1500_Tradesman_in_White,_rear_left.jpg",
+   "caption": "2019 Ram 1500 Tradesman in White, rear left"
+  }
+ },
+ "toyota:camry:xv70": {
+  "front": {
+   "author": "Mr.choppers",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Camry_LE_in_white,_front_left.jpg",
+   "caption": "2019 Toyota Camry LE in white, front left"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_LE_rear_6.13.18.jpg",
+   "caption": "2018 Toyota Camry LE rear 6.13.18"
+  }
+ },
+ "tesla:model-y:2020-on": {
+  "front": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2020_Tesla_Model_Y,_front_8.1.20.jpg",
+   "caption": "2020 Tesla Model Y, front 8.1.20"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2020_Tesla_Model_Y,_rear_8.1.20.jpg",
+   "caption": "2020 Tesla Model Y, rear 8.1.20"
+  }
+ },
+ "chevrolet:equinox:d2xx": {
+  "front": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Equinox,_front_3.24.19.jpg",
+   "caption": "2019 Chevrolet Equinox, front 3.24.19"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Chevrolet_Equinox_LT,_rear_3.24.19.jpg",
+   "caption": "2018 Chevrolet Equinox LT, rear 3.24.19"
+  }
+ },
+ "gmc:sierra-1500:t1xx": {
+  "front": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_GMC_Sierra_1500_SLE_X31_Off-Road_front_5.31.19.jpg",
+   "caption": "2019 GMC Sierra 1500 SLE X31 Off-Road front 5.31.19"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2019_GMC_Sierra_1500_SLE_X31_Off-Road_rear_5.31.19.jpg",
+   "caption": "2019 GMC Sierra 1500 SLE X31 Off-Road rear 5.31.19"
+  }
+ },
+ "ford:explorer:u625": {
+  "front": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2020_Ford_Explorer_XLT,_front_9.7.20.jpg",
+   "caption": "2020 Ford Explorer XLT, front 9.7.20"
+  },
+  "rear": {
+   "author": "Kevauto",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2020_Ford_Explorer_XLT,_rear_9.7.20.jpg",
+   "caption": "2020 Ford Explorer XLT, rear 9.7.20"
+  }
+ }
+}

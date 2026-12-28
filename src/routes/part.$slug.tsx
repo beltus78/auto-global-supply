@@ -53,7 +53,7 @@ export const Route = createFileRoute("/part/$slug")({
           name: loaderData.name,
           sku: loaderData.sku,
           description: `${loaderData.name}. Version: ${fp.version}.`,
-          image: `${BUSINESS.website}/feed/${loaderData.ptype === "headlight" ? "headlight" : loaderData.ptype === "tail-light" ? "taillight" : loaderData.ptype === "wing-mirror" ? "mirror" : "grille"}.png`,
+          image: `${BUSINESS.website}${fp.image ?? `/feed/${loaderData.ptype === "headlight" ? "headlight" : loaderData.ptype === "tail-light" ? "taillight" : loaderData.ptype === "wing-mirror" ? "mirror" : "grille"}.png`}`,
           offers: {
             "@type": "Offer",
             url: `${BUSINESS.website}/part/${params.slug}`,
@@ -121,7 +121,9 @@ function PartPage() {
       <div className="wrap grid gap-8 py-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:py-12">
         <div className="max-lg:order-last">
           <ProductImage p={p} className="aspect-[4/3] w-full border border-line" />
-          {!p.image ? <p className="mt-2 text-[12.5px] text-muted">Technical illustration of the part type. Photographs of the actual part are supplied with your quotation.</p> : null}
+          {fp?.credit ? (
+            <p className="mt-2 text-[12.5px] text-muted">Reference photo of this part fitted to the vehicle ({fp.credit.caption}). Photo: {fp.credit.author}, <a href={fp.credit.source} target="_blank" rel="noopener noreferrer" className="underline">{fp.credit.license}</a>, via Wikimedia Commons, cropped{p.side ? "; opposite-side parts shown mirrored" : ""}. The part supplied is the version listed here.</p>
+          ) : !p.image ? <p className="mt-2 text-[12.5px] text-muted">Technical illustration of the part type. Photographs of the actual part are supplied with your quotation.</p> : null}
         </div>
 
         <div>
