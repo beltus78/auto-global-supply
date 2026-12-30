@@ -9,6 +9,10 @@ export type AppEnv = {
   EMAIL?: SendEmail;
   RESEND_API_KEY?: string;
   ADMIN_KEY?: string;
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  /** Local tests only: address of a stand-in for api.stripe.com. */
+  STRIPE_API_BASE?: string;
 };
 
 /** Cloudflare bindings and secrets. Server-only. */
