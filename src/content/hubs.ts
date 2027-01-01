@@ -230,6 +230,65 @@ Need seats, consoles or trim as well? Browse [Dodge interior parts](/interior-pa
       ["Do you ship interior parts across the US?", "Yes, free to every US state. Seats and dashboards are crated or packed in reinforced cartons and arrive in 1 to 3 business days."],
     ],
     guides: ["mercedes-v-class-vip-interior-conversion-guide", "replacement-car-seats-wiring-airbags-fitment", "car-interior-parts-buying-checklist", "cadillac-escalade-steering-wheel-replacement", "how-to-find-your-oem-part-number", "arizona-nevada-sun-damaged-dashboard-replacement"],
+    makeExtras: {
+      maserati: {
+        title: "Maserati Interior Parts: Ghibli, Levante & Quattroporte Seats",
+        description:
+          "Maserati interior parts for Ghibli, Levante, Quattroporte and Grecale: seats, dashboards, steering wheels, consoles and trim. VIN-matched, free US shipping.",
+        body: `## Maserati interior parts for US repair shops, dealers and restorers
+
+This page collects every Maserati interior listing in our catalog in one place: front seat sets, complete front-and-rear seat sets, rear seats, dashboard assemblies, steering wheels, center consoles, door panel sets, headliners, interior trim sets and interior upgrade packages for the **Ghibli (M157)**, **Levante (M161)**, **Quattroporte (M156)** and **Grecale (M182)**. Auto Global Supply sells from its own stock to trade buyers across the United States: independent European and exotic-car repair shops, collision and body shops, pre-owned luxury dealers reconditioning trade-ins, auto upholstery and restyling shops, and owners working through their own shop. Each request gets a written quotation in USD, every part is matched to the VIN before we quote, and shipping is free to every US state, delivered in 1–3 business days by courier, freight or pallet. Trade terms are on our [US wholesale auto parts page](/wholesale-auto-parts-usa).
+
+## Know the model and the interior generation first
+
+Maserati updated its cabins several times during the life of each model. A seat, dashboard or console from one update can look almost identical to another and still not fit, so the model year and trim on the VIN are the starting point.
+
+### Ghibli (M157) and Quattroporte (M156)
+
+The two sedans share much of their cabin hardware, and they were updated together. For the 2017 model year the Quattroporte received a redesigned dash, an **8.4-inch high-resolution touchscreen** with Apple CarPlay and Android Auto support, rotary volume and function controls and a larger storage bay in the center console, and the Ghibli received the same type of update. The two trim lines introduced then also changed the interior: **GranLusso** cars were offered with Ermenegildo Zegna silk upholstery and open-pore wood, and **GranSport** cars with more heavily bolstered sport seats, Piano Black trim and a sport steering wheel with aluminum shift paddles.
+
+For the 2021 model year both sedans moved to a **10.1-inch central touchscreen** with a curved glass top, running the new Maserati Intelligent Assistant system, and an instrument cluster with analog gauges around a **7-inch TFT display** behind flat anti-glare glass. In practice that gives three center-stack designs for each sedan: early cars, 2017–2020 cars and 2021-on cars. A center console or dashboard from one design will usually not take the screen or controls of another.
+
+### Levante (M161)
+
+Maserati's first SUV arrived in the US for the 2017 model year. It kept an **8.4-inch touchscreen** throughout, but the 2021 update gave it sharper graphics, new software and the same gauge cluster with a 7-inch display behind flat glass. Levante interiors vary more by trim than by year: base, S, GTS and Trofeo cars, GranLusso and GranSport lines, and Zegna Pelletessuta woven-leather options all use different seat covers, stitching, trim inserts and steering wheels.
+
+### Grecale (M182)
+
+The compact SUV came to the US for the 2023 model year in GT, Modena and Trofeo versions with a completely new cabin: a **12.3-inch** digital cluster, a **12.3-inch** upper touchscreen and an **8.8-inch** lower display that replaces the traditional climate buttons. None of its dashboard or console parts are shared with the Levante. At the moment our Grecale interior listing is the [Grecale M182 steering wheel](/part/maserati-grecale-m182-steering-wheel); for other Grecale interior parts, send a request with the VIN.
+
+## Maserati interior parts in the catalog
+
+### Seats and seat sets
+
+Seats are the most requested Maserati interior part, usually after torn or worn side bolsters, a failed heater or ventilation element, a damaged frame after a collision, or a color change. We list front seat sets such as the [Ghibli M157 front seat set](/part/maserati-ghibli-m157-front-seat-set), the [Levante M161 front seat set](/part/maserati-levante-m161-front-seat-set) and the [Quattroporte M156 front seat set](/part/maserati-quattroporte-m156-front-seat-set), complete front-and-rear sets for the [Levante](/part/maserati-levante-m161-complete-seat-set-front-and-rear), [Ghibli](/part/maserati-ghibli-m157-complete-seat-set-front-and-rear) and [Quattroporte](/part/maserati-quattroporte-m156-complete-seat-set-front-and-rear), and the [Levante M161 rear seat assembly](/part/maserati-levante-m161-rear-seat-assembly). Heating, ventilation, memory, power lumbar and seat side airbags all change the seat and its wiring, so we confirm each function against the car. Our guide to [replacement seats, wiring and airbags](/guides/replacement-car-seats-wiring-airbags-fitment) explains what to check.
+
+### Dashboards, steering wheels and center consoles
+
+Dashboard assemblies are ordered after a passenger airbag deployment, sun damage or a cracked or lifting leather dash top. Listings include the [Ghibli M157 dashboard assembly](/part/maserati-ghibli-m157-dashboard-assembly), the [Levante M161 dashboard assembly](/part/maserati-levante-m161-dashboard-assembly) and the [Quattroporte M156 dashboard assembly](/part/maserati-quattroporte-m156-dashboard-assembly); screens, clusters and dashboard upgrade kits are on [Maserati dashboards](/dashboards/maserati). Steering wheels, such as the [Levante M161 steering wheel](/part/maserati-levante-m161-steering-wheel) and the [Quattroporte M156 steering wheel](/part/maserati-quattroporte-m156-steering-wheel), are matched by rim design, heating, shift paddles and driver-assistance buttons and are supplied without the airbag module. Center consoles for the [Ghibli](/part/maserati-ghibli-m157-centre-console), [Levante](/part/maserati-levante-m161-centre-console) and [Quattroporte](/part/maserati-quattroporte-m156-centre-console) are matched by color, trim insert and the controls they carry.
+
+### Door panels, headliners and trim
+
+Door panel sets are listed for the [Ghibli](/part/maserati-ghibli-m157-door-panel-set), [Levante](/part/maserati-levante-m161-door-panel-set) and [Quattroporte](/part/maserati-quattroporte-m156-door-panel-set). For the Levante we also list the [headliner](/part/maserati-levante-m161-headliner), the [interior trim set](/part/maserati-levante-m161-interior-trim-set) and an [interior upgrade package](/part/maserati-levante-m161-interior-upgrade-package) for owners who want a later or higher-specification look. An upgrade package is a conversion, not a plug-and-play part: every component and the work involved are listed in the quotation. Not sure what a part is called? Our [car interior parts names checklist](/guides/car-interior-parts-buying-checklist) explains the terms.
+
+## How a Maserati interior quote works
+
+1. Send the 17-character VIN and the part you need through [request a part](/request-a-part). If you can read a part number on the label of the seat, console or trim panel, add it; our guide on [finding an OEM part number](/guides/how-to-find-your-oem-part-number) shows where to look.
+2. Send photos of the current interior, including the seat stitching and the trim inserts, and name the trim line (GranLusso, GranSport, GTS, Trofeo, Modena) if you know it.
+3. We match the part to the VIN and send a written quotation in USD with condition, availability and quantities confirmed. For used parts we send photos of the actual items before you confirm.
+4. After approval the order ships free to any US state, delivered in 1–3 business days. Seats and dashboards travel crated or in reinforced cartons; see our [shipping page](/shipping).
+
+Need mechanical or body parts as well? See [all Maserati parts](/brands/maserati). Repair shops and dealers buying regularly can open a [trade account](/trade).`,
+        faq: [
+          ["Will a 2016 Ghibli or Quattroporte console fit a 2017–2020 car?", "Usually not. For the 2017 model year both sedans got a redesigned dash, an 8.4-inch touchscreen and new rotary controls in the center console, and for 2021 a 10.1-inch screen. Consoles, dashboard centers and trim around the screen change with each design. Send the VIN and we match the right version."],
+          ["Do Maserati replacement seats come with heating, ventilation and airbags?", "Seats are supplied with the functions of the original unit, such as heating, ventilation and memory, and seat side airbags are confirmed in the quotation. Because these functions change the wiring, we check each one against your VIN."],
+          ["Can you match GranLusso, GranSport or Zegna upholstery?", "We match by VIN and by photos of your current interior, including stitching and trim inserts. For used parts we send photos of the actual items before you confirm, so you can check the color, material and condition."],
+          ["Are Levante and Grecale interior parts interchangeable?", "No. The Grecale has a completely different cabin with a 12.3-inch cluster, a 12.3-inch upper screen and an 8.8-inch lower display, so its dashboard and console parts are not shared with the Levante."],
+          ["Does a Maserati steering wheel include the airbag?", "Steering wheels are supplied without the airbag module as standard. If you need one, ask for it in your request and we will quote it separately where it can be supplied."],
+          ["Do you ship Maserati interior parts to every US state?", "Yes, and shipping is free. Orders are delivered in 1 to 3 business days by courier, freight or pallet, bulk and trade orders included."],
+        ],
+      },
+    },
     upgradeCategories: ["Interior & Infotainment", "VIP Interiors", "Seats"],
     makeTitle: (make) => `${make} Interior Parts: Seats, Dashboards & Trim`,
     makeDescription: (make, models, count) => `${make} interior parts for ${models}: seats, dashboards, steering wheels, consoles and door panels. ${count} listings, matched to your VIN.`,
