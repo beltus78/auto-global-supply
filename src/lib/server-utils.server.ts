@@ -10,7 +10,7 @@ export function randomToken(bytes = 32) {
 }
 
 /** Reference shown to the customer, e.g. AGS-Q-261109-7K2M. */
-export function makeRef(kind: "Q" | "R" | "T") {
+export function makeRef(kind: "Q" | "R" | "T" | "O") {
   const d = new Date();
   const ymd = `${String(d.getUTCFullYear()).slice(2)}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

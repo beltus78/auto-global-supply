@@ -1,4 +1,5 @@
 import { analyticsEnabled } from "@/lib/analytics";
+import { CHECKOUT_ENABLED } from "@/lib/checkout-config";
 export type Block = { h?: string; p?: string[]; list?: string[]; ordered?: boolean };
 export type Card = { title: string; text: string };
 export type PageContent = { path: string; title: string; description: string; eyebrow: string; h1: string; intro: string; cards?: Card[]; cardsNumbered?: boolean; blocks: Block[]; cta?: { label: string; to: string } };
@@ -170,8 +171,8 @@ export const PAGES: Record<string, PageContent> = {
     h1: "Terms & conditions",
     intro: "These general terms explain how inquiries and quotations are handled. The written quotation records the specific terms for an order.",
     blocks: [
-      { h: "Quotations", p: ["Catalog information is indicative. A binding price exists only in a written quotation, which is valid for the period stated on it and subject to the part still being available."] },
-      { h: "Orders and payment", p: ["An inquiry is not an order. An order is accepted only when the applicable quotation and payment arrangements are confirmed in writing."] },
+      { h: "Quotations", p: ["Catalog information is indicative. A binding price exists only in a written quotation, which is valid for the period stated on it and subject to the part still being available." + (CHECKOUT_ENABLED ? " Fixed-price listings are the exception: the price shown on the page is the price you pay at checkout, with free US shipping." : "")] },
+      { h: "Orders and payment", p: ["An inquiry is not an order. An order is accepted only when the applicable quotation and payment arrangements are confirmed in writing." + (CHECKOUT_ENABLED ? " For a fixed-price listing bought at checkout, the order is placed when your payment is confirmed, and we email you an order confirmation." : "")] },
       { h: "Catalog information", p: ["Product images may be representative, and descriptions are provided to support inquiries. Many listings use technical illustrations of the part type rather than photographs. The final quotation records the confirmed part, condition, specification and contents for that order."] },
       { h: "Fitment", p: ["You are responsible for providing accurate vehicle and part information. Compatibility, brand, condition and exact specification are confirmed before an order is finalized."] },
       { h: "Delivery and risk", p: ["Shipping options, costs and responsibilities depend on the specific part and destination and are stated in the quotation. Delivery dates are estimates."] },
@@ -190,7 +191,7 @@ export const PAGES: Record<string, PageContent> = {
     blocks: [
       { h: "What we collect", p: ["Contact details you give us (name, email, phone or WhatsApp number, company, US state), vehicle details such as VIN and registration information, the content of your inquiries, and the business details you provide if you apply for a trade account."] },
       { h: "How we use it", p: ["To identify the correct part, prepare quotations, arrange shipping, review trade account applications and respond to your inquiries. We do not sell personal data."] },
-      { h: "Sharing", p: ["We may share what is needed with service providers and logistics providers to review or fulfill an inquiry and operate the site."] },
+      { h: "Sharing", p: ["We may share what is needed with service providers and logistics providers to review or fulfill an inquiry and operate the site." + (CHECKOUT_ENABLED ? " Card payments are processed by Stripe. We receive your order and shipping details, never your card number." : "")] },
       { h: "Site storage and cookies", p: ["The site stores your quote list in your browser so it remains available between visits. If you sign in to a trade account, a strictly necessary cookie keeps you signed in. We do not use advertising cookies. " + (analyticsEnabled ? "To count page views we use Cloudflare Web Analytics, which sets no cookies and does not identify individual visitors." : "We do not currently use third-party analytics tracking.")] },
       { h: "Security", p: ["We use service providers to operate the website and protect submitted information using reasonable technical and organizational measures. Information needed to answer or fulfill an inquiry is shared only with the service providers and carriers involved."] },
       { h: "Retention", p: ["Inquiry and order records are kept only as long as reasonably needed for support, warranty, dispute resolution and accounting obligations."] },
@@ -204,11 +205,11 @@ export const FAQ: { group: string; items: [string, string][] }[] = [
   {
     group: "Ordering",
     items: [
-      ["How do I get a price?", "Add parts to your quote list or send a request with your VIN or part number. We reply by email with a written quotation covering price, condition, lead time and shipping. The catalog does not show list prices because the price depends on the exact version, condition and destination."],
+      ["How do I get a price?", "Add parts to your quote list or send a request with your VIN or part number. We reply by email with a written quotation covering price, condition, lead time and shipping. The catalog does not show list prices because the price depends on the exact version, condition and destination." + (CHECKOUT_ENABLED ? " A small number of collision parts have a fixed price on their page and can be bought online." : "")],
       ["Do I need an account?", "No. Anyone can request a quotation. Trade accounts are available for businesses that buy regularly and are granted by application."],
       ["What information do you need?", "Your VIN is the most useful single item. A part number from the old part, a photograph, the quantity, the condition you prefer and the delivery state complete the picture."],
       ["Is an inquiry a commitment to buy?", "No. An order exists only when you approve a written quotation and payment is arranged."],
-      ["How do I pay?", "Payment methods and terms are stated in your quotation."],
+      ["How do I pay?", "Payment methods and terms are stated in your quotation." + (CHECKOUT_ENABLED ? " Fixed-price parts are paid by card at checkout, on a secure page run by Stripe." : "")],
     ],
   },
   {

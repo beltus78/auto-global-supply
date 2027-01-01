@@ -12,6 +12,7 @@ import { aspName, categoryBy, conditions, engineBy, fuelName, gearboxBy, makeBy,
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 import { VEHICLE_INTERIORS, interiorGroup } from "@/content/vehicle-interiors";
 import { fixedPrice } from "@/content/fixed-prices";
+import { CHECKOUT_ENABLED } from "@/lib/checkout-config";
 import { BUSINESS } from "@/lib/business";
 
 /** <title> for long listing names (search results show ~65 characters). The H1 and the listing name stay unchanged. */
@@ -150,10 +151,14 @@ function PartPage() {
               <p className="mt-0.5 text-[14px]"><span className="font-semibold">Condition:</span> {fp.condition === "used" ? "Used original part" : "New aftermarket part"}</p>
               <p className="mt-0.5 text-[14px]"><span className="font-semibold">Shipping:</span> Free to every US state, 1 to 3 business days</p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <Link to="/request-a-part" search={{ part: `ORDER: ${p.name} (SKU ${p.sku}), ${fp.version}, ${usd(fp.usd)} USD`.slice(0, 300) }} className="btn btn-signal btn-lg">Order now</Link>
+                {CHECKOUT_ENABLED ? (
+                  <Link to="/checkout" search={{ part: p.slug }} className="btn btn-signal btn-lg">Buy now</Link>
+                ) : (
+                  <Link to="/request-a-part" search={{ part: `ORDER: ${p.name} (SKU ${p.sku}), ${fp.version}, ${usd(fp.usd)} USD`.slice(0, 300) }} className="btn btn-signal btn-lg">Order now</Link>
+                )}
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-lg bg-whatsapp text-white hover:brightness-110"><WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp</a>
               </div>
-              <p className="mt-3 text-[13px] text-ink-2">Send your order with your VIN. We confirm the fit and email your payment link, then ship. Need a different version (for example LED instead of halogen)? <Link to="/request-a-part" search={{ part: `${p.name} (SKU ${p.sku}), other version`.slice(0, 300) }} className="underline decoration-signal-deep decoration-2 underline-offset-4">Ask for a quote</Link>.</p>
+              <p className="mt-3 text-[13px] text-ink-2">{CHECKOUT_ENABLED ? "In stock. Pay by card at checkout. Add your VIN and we check the fit before we ship." : "Send your order with your VIN. We confirm the fit and email your payment link, then ship."} Need a different version (for example LED instead of halogen)? <Link to="/request-a-part" search={{ part: `${p.name} (SKU ${p.sku}), other version`.slice(0, 300) }} className="underline decoration-signal-deep decoration-2 underline-offset-4">Ask for a quote</Link>.</p>
             </div>
           ) : (
           <div className="panel mt-6 border-l-4 border-l-signal-deep p-5">

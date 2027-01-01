@@ -9,6 +9,8 @@
     { "pattern": "autoglobalsupply.com", "custom_domain": true },
     { "pattern": "www.autoglobalsupply.com", "custom_domain": true }
   ],
+  // Branch previews (npx wrangler preview) get no database, storage, email or secrets, so they can never touch live data or send mail.
+  "previews": {},
   "assets": { "directory": "./dist/client", "not_found_handling": "none" },
   "d1_databases": [
     { "binding": "DB", "database_name": "auto-global-supply", "database_id": "cc74d12c-1635-4c19-8411-ccbd35d37243", "migrations_dir": "migrations" }

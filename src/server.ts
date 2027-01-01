@@ -35,7 +35,7 @@ declare const __BUILD_ID__: string;
 
 // Edge cache for anonymous GET traffic (pages, catalogue data calls, sitemap). Keys include the
 // build id so a new deploy never serves pages that point at old JS/CSS files.
-const NO_CACHE = [/^\/admin/, /^\/trade/, /^\/quote/, /^\/api\//, /^\/media\//];
+const NO_CACHE = [/^\/admin/, /^\/trade/, /^\/quote/, /^\/checkout/, /^\/api\//, /^\/media\//];
 const TTL_SECONDS = 3600;
 
 function cacheable(request: Request, url: URL) {

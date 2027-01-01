@@ -32,9 +32,12 @@ import { Route as WarrantyRouteImport } from './routes/warranty'
 import { Route as WholesaleRouteImport } from './routes/wholesale'
 import { Route as WholesaleAutoPartsUsaRouteImport } from './routes/wholesale-auto-parts-usa'
 import { Route as ApiSearchLogRouteImport } from './routes/api/search-log'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe-webhook'
 import { Route as BrandsIndexRouteImport } from './routes/brands.index'
 import { Route as BrandsSlugRouteImport } from './routes/brands.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as CheckoutIndexRouteImport } from './routes/checkout.index'
+import { Route as CheckoutCompleteRouteImport } from './routes/checkout.complete'
 import { Route as DashboardsIndexRouteImport } from './routes/dashboards.index'
 import { Route as DashboardsMakeRouteImport } from './routes/dashboards.$make'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
@@ -163,6 +166,11 @@ const ApiSearchLogRoute = ApiSearchLogRouteImport.update({
   path: '/api/search-log',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe-webhook',
+  path: '/api/stripe-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
   id: '/brands/',
   path: '/brands/',
@@ -176,6 +184,16 @@ const BrandsSlugRoute = BrandsSlugRouteImport.update({
 const CategorySlugRoute = CategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutIndexRoute = CheckoutIndexRouteImport.update({
+  id: '/checkout/',
+  path: '/checkout/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutCompleteRoute = CheckoutCompleteRouteImport.update({
+  id: '/checkout/complete',
+  path: '/checkout/complete',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardsIndexRoute = DashboardsIndexRouteImport.update({
@@ -263,8 +281,10 @@ export interface FileRoutesByFullPath {
   '/wholesale': typeof WholesaleRoute
   '/wholesale-auto-parts-usa': typeof WholesaleAutoPartsUsaRoute
   '/api/search-log': typeof ApiSearchLogRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/checkout/complete': typeof CheckoutCompleteRoute
   '/dashboards/$make': typeof DashboardsMakeRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/interior-parts/$make': typeof InteriorPartsMakeRoute
@@ -274,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/trade/account': typeof TradeAccountRoute
   '/trade/verify': typeof TradeVerifyRoute
   '/brands/': typeof BrandsIndexRoute
+  '/checkout/': typeof CheckoutIndexRoute
   '/dashboards/': typeof DashboardsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/interior-parts/': typeof InteriorPartsIndexRoute
@@ -303,8 +324,10 @@ export interface FileRoutesByTo {
   '/wholesale': typeof WholesaleRoute
   '/wholesale-auto-parts-usa': typeof WholesaleAutoPartsUsaRoute
   '/api/search-log': typeof ApiSearchLogRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/checkout/complete': typeof CheckoutCompleteRoute
   '/dashboards/$make': typeof DashboardsMakeRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/interior-parts/$make': typeof InteriorPartsMakeRoute
@@ -314,6 +337,7 @@ export interface FileRoutesByTo {
   '/trade/account': typeof TradeAccountRoute
   '/trade/verify': typeof TradeVerifyRoute
   '/brands': typeof BrandsIndexRoute
+  '/checkout': typeof CheckoutIndexRoute
   '/dashboards': typeof DashboardsIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/interior-parts': typeof InteriorPartsIndexRoute
@@ -344,8 +368,10 @@ export interface FileRoutesById {
   '/wholesale': typeof WholesaleRoute
   '/wholesale-auto-parts-usa': typeof WholesaleAutoPartsUsaRoute
   '/api/search-log': typeof ApiSearchLogRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/checkout/complete': typeof CheckoutCompleteRoute
   '/dashboards/$make': typeof DashboardsMakeRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/interior-parts/$make': typeof InteriorPartsMakeRoute
@@ -355,6 +381,7 @@ export interface FileRoutesById {
   '/trade/account': typeof TradeAccountRoute
   '/trade/verify': typeof TradeVerifyRoute
   '/brands/': typeof BrandsIndexRoute
+  '/checkout/': typeof CheckoutIndexRoute
   '/dashboards/': typeof DashboardsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/interior-parts/': typeof InteriorPartsIndexRoute
@@ -386,8 +413,10 @@ export interface FileRouteTypes {
     | '/wholesale'
     | '/wholesale-auto-parts-usa'
     | '/api/search-log'
+    | '/api/stripe-webhook'
     | '/brands/$slug'
     | '/category/$slug'
+    | '/checkout/complete'
     | '/dashboards/$make'
     | '/guides/$slug'
     | '/interior-parts/$make'
@@ -397,6 +426,7 @@ export interface FileRouteTypes {
     | '/trade/account'
     | '/trade/verify'
     | '/brands/'
+    | '/checkout/'
     | '/dashboards/'
     | '/guides/'
     | '/interior-parts/'
@@ -426,8 +456,10 @@ export interface FileRouteTypes {
     | '/wholesale'
     | '/wholesale-auto-parts-usa'
     | '/api/search-log'
+    | '/api/stripe-webhook'
     | '/brands/$slug'
     | '/category/$slug'
+    | '/checkout/complete'
     | '/dashboards/$make'
     | '/guides/$slug'
     | '/interior-parts/$make'
@@ -437,6 +469,7 @@ export interface FileRouteTypes {
     | '/trade/account'
     | '/trade/verify'
     | '/brands'
+    | '/checkout'
     | '/dashboards'
     | '/guides'
     | '/interior-parts'
@@ -466,8 +499,10 @@ export interface FileRouteTypes {
     | '/wholesale'
     | '/wholesale-auto-parts-usa'
     | '/api/search-log'
+    | '/api/stripe-webhook'
     | '/brands/$slug'
     | '/category/$slug'
+    | '/checkout/complete'
     | '/dashboards/$make'
     | '/guides/$slug'
     | '/interior-parts/$make'
@@ -477,6 +512,7 @@ export interface FileRouteTypes {
     | '/trade/account'
     | '/trade/verify'
     | '/brands/'
+    | '/checkout/'
     | '/dashboards/'
     | '/guides/'
     | '/interior-parts/'
@@ -507,8 +543,10 @@ export interface RootRouteChildren {
   WholesaleRoute: typeof WholesaleRoute
   WholesaleAutoPartsUsaRoute: typeof WholesaleAutoPartsUsaRoute
   ApiSearchLogRoute: typeof ApiSearchLogRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
   BrandsSlugRoute: typeof BrandsSlugRoute
   CategorySlugRoute: typeof CategorySlugRoute
+  CheckoutCompleteRoute: typeof CheckoutCompleteRoute
   DashboardsMakeRoute: typeof DashboardsMakeRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   InteriorPartsMakeRoute: typeof InteriorPartsMakeRoute
@@ -518,6 +556,7 @@ export interface RootRouteChildren {
   TradeAccountRoute: typeof TradeAccountRoute
   TradeVerifyRoute: typeof TradeVerifyRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
+  CheckoutIndexRoute: typeof CheckoutIndexRoute
   DashboardsIndexRoute: typeof DashboardsIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   InteriorPartsIndexRoute: typeof InteriorPartsIndexRoute
@@ -687,6 +726,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSearchLogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/stripe-webhook': {
+      id: '/api/stripe-webhook'
+      path: '/api/stripe-webhook'
+      fullPath: '/api/stripe-webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/': {
       id: '/brands/'
       path: '/brands'
@@ -706,6 +752,20 @@ declare module '@tanstack/react-router' {
       path: '/category/$slug'
       fullPath: '/category/$slug'
       preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/': {
+      id: '/checkout/'
+      path: '/checkout'
+      fullPath: '/checkout/'
+      preLoaderRoute: typeof CheckoutIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/complete': {
+      id: '/checkout/complete'
+      path: '/checkout/complete'
+      fullPath: '/checkout/complete'
+      preLoaderRoute: typeof CheckoutCompleteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboards/': {
@@ -819,8 +879,10 @@ const rootRouteChildren: RootRouteChildren = {
   WholesaleRoute: WholesaleRoute,
   WholesaleAutoPartsUsaRoute: WholesaleAutoPartsUsaRoute,
   ApiSearchLogRoute: ApiSearchLogRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
   BrandsSlugRoute: BrandsSlugRoute,
   CategorySlugRoute: CategorySlugRoute,
+  CheckoutCompleteRoute: CheckoutCompleteRoute,
   DashboardsMakeRoute: DashboardsMakeRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   InteriorPartsMakeRoute: InteriorPartsMakeRoute,
@@ -830,6 +892,7 @@ const rootRouteChildren: RootRouteChildren = {
   TradeAccountRoute: TradeAccountRoute,
   TradeVerifyRoute: TradeVerifyRoute,
   BrandsIndexRoute: BrandsIndexRoute,
+  CheckoutIndexRoute: CheckoutIndexRoute,
   DashboardsIndexRoute: DashboardsIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   InteriorPartsIndexRoute: InteriorPartsIndexRoute,

@@ -41,3 +41,9 @@ Hub copy, FAQs and linked guides: src/content/hubs.ts. Most requested configurat
 
 ## IndexNow
 - Key: 1ec7e6653cc9247630d3d9346cca3e73 (public/1ec7e6653cc9247630d3d9346cca3e73.txt). After publishing new or changed URLs, POST them to https://api.indexnow.org/indexnow as JSON {host:"autoglobalsupply.com", key, keyLocation:"https://autoglobalsupply.com/<key>.txt", urlList}.
+
+## Online checkout (owner decision, Dec 30 2026)
+- Only for the fixed-price listings. Part page "Buy now" → /checkout?part=<slug> → Stripe's hosted payment page → /checkout/complete. Everything else stays quote only.
+- Switch: `LIVE` in src/lib/checkout-config.ts (off by default). Before turning it on, the Worker needs the secrets STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET, and Stripe needs a webhook to /api/stripe-webhook for `checkout.session.completed`. Never put keys in this repository.
+- Orders are in D1 table `orders`. Only src/lib/orders.server.ts marks an order paid, after reading the payment from Stripe. Prices always come from src/content/fixed-prices.ts on the server.
+- Local test build: `VITE_CHECKOUT=1 npx vite build` with STRIPE_* values in .dev.vars (git-ignored).
